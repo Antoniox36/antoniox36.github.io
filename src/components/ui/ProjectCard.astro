@@ -1,0 +1,85 @@
+---
+import { ArrowUpRight } from '@lucide/astro';
+import type { Project } from '../../types/project';
+import type { Locale } from '../../types/site';
+import { ui } from '../../i18n/ui';
+import ProjectVisual from './ProjectVisual.astro';
+
+interface Props {
+  project: Project;
+  locale: Locale;
+  featured?: boolean;
+}
+
+const { project, locale, featured = false } = Astro.props;
+const t = ui[locale];
+---
+
+<article
+  class:list={['project-card panel', { featured }]}
+  style={`--project-accent: ${project.accent}`}
+>
+  <div class="project-content">
+    <div class="flex items-center justify-between gap-3">
+      <span class="font-mono text-xs tracking-widest text-muted">
+        {project.number} / {project.category[locale]}
+      </span>
+
+      <span class="project-indicator" aria-hidden="true"></span>
+    </div>
+
+    <h3 class="mt-5 text-3xl font-semibold tracking-tight">{project.name}</h3>
+
+    <p class="mt-3 max-w-xl text-sm leading-relaxed text-muted">{project.description[locale]}</p>
+
+    <div class="mt-5 flex flex-wrap gap-2">
+      {project.technologies.map((technology) => (
+        <span class="tech-tag">{technology}</span>
+      ))}
+    </div>
+
+    <a
+      href={project.repository}
+      class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent"
+    >
+      {t.repository}
+      <ArrowUpRight size={17} aria-hidden="true" />
+    </a>
+  </div>
+
+  <ProjectVisual project={project.id} locale={locale} />
+</article>
+
+<style>
+  .project-card {
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease;
+  }
+
+  .project-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .project-indicator {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--project-accent);
+    box-shadow: 0 0 12px var(--project-accent);
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 900px) {
+    .featured {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      padding: 2rem;
+    }
+  }
+</style>

@@ -1,9 +1,11 @@
 ---
+import GitHubIcon from '../icons/GitHubIcon.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { SunMoon } from '@lucide/astro';
 import { ui } from '../../i18n/ui';
 import type { Locale } from '../../types/site';
 import { siteConfig } from '../../data/site';
-import Container from '../ui/Container.astro';
+import Brand from '../ui/Brand.astro';
 
 interface Props {
   locale: Locale;
@@ -13,59 +15,111 @@ const { locale } = Astro.props;
 const t = ui[locale];
 const homeUrl = getRelativeLocaleUrl(locale);
 const otherLocale = locale === 'es' ? 'en' : 'es';
-const isHome = Astro.url.pathname.replace(/\/$/, '') === homeUrl.replace(/\/$/, '');
 ---
 
-<header class="border-b border-line bg-surface">
-  <Container class="flex flex-wrap items-center justify-between gap-4 py-5">
-    <a
-      href={homeUrl}
-      class="rounded-sm text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-    >
-      {siteConfig.author}
+<header class="site-header">
+  <div class="workspace-container header-content">
+    <a href={homeUrl} aria-label={siteConfig.author}>
+      <Brand />
     </a>
-    <div class="flex flex-wrap items-center gap-6">
-      <nav aria-label={t.navigation}>
-        <ul class="flex flex-wrap items-center gap-6 text-sm font-medium">
-          <li>
-            <a
-              href={homeUrl}
-              aria-current={isHome ? 'page' : undefined}
-              class="rounded-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-4"
-            >
-              {t.home}
-            </a>
-          </li>
-          <li>
-            <a
-              href={siteConfig.links.github}
-              class="rounded-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              GitHub
-            </a>
-          </li>
-        </ul>
-      </nav>
-      <label class="flex items-center gap-2 text-sm text-muted">
-        <span>{t.theme}</span>
-        <select
-          id="theme-select"
-          disabled
-          class="rounded-lg border border-line bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-        >
+
+    <nav aria-label={t.navigation}>
+      <ul class="flex flex-wrap items-center gap-5 text-sm font-medium text-muted">
+        <li>
+          <a href={homeUrl}>{t.home}</a>
+        </li>
+        <li>
+          <a href={`${homeUrl}#projects`}>{t.projects}</a>
+        </li>
+        <li>
+          <a href={`${homeUrl}#technologies`}>{t.technologies}</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <label class="theme-control">
+        <SunMoon size={17} aria-hidden="true" />
+        <span class="sr-only">{t.theme}</span>
+
+        <select id="theme-select" disabled>
           <option value="system">{t.system}</option>
           <option value="light">{t.light}</option>
           <option value="dark">{t.dark}</option>
         </select>
       </label>
+
       <a
         href={getRelativeLocaleUrl(otherLocale)}
         lang={otherLocale}
         hreflang={otherLocale}
-        class="rounded-sm text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        class="language-control"
+        aria-label={otherLocale === 'en' ? 'English' : 'Español'}
       >
-        {otherLocale === 'en' ? 'English' : 'Español'}
+        {otherLocale.toUpperCase()}
+      </a>
+
+      <a href={siteConfig.links.github} aria-label="GitHub" class="github-control">
+        <GitHubIcon size={20} />
       </a>
     </div>
-  </Container>
+  </div>
 </header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--page) 90%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  .header-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem;
+    padding-block: 1.15rem;
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  nav a:hover,
+  .github-control:hover {
+    color: var(--accent);
+  }
+
+  .theme-control,
+  .language-control {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.65rem;
+    font-size: 0.75rem;
+    background: var(--surface);
+  }
+
+  select {
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  @media (max-width: 850px) {
+    nav {
+      order: 3;
+      width: 100%;
+      padding-top: 0.8rem;
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

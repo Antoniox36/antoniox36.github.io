@@ -1,0 +1,186 @@
+---
+import { Image } from 'astro:assets';
+import ateneaLogin from '../../assets/projects/atenea/login.png';
+import prevexLogo from '../../assets/projects/prevex/logo.png';
+import type { ProjectId } from '../../types/project';
+import type { Locale } from '../../types/site';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  project: ProjectId;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const t = ui[locale];
+const cells = Array.from({ length: 25 }, (_, index) => {
+  const column = index % 5;
+  const row = Math.floor(index / 5);
+  const score = (5 - row) * (column + 1);
+
+  return {
+    x: 222 + column * 31,
+    y: 45 + row * 31,
+    color: score >= 15 ? '#b45349' : score >= 8 ? '#c4a14b' : '#39836e',
+  };
+});
+---
+
+<figure class="project-visual">
+  {project === 'atenea' ? (
+    <div class="atenea-visual">
+      <div class="window-bar">
+        <span />
+        <span />
+        <span />
+        <small>Sistema Atenea</small>
+      </div>
+
+      <Image
+        src={ateneaLogin}
+        alt={locale === 'es' ? 'Pantalla de inicio de sesión de Atenea' : 'Atenea login screen'}
+        width={1000}
+        format="webp"
+        class="w-full object-contain"
+      />
+    </div>
+  ) : project === 'prevex' ? (
+    <div class="prevex-visual">
+      <Image src={prevexLogo} alt="PREVEX" width={180} format="webp" class="project-logo" />
+
+      <svg viewBox="0 0 410 240" role="img" aria-label={t.conceptual}>
+        <g stroke="#5eead4" fill="none" stroke-width="1.5">
+          <path d="M95 40 145 60 V120 Q145 165 95 188 Q45 165 45 120 V60 Z" />
+          <path d="m72 112 16 16 31-35" stroke-width="5" />
+          <path d="M145 110 H195 V120 H215" stroke-dasharray="5 5" />
+        </g>
+
+        {cells.map((cell) => (
+          <rect x={cell.x} y={cell.y} width="27" height="27" rx="4" fill={cell.color} />
+        ))}
+
+        <text x="300" y="30" text-anchor="middle" fill="#94a3b8" font-size="10">
+          RISK MATRIX
+        </text>
+        <text x="95" y="215" text-anchor="middle" fill="#5eead4" font-size="11">
+          PREVENTION
+        </text>
+      </svg>
+    </div>
+  ) : (
+    <div class="environment-visual">
+      <svg viewBox="0 0 440 240" role="img" aria-label={t.conceptual}>
+        <g stroke="#34584a" stroke-width="1" opacity=".65">
+          {Array.from({ length: 8 }, (_, i) => (
+            <path d={`M20 ${30 + i * 25} H420`} />
+          ))}
+          {Array.from({ length: 12 }, (_, i) => (
+            <path d={`M${20 + i * 36} 20 V215`} />
+          ))}
+        </g>
+
+        <g fill="#12291f" stroke="#4b9975">
+          <rect x="20" y="70" width="110" height="75" rx="9" />
+          <rect x="165" y="70" width="110" height="75" rx="9" />
+          <rect x="310" y="70" width="110" height="75" rx="9" />
+        </g>
+
+        <g stroke="#86efac" fill="none" stroke-width="2">
+          <path d="M130 108 H165 M275 108 H310" stroke-dasharray="5 4" />
+          <path d="m155 102 10 6-10 6 M300 102 10 6-10 6" />
+          <path d="M32 190 H70 L85 168 105 205 130 175 160 190 H200 L220 163 245 195 270 180 300 190 H405" />
+        </g>
+
+        <g fill="#bbf7d0" font-size="12" text-anchor="middle">
+          <text x="75" y="100">
+            Arduino
+          </text>
+          <text x="220" y="100">
+            Python
+          </text>
+          <text x="365" y="100">
+            PyQt6
+          </text>
+        </g>
+
+        <g fill="#86b99c" font-size="10" text-anchor="middle">
+          <text x="75" y="120">
+            Sensors
+          </text>
+          <text x="220" y="120">
+            Isolation Forest
+          </text>
+          <text x="365" y="120">
+            Dashboard
+          </text>
+        </g>
+      </svg>
+    </div>
+  )}
+
+  <figcaption>{project === 'atenea' ? t.realInterface : t.conceptual}</figcaption>
+</figure>
+
+<style>
+  .project-visual {
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background: #0c1017;
+  }
+
+  .project-visual svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .prevex-visual,
+  .environment-visual {
+    position: relative;
+    padding: 1.25rem;
+    background: radial-gradient(ellipse at top right, #193c35, #0c1017 75%);
+  }
+
+  .environment-visual {
+    background: radial-gradient(ellipse at center, #183a2a, #0b1712);
+  }
+
+  .project-logo {
+    width: 100px;
+    max-height: 60px;
+    object-fit: contain;
+  }
+
+  .atenea-visual {
+    padding: 0.75rem;
+    background: #28231c;
+  }
+
+  .window-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0.65rem;
+    background: #171717;
+    border-radius: 0.5rem 0.5rem 0 0;
+  }
+
+  .window-bar span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b89b6a;
+  }
+
+  .window-bar small {
+    margin-left: auto;
+    color: #c7b99f;
+    font-size: 0.65rem;
+  }
+
+  figcaption {
+    padding: 0.6rem 1rem;
+    color: #a4b3c5;
+    font-family: monospace;
+    font-size: 0.65rem;
+  }
+</style>

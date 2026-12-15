@@ -1,0 +1,65 @@
+---
+import { CodeXml, Database, Cpu, GitBranch } from '@lucide/astro';
+import type { Locale } from '../../types/site';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+
+const groups = [
+  {
+    icon: CodeXml,
+    title: locale === 'es' ? 'Desarrollo de software' : 'Software development',
+    items: ['Python', 'Java', 'TypeScript', 'JavaScript', 'Astro', 'PySide6'],
+  },
+  {
+    icon: Database,
+    title: locale === 'es' ? 'Datos y almacenamiento' : 'Data and storage',
+    items: ['SQL', 'MySQL', 'SQLite', 'Pentaho', 'RapidMiner'],
+  },
+  {
+    icon: Cpu,
+    title: locale === 'es' ? 'Hardware e IA' : 'Hardware and AI',
+    items: ['Arduino', 'C++', 'PyQt6', 'Matplotlib', 'Isolation Forest'],
+  },
+  {
+    icon: GitBranch,
+    title: locale === 'es' ? 'Entorno de desarrollo' : 'Development environment',
+    items: ['Git', 'GitHub', 'VS Code', 'PowerShell', 'Node.js', 'npm'],
+  },
+];
+---
+
+<section
+  id="technologies"
+  class="workspace-container border-t border-line py-20"
+  aria-labelledby="technologies-title"
+>
+  <p class="eyebrow">03 / {t.toolkit}</p>
+
+  <h2 id="technologies-title" class="section-title mt-5">
+    {t.toolkitHeading}
+  </h2>
+
+  <p class="mt-4 max-w-2xl text-muted">{t.toolkitDescription}</p>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {groups.map(({ icon: Icon, title, items }) => (
+      <article class="panel p-6">
+        <Icon size={26} class="text-accent" aria-hidden="true" />
+
+        <h3 class="mt-5 text-base font-semibold">{title}</h3>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {items.map((item) => (
+            <span class="tech-tag">{item}</span>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

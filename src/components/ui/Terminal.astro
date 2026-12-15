@@ -1,0 +1,207 @@
+---
+import type { Locale } from '../../types/site';
+import { ui } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+---
+
+<portfolio-terminal data-locale={locale} class="terminal">
+  <div class="terminal-header">
+    <div class="flex gap-1.5" aria-hidden="true">
+      <span class="bg-[#f87171]"></span>
+      <span class="bg-[#fbbf24]"></span>
+      <span class="bg-[#34d399]"></span>
+    </div>
+
+    <span>antonio@workspace</span>
+    <span>bash</span>
+  </div>
+
+  <div class="terminal-body">
+    <p class="terminal-muted">{t.terminalHint}</p>
+
+    <div class="terminal-commands">
+      {['whoami', 'ls projects', 'stack', 'help'].map((command) => (
+        <button type="button" data-command={command}>
+          {command}
+        </button>
+      ))}
+    </div>
+
+    <div class="terminal-output" aria-live="polite">
+      <p class="terminal-prompt">$ whoami</p>
+      <pre data-output>Antonio Ramos
+{t.developer}</pre>
+    </div>
+
+    <form class="terminal-form">
+      <label for="terminal-command" class="sr-only">
+        {t.terminal}
+      </label>
+      <span aria-hidden="true">$</span>
+      <input
+        id="terminal-command"
+        type="text"
+        name="command"
+        autocomplete="off"
+        spellcheck="false"
+        placeholder="help"
+      />
+    </form>
+  </div>
+</portfolio-terminal>
+
+<script>
+  class PortfolioTerminal extends HTMLElement {
+    connectedCallback() {
+      const locale = this.dataset.locale;
+      const spanish = locale === 'es';
+
+      const output = this.querySelector<HTMLElement>('[data-output]');
+      const prompt = this.querySelector<HTMLElement>('.terminal-prompt');
+      const form = this.querySelector<HTMLFormElement>('form');
+      const input = this.querySelector<HTMLInputElement>('input');
+
+      const responses: Record<string, string> = {
+        whoami: spanish
+          ? 'Antonio Ramos\nDesarrollador de software'
+          : 'Antonio Ramos\nSoftware developer',
+        'ls projects': 'PREVEX\nSistema Atenea\nAireCentinela AI',
+        stack: 'Python · Java · TypeScript\nSQL · Astro · Git · Arduino',
+        help: 'whoami\nls projects\nstack\nhelp\nclear',
+        clear: '',
+      };
+
+      const execute = (value: string) => {
+        const command = value.trim().toLowerCase();
+
+        if (!command || !output || !prompt) return;
+
+        prompt.textContent = command === 'clear' ? '' : `$ ${command}`;
+
+        output.textContent = Object.hasOwn(responses, command)
+          ? responses[command]
+          : spanish
+            ? 'Comando desconocido. Escribe help.'
+            : 'Unknown command. Type help.';
+      };
+
+      this.querySelectorAll<HTMLButtonElement>('[data-command]').forEach((button) => {
+        button.addEventListener('click', () => {
+          execute(button.dataset.command ?? '');
+        });
+      });
+
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        if (!input) return;
+
+        execute(input.value);
+        input.value = '';
+      });
+    }
+  }
+
+  if (!customElements.get('portfolio-terminal')) {
+    customElements.define('portfolio-terminal', PortfolioTerminal);
+  }
+</script>
+
+<style>
+  .terminal {
+    display: block;
+    overflow: hidden;
+    border: 1px solid #293544;
+    border-radius: 1rem;
+    background: #0d1117;
+    color: #d1d9e5;
+    font-family: var(--font-mono);
+    box-shadow: var(--shadow);
+  }
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #293544;
+    background: #161b22;
+    font-size: 0.65rem;
+    color: #94a3b8;
+  }
+
+  .terminal-header div span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .terminal-body {
+    padding: 1.25rem;
+    font-size: 0.78rem;
+  }
+
+  .terminal-muted {
+    color: #94a3b8;
+    font-size: 0.7rem;
+  }
+
+  .terminal-commands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+  }
+
+  .terminal-commands button {
+    padding: 0.3rem 0.55rem;
+    border: 1px solid #334155;
+    border-radius: 0.35rem;
+    color: #cbd5e1;
+    font-size: 0.7rem;
+  }
+
+  .terminal-commands button:hover {
+    color: #5eead4;
+    border-color: #5eead4;
+  }
+
+  .terminal-output {
+    min-height: 140px;
+    padding-block: 1.25rem;
+  }
+
+  .terminal-prompt,
+  .terminal-form {
+    color: #5eead4;
+  }
+
+  pre {
+    margin-top: 0.7rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+  }
+
+  .terminal-form {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    border-top: 1px solid #293544;
+    padding-top: 0.8rem;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    color: #5eead4;
+  }
+</style>

@@ -5,7 +5,9 @@ import SiteFooter from '../components/layout/SiteFooter.astro';
 import { siteConfig } from '../data/site';
 import { ui } from '../i18n/ui';
 import type { Locale } from '../types/site';
+
 import '../styles/global.css';
+import '../styles/refinements.css';
 
 interface Props {
   locale: Locale;
@@ -14,6 +16,7 @@ interface Props {
 }
 
 const { locale, title = ui[locale].title, description = ui[locale].description } = Astro.props;
+
 const pageTitle = `${title} | ${siteConfig.author}`;
 ---
 
@@ -25,11 +28,15 @@ const pageTitle = `${title} | ${siteConfig.author}`;
     <meta name="description" content={description} />
     <meta name="author" content={siteConfig.author} />
     <meta name="generator" content={Astro.generator} />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+
     <title>{pageTitle}</title>
+
     <ThemeScript />
   </head>
+
   <body class="flex min-h-screen flex-col bg-page font-sans text-ink antialiased">
     <a
       href="#main-content"
@@ -37,10 +44,13 @@ const pageTitle = `${title} | ${siteConfig.author}`;
     >
       {ui[locale].skip}
     </a>
+
     <SiteHeader locale={locale} />
+
     <main id="main-content" class="flex-1" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
+
+    <SiteFooter locale={locale} />
   </body>
 </html>

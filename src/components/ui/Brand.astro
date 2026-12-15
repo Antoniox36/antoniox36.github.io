@@ -1,0 +1,27 @@
+---
+import { siteConfig } from '../../data/site';
+---
+
+<span class="inline-flex items-center gap-3">
+  <svg viewBox="0 0 64 64" width="38" height="38" fill="none" aria-hidden="true">
+    <path
+      d="M9 50 26 14 43 50 M16 36 H36"
+      stroke="var(--accent)"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M43 14 H52 V30 H43 M43 30 56 50"
+      stroke="var(--ink)"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+
+  <span class="flex flex-col">
+    <span class="text-sm font-semibold tracking-tight">{siteConfig.author}</span>
+    <span class="font-mono text-[10px] tracking-widest text-muted">DIGITAL WORKSPACE</span>
+  </span>
+</span>

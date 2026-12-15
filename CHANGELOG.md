@@ -6,6 +6,22 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
+### Added
+
+- Reusable layout, container, header and footer.
+- Shared homepage with typed Spanish and English dictionaries.
+- Static routes for Spanish and English.
+- Language navigation and localized metadata.
+- Light, dark and automatic themes with persistent preferences.
+- Centralized theme colors.
+
+### Changed
+
+- Completed the base architecture.
+- Updated project documentation and package version.
+
 ### Added
 
 - Tailwind CSS 4 integration.

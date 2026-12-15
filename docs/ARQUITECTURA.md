@@ -1,89 +1,89 @@
-# Arquitectura — Developer Portfolio
+# Arquitectura â€” Developer Portfolio
 
-## 1. Descripción general
+## 1. DescripciÃ³n general
 
 Developer Portfolio es un sitio web personal construido mediante
-una arquitectura modular basada en Astro y generación estática.
+una arquitectura modular basada en Astro y generaciÃ³n estÃ¡tica.
 
-Su propósito es presentar proyectos de software, habilidades
-técnicas, experiencia académica y trayectoria profesional.
+Su propÃ³sito es presentar proyectos de software, habilidades
+tÃ©cnicas, experiencia acadÃ©mica y trayectoria profesional.
 
-## 2. Stack tecnológico
+## 2. Stack tecnolÃ³gico
 
-| Tecnología     | Responsabilidad                 |
-| -------------- | ------------------------------- |
-| Astro          | Framework y generación estática |
-| TypeScript     | Lógica y tipado estricto        |
-| Tailwind CSS   | Estilos y diseño adaptable      |
-| Lucide         | Iconografía                     |
-| Node.js        | Entorno de desarrollo           |
-| npm            | Gestión de dependencias         |
-| ESLint         | Análisis estático               |
-| Prettier       | Formato de código               |
-| GitHub Actions | Automatización futura           |
-| GitHub Pages   | Alojamiento previsto            |
-| Playwright     | Pruebas automatizadas futuras   |
+| TecnologÃ­a    | Responsabilidad                   |
+| -------------- | --------------------------------- |
+| Astro          | Framework y generaciÃ³n estÃ¡tica |
+| TypeScript     | LÃ³gica y tipado estricto         |
+| Tailwind CSS   | Estilos y diseÃ±o adaptable       |
+| Lucide         | IconografÃ­a                      |
+| Node.js        | Entorno de desarrollo             |
+| npm            | GestiÃ³n de dependencias          |
+| ESLint         | AnÃ¡lisis estÃ¡tico               |
+| Prettier       | Formato de cÃ³digo                |
+| GitHub Actions | AutomatizaciÃ³n futura            |
+| GitHub Pages   | Alojamiento previsto              |
+| Playwright     | Pruebas automatizadas futuras     |
 
 ## 3. Capas de arquitectura
 
-### Presentación
+### PresentaciÃ³n
 
-Componentes Astro, layouts, navegación, estilos, iconos
+Componentes Astro, layouts, navegaciÃ³n, estilos, iconos
 y elementos visuales reutilizables.
 
-### Lógica
+### LÃ³gica
 
 Funciones TypeScript responsables de la interactividad,
-gestión de temas, idiomas y utilidades generales.
+gestiÃ³n de temas, idiomas y utilidades generales.
 
 ### Datos
 
-Archivos estructurados que almacenarán información sobre
+Archivos estructurados que almacenarÃ¡n informaciÃ³n sobre
 proyectos, habilidades y trayectoria.
 
-### Distribución
+### DistribuciÃ³n
 
-Generación de archivos estáticos mediante Astro y publicación
+GeneraciÃ³n de archivos estÃ¡ticos mediante Astro y publicaciÃ³n
 automatizada en GitHub Pages.
 
 ## 4. Estructura prevista
 
 ```text
 antoniox36.github.io/
-├── .github/
-│   └── workflows/
-├── .vscode/
-├── docs/
-├── public/
-│   ├── images/
-│   └── icons/
-├── src/
-│   ├── components/
-│   ├── data/
-│   ├── i18n/
-│   ├── layouts/
-│   ├── pages/
-│   ├── styles/
-│   └── utils/
-├── tests/
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+â”œâ”€â”€ .github/
+â”‚   â””â”€â”€ workflows/
+â”œâ”€â”€ .vscode/
+â”œâ”€â”€ docs/
+â”œâ”€â”€ public/
+â”‚   â”œâ”€â”€ images/
+â”‚   â””â”€â”€ icons/
+â”œâ”€â”€ src/
+â”‚   â”œâ”€â”€ components/
+â”‚   â”œâ”€â”€ data/
+â”‚   â”œâ”€â”€ i18n/
+â”‚   â”œâ”€â”€ layouts/
+â”‚   â”œâ”€â”€ pages/
+â”‚   â”œâ”€â”€ styles/
+â”‚   â””â”€â”€ utils/
+â”œâ”€â”€ tests/
+â”œâ”€â”€ astro.config.mjs
+â”œâ”€â”€ package.json
+â””â”€â”€ tsconfig.json
 ```
 
-La estructura será implementada progresivamente.
+La estructura serÃ¡ implementada progresivamente.
 No todos los directorios existen durante la fase 01.
 
-## 5. Flujo de construcción
+## 5. Flujo de construcciÃ³n
 
 ```text
-Código fuente
+CÃ³digo fuente
      |
      v
-Validación de tipos y calidad
+ValidaciÃ³n de tipos y calidad
      |
      v
-Compilación mediante Astro
+CompilaciÃ³n mediante Astro
      |
      v
 Directorio dist/
@@ -97,60 +97,52 @@ GitHub Pages
 
 ## 6. Principios de desarrollo
 
-- Separación de responsabilidades.
+- SeparaciÃ³n de responsabilidades.
 - Componentes reutilizables.
 - Tipado estricto.
-- Diseño adaptable.
+- DiseÃ±o adaptable.
 - Accesibilidad.
 - Rendimiento.
 - Dependencias justificadas.
 - Mantenimiento sencillo.
-- Contenido separado de la presentación.
+- Contenido separado de la presentaciÃ³n.
 
 ## 7. Seguridad y privacidad
 
 - No almacenar credenciales en el repositorio.
-- No publicar información personal sensible.
+- No publicar informaciÃ³n personal sensible.
 - Revisar las dependencias incorporadas.
 - Excluir archivos de entorno mediante .gitignore.
 - Evitar servicios externos innecesarios.
 
 ## 8. Restricciones
 
-La primera versión no utilizará backend, base de datos
+La primera versiÃ³n no utilizarÃ¡ backend, base de datos
 ni frameworks adicionales de interfaz.
 
-El proyecto deberá mantener compatibilidad con alojamiento
-estático mediante GitHub Pages.
+El proyecto deberÃ¡ mantener compatibilidad con alojamiento
+estÃ¡tico mediante GitHub Pages.
 
 ## 9. Estado de la arquitectura
 
-Estado: implementación parcial de la fase 02.
+Versión: 0.1.0. Arquitectura base implementada.
 
-### Base implementada
+- types/site.ts: configuración tipada e idiomas admitidos.
+- data/site.ts: datos centrales del sitio.
+- i18n/ui.ts: textos de interfaz en español e inglés.
+- layouts/BaseLayout.astro: estructura y metadatos por idioma.
+- components/ui/Container.astro: ancho y márgenes compartidos.
+- components/layout/: cabecera, navegación y pie.
+- components/common/ThemeScript.astro: gestión del tema.
+- components/sections/HomePage.astro: presentación compartida.
+- pages/index.astro y pages/en/index.astro: rutas estáticas.
+- styles/global.css: Tailwind y colores de ambos temas.
 
-| Archivo                      | Responsabilidad                              |
-| ---------------------------- | -------------------------------------------- |
-| src/types/site.ts            | Contrato SiteConfig y tipo Locale            |
-| src/data/site.ts             | Datos básicos centralizados del sitio        |
-| src/layouts/BaseLayout.astro | Documento HTML, metadatos y estilos globales |
-| src/pages/index.astro        | Contenido provisional de la página principal |
-| src/styles/global.css        | Entrada de Tailwind CSS                      |
+Todas las rutas anteriores son relativas a src/.
 
-El layout importa la hoja global y recibe el contenido mediante slot.
-También permite personalizar el título y la descripción de cada página.
+Astro genera las versiones española e inglesa compartiendo componentes.
+La navegación de idioma utiliza astro:i18n.
+La preferencia visual se guarda en localStorage.
 
-La URL de producción continúa definida en astro.config.mjs.
-
-El tipo Locale prepara el tipado para español e inglés.
-La internacionalización funcional todavía está pendiente.
-
-### Pendiente dentro de la fase 02
-
-- Componentes reutilizables.
-- Estructura de navegación.
-- Fundamentos de temas claro y oscuro.
-- Fundamentos de internacionalización.
-- Validación y cierre de la arquitectura base.
-
-Los directorios y componentes se incorporarán conforme sean necesarios.
+Pendiente: identidad visual definitiva, contenido del portafolio,
+SEO avanzado, pruebas automatizadas y despliegue.

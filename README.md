@@ -1,4 +1,4 @@
-# Developer Portfolio — Antonio Ramos
+# Developer Portfolio â€” Antonio Ramos
 
 Personal developer portfolio built with Astro, TypeScript and Tailwind CSS.
 
@@ -10,7 +10,7 @@ and professional growth.
 
 ## Project status
 
-- Version: 0.0.1
+- Version: 0.1.0
 - Status: Under development
 - Deployment: GitHub Pages (planned)
 - License: Not yet defined
@@ -83,7 +83,7 @@ The development server is available at http://localhost:4321.
 
 Antonio Ramos
 
-[GitHub — Antoniox36](https://github.com/Antoniox36)
+[GitHub â€” Antoniox36](https://github.com/Antoniox36)
 
 ---
 

@@ -1,17 +1,17 @@
-# Registro de progreso — Developer Portfolio
+# Registro de progreso â€” Developer Portfolio
 
-## 1. Información general
+## 1. InformaciÃ³n general
 
-| Campo           | Información                        |
-| --------------- | ---------------------------------- |
-| Proyecto        | Developer Portfolio                |
-| Autor           | Antonio Ramos                      |
-| GitHub          | Antoniox36                         |
-| Fecha de inicio | 14/12/2026                         |
-| Versión actual  | 0.0.1                              |
-| Rama principal  | main                               |
-| Estado          | Arquitectura base en desarrollo    |
-| Fase actual     | 02 — Arquitectura y modularización |
+| Campo           | InformaciÃ³n                                |
+| --------------- | ------------------------------------------- |
+| Proyecto        | Developer Portfolio                         |
+| Autor           | Antonio Ramos                               |
+| GitHub          | Antoniox36                                  |
+| Fecha de inicio | 14/12/2026                                  |
+| VersiÃ³n actual | 0.0.1                                       |
+| Rama principal  | main                                        |
+| Estado          | Arquitectura base completada                |
+| Fase actual     | 03 — Identidad visual (pendiente de inicio) |
 
 Repositorio:
 
@@ -24,15 +24,15 @@ https://antoniox36.github.io
 ## 2. Objetivo
 
 Desarrollar un portafolio personal profesional que permita
-presentar proyectos de software, conocimientos técnicos,
-experiencia académica y trayectoria profesional.
+presentar proyectos de software, conocimientos tÃ©cnicos,
+experiencia acadÃ©mica y trayectoria profesional.
 
-El sitio será bilingüe, adaptable, accesible y compatible
+El sitio serÃ¡ bilingÃ¼e, adaptable, accesible y compatible
 con temas claro y oscuro.
 
 ## 3. Entorno de desarrollo
 
-| Herramienta        | Versión    |
+| Herramienta        | VersiÃ³n   |
 | ------------------ | ---------- |
 | Sistema operativo  | Windows    |
 | Terminal           | PowerShell |
@@ -50,105 +50,105 @@ con temas claro y oscuro.
 
 ## 4. Plan general
 
-| Fase | Descripción                      | Estado      |
-| ---- | -------------------------------- | ----------- |
-| 00   | Preparación del entorno          | Completada  |
-| 01   | Inicialización del proyecto      | Completada  |
-| 02   | Arquitectura y modularización    | En progreso |
-| 03   | Identidad visual                 | Pendiente   |
-| 04   | Página principal                 | Pendiente   |
-| 05   | Portafolio de proyectos          | Pendiente   |
-| 06   | Trayectoria y habilidades        | Pendiente   |
-| 07   | Internacionalización             | Pendiente   |
-| 08   | SEO, accesibilidad y rendimiento | Pendiente   |
-| 09   | Pruebas automatizadas            | Pendiente   |
-| 10   | Despliegue                       | Pendiente   |
-| 11   | Lanzamiento estable              | Pendiente   |
+| Fase | DescripciÃ³n                     | Estado     |
+| ---- | -------------------------------- | ---------- |
+| 00   | PreparaciÃ³n del entorno         | Completada |
+| 01   | InicializaciÃ³n del proyecto     | Completada |
+| 02   | Arquitectura y modularización    | Completada |
+| 03   | Identidad visual                 | Pendiente  |
+| 04   | PÃ¡gina principal                | Pendiente  |
+| 05   | Portafolio de proyectos          | Pendiente  |
+| 06   | Trayectoria y habilidades        | Pendiente  |
+| 07   | InternacionalizaciÃ³n            | Pendiente  |
+| 08   | SEO, accesibilidad y rendimiento | Pendiente  |
+| 09   | Pruebas automatizadas            | Pendiente  |
+| 10   | Despliegue                       | Pendiente  |
+| 11   | Lanzamiento estable              | Pendiente  |
 
-## 5. Fase 00 — Preparación del entorno
+## 5. Fase 00 â€” PreparaciÃ³n del entorno
 
 Fecha: 14/12/2026.
 
-- [x] Definición del proyecto.
-- [x] Selección del stack tecnológico.
-- [x] Verificación de Git.
-- [x] Verificación de Visual Studio Code.
-- [x] Instalación de FNM.
-- [x] Instalación de Node.js.
-- [x] Instalación de npm.
-- [x] Configuración del perfil de PowerShell.
-- [x] Instalación de extensiones de VS Code.
-- [x] Verificación del entorno.
+- [x] DefiniciÃ³n del proyecto.
+- [x] SelecciÃ³n del stack tecnolÃ³gico.
+- [x] VerificaciÃ³n de Git.
+- [x] VerificaciÃ³n de Visual Studio Code.
+- [x] InstalaciÃ³n de FNM.
+- [x] InstalaciÃ³n de Node.js.
+- [x] InstalaciÃ³n de npm.
+- [x] ConfiguraciÃ³n del perfil de PowerShell.
+- [x] InstalaciÃ³n de extensiones de VS Code.
+- [x] VerificaciÃ³n del entorno.
 
 Resultado: fase completada.
 
-## 6. Fase 01 — Inicialización del proyecto
+## 6. Fase 01 â€” InicializaciÃ³n del proyecto
 
 Fecha de inicio: 14/12/2026.
 
-- [x] Creación del proyecto Astro.
-- [x] Selección de plantilla mínima.
-- [x] Inicialización del repositorio Git.
-- [x] Primera ejecución local.
-- [x] Instalación de Tailwind CSS.
-- [x] Instalación de Lucide.
-- [x] Instalación de TypeScript.
-- [x] Instalación de Astro Check.
-- [x] Instalación de ESLint.
-- [x] Instalación de Prettier.
-- [x] Configuración de .gitignore.
-- [x] Configuración de .editorconfig.
-- [x] Configuración de .node-version.
-- [x] Configuración de Astro.
-- [x] Configuración de ESLint.
-- [x] Configuración de Prettier.
-- [x] Configuración de Visual Studio Code.
-- [x] Creación de comandos personalizados de npm.
-- [x] Creación del repositorio remoto.
-- [x] Vinculación de main con origin/main.
-- [x] Publicación del commit inicial de Astro.
-- [x] Actualización del README.
-- [x] Creación del CHANGELOG.
-- [x] Documentación de arquitectura.
-- [x] Registro de decisiones técnicas.
+- [x] CreaciÃ³n del proyecto Astro.
+- [x] SelecciÃ³n de plantilla mÃ­nima.
+- [x] InicializaciÃ³n del repositorio Git.
+- [x] Primera ejecuciÃ³n local.
+- [x] InstalaciÃ³n de Tailwind CSS.
+- [x] InstalaciÃ³n de Lucide.
+- [x] InstalaciÃ³n de TypeScript.
+- [x] InstalaciÃ³n de Astro Check.
+- [x] InstalaciÃ³n de ESLint.
+- [x] InstalaciÃ³n de Prettier.
+- [x] ConfiguraciÃ³n de .gitignore.
+- [x] ConfiguraciÃ³n de .editorconfig.
+- [x] ConfiguraciÃ³n de .node-version.
+- [x] ConfiguraciÃ³n de Astro.
+- [x] ConfiguraciÃ³n de ESLint.
+- [x] ConfiguraciÃ³n de Prettier.
+- [x] ConfiguraciÃ³n de Visual Studio Code.
+- [x] CreaciÃ³n de comandos personalizados de npm.
+- [x] CreaciÃ³n del repositorio remoto.
+- [x] VinculaciÃ³n de main con origin/main.
+- [x] PublicaciÃ³n del commit inicial de Astro.
+- [x] ActualizaciÃ³n del README.
+- [x] CreaciÃ³n del CHANGELOG.
+- [x] DocumentaciÃ³n de arquitectura.
+- [x] Registro de decisiones tÃ©cnicas.
 - [x] Registro de progreso.
-- [x] Configuración de .gitattributes.
-- [x] Validación integral.
-- [x] Commit de configuración.
-- [x] Publicación y revisión de los cambios.
+- [x] ConfiguraciÃ³n de .gitattributes.
+- [x] ValidaciÃ³n integral.
+- [x] Commit de configuraciÃ³n.
+- [x] PublicaciÃ³n y revisiÃ³n de los cambios.
 - [x] Cierre de la fase 01.
 
 Resultado: fase completada mediante el commit 4250424.
 
 ## 7. Registro de incidencias
 
-### INC-001 — Inicialización de FNM
+### INC-001 â€” InicializaciÃ³n de FNM
 
 Problema:
 
 FNM, Node.js y npm no eran reconocidos al abrir
-una nueva sesión de PowerShell.
+una nueva sesiÃ³n de PowerShell.
 
-Solución:
+SoluciÃ³n:
 
-Se configuró el perfil de PowerShell para localizar
+Se configurÃ³ el perfil de PowerShell para localizar
 el ejecutable de FNM, agregar su directorio al PATH
 e inicializar el gestor de versiones.
 
-La solución fue verificada mediante una nueva terminal.
+La soluciÃ³n fue verificada mediante una nueva terminal.
 
-Consideración:
+ConsideraciÃ³n:
 
-Si una actualización modifica el directorio de FNM,
-deberá revisarse el perfil de PowerShell.
+Si una actualizaciÃ³n modifica el directorio de FNM,
+deberÃ¡ revisarse el perfil de PowerShell.
 
 Estado: Resuelta.
 
-### INC-002 — Advertencias DEP0169
+### INC-002 â€” Advertencias DEP0169
 
 Problema:
 
-Durante la instalación de extensiones de Visual Studio Code
+Durante la instalaciÃ³n de extensiones de Visual Studio Code
 aparecieron advertencias relacionadas con url.parse().
 
 Resultado:
@@ -157,35 +157,35 @@ Todas las extensiones se instalaron correctamente.
 
 Estado: Sin impacto funcional observado.
 
-### INC-003 — Configuración obsoleta de TypeScript
+### INC-003 â€” ConfiguraciÃ³n obsoleta de TypeScript
 
 Problema:
 
-Visual Studio Code identificó typescript.tsdk
+Visual Studio Code identificÃ³ typescript.tsdk
 como una propiedad obsoleta.
 
-Solución:
+SoluciÃ³n:
 
-Se reemplazó por js/ts.tsdk.path en el archivo
+Se reemplazÃ³ por js/ts.tsdk.path en el archivo
 .vscode/settings.json.
 
-Estado: Corrección aplicada.
+Estado: CorrecciÃ³n aplicada.
 
-### INC-004 — Normalización de saltos de línea
+### INC-004 â€” NormalizaciÃ³n de saltos de lÃ­nea
 
 Problema:
 
-Git generaba advertencias relacionadas con la conversión
-de saltos de línea LF a CRLF en Windows.
+Git generaba advertencias relacionadas con la conversiÃ³n
+de saltos de lÃ­nea LF a CRLF en Windows.
 
-Solución aplicada:
+SoluciÃ³n aplicada:
 
-- Creación del archivo .gitattributes.
-- Configuración local de core.autocrlf.
-- Normalización de archivos de texto mediante LF.
-- Conservación de CRLF para scripts BAT y CMD.
+- CreaciÃ³n del archivo .gitattributes.
+- ConfiguraciÃ³n local de core.autocrlf.
+- NormalizaciÃ³n de archivos de texto mediante LF.
+- ConservaciÃ³n de CRLF para scripts BAT y CMD.
 
-Estado: Resuelta. Normalización verificada mediante Git.
+Estado: Resuelta. NormalizaciÃ³n verificada mediante Git.
 
 ## 8. Resultados de pruebas
 
@@ -193,60 +193,59 @@ Estado: Resuelta. Normalización verificada mediante Git.
 | -------------------------------- | --------- |
 | Servidor local                   | Correcto  |
 | Respuesta HTTP                   | 200       |
-| Compilación estática             | Exitosa   |
-| Páginas generadas                | 1         |
-| Último tiempo de compilación     | 648 ms    |
+| CompilaciÃ³n estÃ¡tica           | Exitosa   |
+| PÃ¡ginas generadas               | 1         |
+| Ãšltimo tiempo de compilaciÃ³n   | 648 ms    |
 | Astro Check: errores             | 0         |
 | Astro Check: advertencias        | 0         |
 | Astro Check: sugerencias         | 0         |
 | ESLint                           | Correcto  |
 | Prettier: archivos seleccionados | Correcto  |
-| Validación integral              | Exitosa   |
+| ValidaciÃ³n integral             | Exitosa   |
 
-### Validación de la fase 02 — Bloque 1
+### ValidaciÃ³n de la fase 02 â€” Bloque 1
 
 - Astro Check: 0 errores, 0 advertencias y 0 sugerencias.
 - ESLint: correcto.
 - Prettier: correcto.
-- Compilación estática: exitosa; 1 página generada.
+- CompilaciÃ³n estÃ¡tica: exitosa; 1 pÃ¡gina generada.
 - git diff --check: sin incidencias.
 - Servidor de desarrollo: iniciado en http://localhost:4321.
-- Revisión visual en escritorio: estilos, icono y contenido visibles.
-- Navegación por teclado y adaptación móvil: pendientes de comprobación.
+- RevisiÃ³n visual en escritorio: estilos, icono y contenido visibles.
+- NavegaciÃ³n por teclado y adaptaciÃ³n mÃ³vil: pendientes de comprobaciÃ³n.
 
 ## 9. Historial de commits
 
-| Hash    | Descripción                                                     |
-| ------- | --------------------------------------------------------------- |
-| d8073b5 | Initial commit from Astro                                       |
-| 4250424 | chore: initialize portfolio project and development environment |
+| Hash    | Descripción                                                      |
+| ------- | ---------------------------------------------------------------- |
+| d8073b5 | Initial commit from Astro                                        |
+| 4250424 | chore: initialize portfolio project and development environment  |
+| cdb502e | feat: add base layout and typed site configuration               |
+| bbde374 | feat: complete base architecture with themes and bilingual pages |
 
-Próximo commit previsto:
-
-feat: add base layout and typed site configuration
-
-Su hash se registrará después de confirmar el commit y su publicación.
+Implementación publicada y confirmada en GitHub.
+El siguiente commit registra el cierre documental y la versión 0.1.0.
 
 ## 10. Versionado previsto
 
-| Versión | Objetivo                            |
-| ------- | ----------------------------------- |
-| 0.0.1   | Inicialización del proyecto         |
-| 0.1.0   | Arquitectura base                   |
-| 0.2.0   | Identidad visual y página principal |
-| 0.3.0   | Portafolio de proyectos             |
-| 0.4.0   | Internacionalización                |
-| 1.0.0   | Primera versión estable             |
+| VersiÃ³n | Objetivo                             |
+| -------- | ------------------------------------ |
+| 0.0.1    | InicializaciÃ³n del proyecto         |
+| 0.1.0    | Arquitectura base                    |
+| 0.2.0    | Identidad visual y pÃ¡gina principal |
+| 0.3.0    | Portafolio de proyectos              |
+| 0.4.0    | InternacionalizaciÃ³n                |
+| 1.0.0    | Primera versiÃ³n estable             |
 
-## 11. Metodología de trabajo
+## 11. MetodologÃ­a de trabajo
 
 1. Definir los objetivos de cada bloque.
 2. Proporcionar comandos para crear archivos y directorios.
-3. Indicar la ubicación exacta de cada archivo.
-4. Implementar el código completo.
+3. Indicar la ubicaciÃ³n exacta de cada archivo.
+4. Implementar el cÃ³digo completo.
 5. Ejecutar las pruebas correspondientes.
 6. Corregir las incidencias detectadas.
-7. Actualizar la documentación.
+7. Actualizar la documentaciÃ³n.
 8. Realizar commit y push.
 9. Revisar el repositorio remoto.
 10. Avanzar a la siguiente etapa.
@@ -254,46 +253,46 @@ Su hash se registrará después de confirmar el commit y su publicación.
 ## 12. Restricciones
 
 - No incorporar backend ni base de datos inicialmente.
-- No agregar dependencias sin justificación.
+- No agregar dependencias sin justificaciÃ³n.
 - No almacenar credenciales en Git.
-- No publicar información personal sensible.
+- No publicar informaciÃ³n personal sensible.
 - Mantener compatibilidad con GitHub Pages.
 - Conservar package-lock.json.
-- Mantener actualizada la documentación.
+- Mantener actualizada la documentaciÃ³n.
 
-### 13. Punto de continuación
+### 13. Punto de continuaciÃ³n
 
-La fase 01 está completada y publicada mediante el commit 4250424.
+La fase 01 estÃ¡ completada y publicada mediante el commit 4250424.
 
-La fase 02 — Arquitectura y modularización está en progreso.
+La fase 02 â€” Arquitectura y modularizaciÃ³n estÃ¡ en progreso.
 
-### Bloque 1 — Configuración y layout
+### Bloque 1 â€” ConfiguraciÃ³n y layout
 
 Implementado y validado localmente:
 
-- src/types/site.ts: contrato de configuración y tipo Locale.
-- src/data/site.ts: datos básicos centralizados del sitio.
-- src/layouts/BaseLayout.astro: estructura HTML y metadatos básicos.
-- Importación de global.css desde el layout.
+- src/types/site.ts: contrato de configuraciÃ³n y tipo Locale.
+- src/data/site.ts: datos bÃ¡sicos centralizados del sitio.
+- src/layouts/BaseLayout.astro: estructura HTML y metadatos bÃ¡sicos.
+- ImportaciÃ³n de global.css desde el layout.
 - Enlace para saltar al contenido mediante teclado.
-- src/pages/index.astro: presentación provisional con Tailwind y Lucide.
+- src/pages/index.astro: presentaciÃ³n provisional con Tailwind y Lucide.
 
-El tipo Locale contempla español e inglés, pero todavía no se han
+El tipo Locale contempla espaÃ±ol e inglÃ©s, pero todavÃ­a no se han
 implementado traducciones ni rutas por idioma.
 
-La página provisional utiliza español y un tema claro.
+La pÃ¡gina provisional utiliza espaÃ±ol y un tema claro.
 La identidad visual definitiva corresponde a la fase 03.
 
 ### Estado de entrega
 
-Validación técnica local completada.
-Revisión visual en escritorio completada.
-Comprobación móvil y navegación por teclado pendientes.
-Commit y publicación del bloque pendientes de confirmación.
+ValidaciÃ³n tÃ©cnica local completada.
+RevisiÃ³n visual en escritorio completada.
+ComprobaciÃ³n mÃ³vil y navegaciÃ³n por teclado pendientes.
+Commit y publicaciÃ³n del bloque pendientes de confirmaciÃ³n.
 
 ### Siguiente bloque
 
-Bloque 2: componentes reutilizables y estructura de navegación.
+Bloque 2: componentes reutilizables y estructura de navegaciÃ³n.
 
-Después se implementarán las bases de temas e internacionalización.
-La fase 02 se cerrará con documentación y validación integral.
+DespuÃ©s se implementarÃ¡n las bases de temas e internacionalizaciÃ³n.
+La fase 02 se cerrarÃ¡ con documentaciÃ³n y validaciÃ³n integral.

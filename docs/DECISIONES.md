@@ -1,0 +1,145 @@
+# Registro de decisiones técnicas
+
+Este documento registra las decisiones tecnológicas
+y arquitectónicas del proyecto Developer Portfolio.
+
+## ADR-001 — Framework principal
+
+Estado: Aceptada.
+
+Decisión: utilizar Astro.
+
+Justificación: permite generar sitios estáticos mediante
+componentes reutilizables y reducir el JavaScript enviado
+al navegador.
+
+## ADR-002 — Lenguaje
+
+Estado: Aceptada.
+
+Decisión: utilizar TypeScript en modo estricto.
+
+Justificación: mejorar la detección de errores,
+el mantenimiento y la consistencia del código.
+
+## ADR-003 — Sistema de estilos
+
+Estado: Aceptada.
+
+Decisión: utilizar Tailwind CSS 4 mediante su integración
+con Vite.
+
+Justificación: facilitar el diseño adaptable y mantener
+consistencia visual.
+
+## ADR-004 — Alojamiento
+
+Estado: Aceptada.
+
+Decisión: utilizar GitHub Pages.
+
+Justificación: publicar el portafolio estático sin contratar
+inicialmente un servicio de alojamiento adicional.
+
+## ADR-005 — Arquitectura estática
+
+Estado: Aceptada.
+
+Decisión: no incorporar backend ni base de datos
+durante la primera versión.
+
+Justificación: reducir la complejidad y facilitar
+el mantenimiento y despliegue.
+
+## ADR-006 — Gestión de dependencias
+
+Estado: Aceptada.
+
+Decisión: utilizar npm y conservar package-lock.json.
+
+Justificación: garantizar instalaciones reproducibles.
+
+## ADR-007 — Entorno de Node.js
+
+Estado: Aceptada.
+
+Decisión: utilizar FNM y Node.js 24.24.0 LTS.
+
+Justificación: mantener una versión consistente mediante
+el archivo .node-version.
+
+## ADR-008 — Calidad de código
+
+Estado: Aceptada.
+
+Decisión: utilizar ESLint, Prettier y Astro Check.
+
+Justificación: detectar errores y mantener consistencia
+en el código fuente.
+
+## ADR-009 — Internacionalización
+
+Estado: Planificada.
+
+Decisión: ofrecer contenido en inglés y español.
+
+Justificación: ampliar el alcance del portafolio
+a una audiencia nacional e internacional.
+
+## ADR-010 — Control de versiones
+
+Estado: Aceptada.
+
+Decisión: utilizar Git, Conventional Commits y SemVer.
+
+Justificación: mantener un historial organizado
+y facilitar el seguimiento del desarrollo.
+
+## ADR-011 — Iconografía
+
+Estado: Aceptada.
+
+Decisión: utilizar Lucide.
+
+Justificación: mantener una iconografía consistente
+y reutilizable.
+
+## ADR-012 — Identidad visual
+
+Estado: Planificada.
+
+Decisión: implementar un diseño minimalista, adaptable
+y compatible con temas claro y oscuro.
+
+La identidad visual definitiva será establecida
+durante la fase 03.
+
+## ADR-013 — Documentación
+
+Estado: Aceptada.
+
+Decisión: mantener el README principal en inglés
+y la documentación interna en español.
+
+Justificación: facilitar la presentación internacional
+y el mantenimiento del proyecto.
+
+## ADR-014 — Repositorio remoto
+
+Estado: Aceptada.
+
+Decisión: utilizar un repositorio público en GitHub
+desde las primeras etapas del desarrollo.
+
+Justificación: facilitar la revisión del código,
+el seguimiento de commits y la continuidad del proyecto.
+
+## ADR-015 — Validación integral
+
+Estado: Aceptada.
+
+Decisión: centralizar las comprobaciones del proyecto
+mediante npm run validate.
+
+Justificación: establecer un procedimiento uniforme
+de validación antes de integrar cambios.

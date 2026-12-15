@@ -17,6 +17,15 @@ This project follows Semantic Versioning.
 - Node.js version configuration.
 - VS Code workspace settings.
 - Project validation commands.
+- Git attributes for consistent line endings.
+- Architecture documentation.
+- Technical decision records.
+- Development progress tracking.
+- Typed site configuration and locale type.
+- Centralized site metadata and GitHub profile link.
+- Reusable base layout with page title and description properties.
+- Keyboard skip link to the main content.
+- Global stylesheet loading through the base layout.
 
 ### Changed
 
@@ -24,6 +33,9 @@ This project follows Semantic Versioning.
 - Configured the planned production URL.
 - Disabled the Astro development toolbar.
 - Replaced the default project README.
+- Replaced the Astro starter page with a provisional portfolio introduction.
+- Rendered the homepage through the base layout using Tailwind CSS and Lucide.
+- Updated development tracking to close phase 01 and begin phase 02.
 
 ### Fixed
 

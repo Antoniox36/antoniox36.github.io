@@ -125,6 +125,32 @@ estático mediante GitHub Pages.
 
 ## 9. Estado de la arquitectura
 
-Versión: preliminar.
+Estado: implementación parcial de la fase 02.
 
-La arquitectura base será implementada durante la fase 02.
+### Base implementada
+
+| Archivo                      | Responsabilidad                              |
+| ---------------------------- | -------------------------------------------- |
+| src/types/site.ts            | Contrato SiteConfig y tipo Locale            |
+| src/data/site.ts             | Datos básicos centralizados del sitio        |
+| src/layouts/BaseLayout.astro | Documento HTML, metadatos y estilos globales |
+| src/pages/index.astro        | Contenido provisional de la página principal |
+| src/styles/global.css        | Entrada de Tailwind CSS                      |
+
+El layout importa la hoja global y recibe el contenido mediante slot.
+También permite personalizar el título y la descripción de cada página.
+
+La URL de producción continúa definida en astro.config.mjs.
+
+El tipo Locale prepara el tipado para español e inglés.
+La internacionalización funcional todavía está pendiente.
+
+### Pendiente dentro de la fase 02
+
+- Componentes reutilizables.
+- Estructura de navegación.
+- Fundamentos de temas claro y oscuro.
+- Fundamentos de internacionalización.
+- Validación y cierre de la arquitectura base.
+
+Los directorios y componentes se incorporarán conforme sean necesarios.

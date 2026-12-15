@@ -2,16 +2,16 @@
 
 ## 1. Información general
 
-| Campo           | Información                      |
-| --------------- | -------------------------------- |
-| Proyecto        | Developer Portfolio              |
-| Autor           | Antonio Ramos                    |
-| GitHub          | Antoniox36                       |
-| Fecha de inicio | 14/12/2026                       |
-| Versión actual  | 0.0.1                            |
-| Rama principal  | main                             |
-| Estado          | Desarrollo inicial               |
-| Fase actual     | 01 — Inicialización del proyecto |
+| Campo           | Información                        |
+| --------------- | ---------------------------------- |
+| Proyecto        | Developer Portfolio                |
+| Autor           | Antonio Ramos                      |
+| GitHub          | Antoniox36                         |
+| Fecha de inicio | 14/12/2026                         |
+| Versión actual  | 0.0.1                              |
+| Rama principal  | main                               |
+| Estado          | Arquitectura base en desarrollo    |
+| Fase actual     | 02 — Arquitectura y modularización |
 
 Repositorio:
 
@@ -53,8 +53,8 @@ con temas claro y oscuro.
 | Fase | Descripción                      | Estado      |
 | ---- | -------------------------------- | ----------- |
 | 00   | Preparación del entorno          | Completada  |
-| 01   | Inicialización del proyecto      | En progreso |
-| 02   | Arquitectura y modularización    | Pendiente   |
+| 01   | Inicialización del proyecto      | Completada  |
+| 02   | Arquitectura y modularización    | En progreso |
 | 03   | Identidad visual                 | Pendiente   |
 | 04   | Página principal                 | Pendiente   |
 | 05   | Portafolio de proyectos          | Pendiente   |
@@ -114,9 +114,11 @@ Fecha de inicio: 14/12/2026.
 - [x] Registro de progreso.
 - [x] Configuración de .gitattributes.
 - [x] Validación integral.
-- [ ] Commit de configuración.
-- [ ] Publicación y revisión de los cambios.
-- [ ] Cierre de la fase 01.
+- [x] Commit de configuración.
+- [x] Publicación y revisión de los cambios.
+- [x] Cierre de la fase 01.
+
+Resultado: fase completada mediante el commit 4250424.
 
 ## 7. Registro de incidencias
 
@@ -201,15 +203,29 @@ Estado: Resuelta. Normalización verificada mediante Git.
 | Prettier: archivos seleccionados | Correcto  |
 | Validación integral              | Exitosa   |
 
+### Validación de la fase 02 — Bloque 1
+
+- Astro Check: 0 errores, 0 advertencias y 0 sugerencias.
+- ESLint: correcto.
+- Prettier: correcto.
+- Compilación estática: exitosa; 1 página generada.
+- git diff --check: sin incidencias.
+- Servidor de desarrollo: iniciado en http://localhost:4321.
+- Revisión visual en escritorio: estilos, icono y contenido visibles.
+- Navegación por teclado y adaptación móvil: pendientes de comprobación.
+
 ## 9. Historial de commits
 
-| Hash    | Descripción               |
-| ------- | ------------------------- |
-| d8073b5 | Initial commit from Astro |
+| Hash    | Descripción                                                     |
+| ------- | --------------------------------------------------------------- |
+| d8073b5 | Initial commit from Astro                                       |
+| 4250424 | chore: initialize portfolio project and development environment |
 
 Próximo commit previsto:
 
-chore: initialize portfolio project and development environment
+feat: add base layout and typed site configuration
+
+Su hash se registrará después de confirmar el commit y su publicación.
 
 ## 10. Versionado previsto
 
@@ -245,19 +261,39 @@ chore: initialize portfolio project and development environment
 - Conservar package-lock.json.
 - Mantener actualizada la documentación.
 
-## 13. Punto de continuación
+### 13. Punto de continuación
 
-La configuración inicial y la validación integral
-del proyecto han finalizado correctamente.
+La fase 01 está completada y publicada mediante el commit 4250424.
 
-Las comprobaciones de Astro Check, ESLint,
-Prettier y Astro Build fueron exitosas.
+La fase 02 — Arquitectura y modularización está en progreso.
 
-Queda pendiente realizar el commit de configuración,
-publicar los cambios y revisar el repositorio remoto.
+### Bloque 1 — Configuración y layout
 
-La siguiente fase será la fase 02:
-Arquitectura y modularización.
+Implementado y validado localmente:
 
-Todavía no se ha implementado la identidad visual
-ni el contenido definitivo del portafolio.
+- src/types/site.ts: contrato de configuración y tipo Locale.
+- src/data/site.ts: datos básicos centralizados del sitio.
+- src/layouts/BaseLayout.astro: estructura HTML y metadatos básicos.
+- Importación de global.css desde el layout.
+- Enlace para saltar al contenido mediante teclado.
+- src/pages/index.astro: presentación provisional con Tailwind y Lucide.
+
+El tipo Locale contempla español e inglés, pero todavía no se han
+implementado traducciones ni rutas por idioma.
+
+La página provisional utiliza español y un tema claro.
+La identidad visual definitiva corresponde a la fase 03.
+
+### Estado de entrega
+
+Validación técnica local completada.
+Revisión visual en escritorio completada.
+Comprobación móvil y navegación por teclado pendientes.
+Commit y publicación del bloque pendientes de confirmación.
+
+### Siguiente bloque
+
+Bloque 2: componentes reutilizables y estructura de navegación.
+
+Después se implementarán las bases de temas e internacionalización.
+La fase 02 se cerrará con documentación y validación integral.

@@ -143,3 +143,34 @@ mediante npm run validate.
 
 Justificación: establecer un procedimiento uniforme
 de validación antes de integrar cambios.
+
+## Decisiones de consolidacion v0.2.0
+
+### Identidad visual
+
+Se adopta Digital Workspace como identidad del portafolio,
+con una estetica inspirada en entornos de desarrollo.
+
+### Evidencias de proyectos
+
+Se priorizan capturas originales, logotipos y diagramas
+tecnicos sobre imagenes decorativas generadas por IA.
+
+VeloApex queda excluido del catalogo inicial.
+
+### Iconografia
+
+Se conserva Lucide para iconos generales y se utiliza
+un componente SVG independiente para GitHub.
+
+### Temas
+
+Se mantienen los modos claro, oscuro y automatico.
+El refinamiento estetico del modo claro queda pendiente.
+
+### Despliegue automatizado
+
+Se sustituye la compilacion predeterminada de Jekyll
+por un workflow de GitHub Actions compatible con Astro.
+
+La publicacion requiere superar npm run validate.

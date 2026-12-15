@@ -296,3 +296,46 @@ Bloque 2: componentes reutilizables y estructura de navegaciÃ³n.
 
 DespuÃ©s se implementarÃ¡n las bases de temas e internacionalizaciÃ³n.
 La fase 02 se cerrarÃ¡ con documentaciÃ³n y validaciÃ³n integral.
+
+## Consolidacion v0.2.0
+
+### Fases 03 y 04: identidad visual y pagina de inicio
+
+- Identidad visual Digital Workspace.
+- Monograma personal AR.
+- Terminal interactiva.
+- Pagina de inicio bilingue.
+- Presentacion de proyectos destacados.
+- Recursos graficos originales de Sistema Atenea y PREVEX.
+- Visualizaciones conceptuales de PREVEX y AireCentinela AI.
+- Tecnologias organizadas por categorias.
+- Componentes reutilizables de interfaz.
+- Refinamientos de distribucion y tipografia responsive.
+
+### Incidencias atendidas
+
+- Importacion incompatible del icono Github de Lucide.
+- Advertencia del editor sobre @theme de Tailwind CSS.
+- Sobrescritura accidental de BaseLayout.astro.
+- Incompatibilidad del despliegue automatico mediante Jekyll.
+
+### Infraestructura
+
+Se incorpora un workflow de GitHub Actions para validar,
+compilar y desplegar el sitio estatico generado por Astro.
+
+La configuracion se adelanta respecto a la fase 10.
+Su verificacion definitiva depende del resultado del workflow.
+
+### Pendientes visuales
+
+- Refinar la identidad del tema claro.
+- Revisar contraste y consistencia cromatica.
+- Mejorar el aprovechamiento del espacio.
+- Incorporar iconos de tecnologias.
+- Ampliar las evidencias visuales de los proyectos.
+- Completar la auditoria responsive y de accesibilidad.
+
+### Proxima fase
+
+Fase 05: catalogo de proyectos y casos de estudio individuales.

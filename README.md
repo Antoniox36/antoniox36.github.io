@@ -88,3 +88,31 @@ Antonio Ramos
 ---
 
 Currently under development.
+
+## Digital Workspace
+
+The portfolio features a developer-oriented visual identity,
+an interactive terminal, bilingual navigation, featured
+projects and a categorized technology stack.
+
+### Featured projects
+
+- PREVEX
+- Sistema Atenea
+- AireCentinela AI
+
+### Deployment
+
+The website uses GitHub Actions to validate and build the
+Astro project before publishing the generated static files
+to GitHub Pages.
+
+Production URL: https://antoniox36.github.io/
+
+### Current development priorities
+
+- Individual project case studies.
+- Professional and academic journey.
+- Light theme refinement.
+- Responsive and accessibility improvements.
+- Automated testing.

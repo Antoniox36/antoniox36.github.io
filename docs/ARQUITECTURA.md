@@ -146,3 +146,45 @@ La preferencia visual se guarda en localStorage.
 
 Pendiente: identidad visual definitiva, contenido del portafolio,
 SEO avanzado, pruebas automatizadas y despliegue.
+
+## Arquitectura visual v0.2.0
+
+### Componentes
+
+- common/ThemeScript.astro: gestion de apariencia.
+- icons/GitHubIcon.astro: icono SVG reutilizable.
+- layout/SiteHeader.astro: navegacion principal.
+- layout/SiteFooter.astro: pie de pagina bilingue.
+- sections/HomePage.astro: composicion de inicio.
+- sections/Hero.astro: presentacion principal.
+- sections/FeaturedProjects.astro: proyectos destacados.
+- sections/TechStack.astro: tecnologias.
+- ui/Brand.astro: identidad visual.
+- ui/Container.astro: contenedor reutilizable.
+- ui/ProjectCard.astro: presentacion de proyectos.
+- ui/ProjectVisual.astro: recursos visuales.
+- ui/Terminal.astro: terminal interactiva.
+
+### Datos y tipos
+
+- data/site.ts: configuracion general.
+- data/projects.ts: informacion de proyectos.
+- types/site.ts: tipos generales.
+- types/project.ts: tipos de proyectos.
+- i18n/ui.ts: traducciones de interfaz.
+
+### Estilos
+
+- styles/global.css: sistema visual compartido.
+- styles/refinements.css: ajustes de composicion responsive.
+
+### Recursos
+
+Los recursos graficos se organizan dentro de src/assets.
+Las representaciones conceptuales se diferencian de las
+capturas reales de los sistemas.
+
+### Despliegue
+
+.github/workflows/deploy.yml automatiza la instalacion,
+validacion, compilacion y publicacion del directorio dist.

@@ -71,3 +71,36 @@ This project follows Semantic Versioning.
 - Architecture documentation.
 - Technical decision records.
 - Development progress tracking.
+
+## [0.2.0] - 2026-12-15
+
+### Added
+
+- Digital Workspace visual identity.
+- Personal AR monogram.
+- Interactive terminal.
+- Bilingual homepage.
+- Featured project cards and visual previews.
+- Categorized technology stack.
+- Reusable GitHub SVG icon.
+- Responsive layout refinements.
+- GitHub Actions deployment workflow.
+
+### Changed
+
+- Header and footer design.
+- Global theme tokens and typography.
+- Project data architecture.
+- Development documentation.
+
+### Fixed
+
+- Incompatible GitHub icon imports.
+- Tailwind CSS editor language association.
+- Base layout syntax and locale propagation.
+
+### Known issues
+
+- Light theme requires further visual refinement.
+- Full responsive and accessibility audits remain pending.
+- Production deployment requires workflow verification.

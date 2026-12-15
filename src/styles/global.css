@@ -1,1 +1,36 @@
 @import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --action: #0f172a;
+  --action-hover: #334155;
+  --action-text: #ffffff;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #0f172a;
+  --surface: #1e293b;
+  --ink: #f1f5f9;
+  --muted: #cbd5e1;
+  --line: #475569;
+  --action: #e2e8f0;
+  --action-hover: #ffffff;
+  --action-text: #0f172a;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-text: var(--action-text);
+}

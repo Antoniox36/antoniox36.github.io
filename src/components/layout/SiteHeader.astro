@@ -1,0 +1,71 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import { ui } from '../../i18n/ui';
+import type { Locale } from '../../types/site';
+import { siteConfig } from '../../data/site';
+import Container from '../ui/Container.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = ui[locale];
+const homeUrl = getRelativeLocaleUrl(locale);
+const otherLocale = locale === 'es' ? 'en' : 'es';
+const isHome = Astro.url.pathname.replace(/\/$/, '') === homeUrl.replace(/\/$/, '');
+---
+
+<header class="border-b border-line bg-surface">
+  <Container class="flex flex-wrap items-center justify-between gap-4 py-5">
+    <a
+      href={homeUrl}
+      class="rounded-sm text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+    >
+      {siteConfig.author}
+    </a>
+    <div class="flex flex-wrap items-center gap-6">
+      <nav aria-label={t.navigation}>
+        <ul class="flex flex-wrap items-center gap-6 text-sm font-medium">
+          <li>
+            <a
+              href={homeUrl}
+              aria-current={isHome ? 'page' : undefined}
+              class="rounded-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+            >
+              {t.home}
+            </a>
+          </li>
+          <li>
+            <a
+              href={siteConfig.links.github}
+              class="rounded-sm text-muted hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+            >
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <label class="flex items-center gap-2 text-sm text-muted">
+        <span>{t.theme}</span>
+        <select
+          id="theme-select"
+          disabled
+          class="rounded-lg border border-line bg-surface px-3 py-2 text-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+        >
+          <option value="system">{t.system}</option>
+          <option value="light">{t.light}</option>
+          <option value="dark">{t.dark}</option>
+        </select>
+      </label>
+      <a
+        href={getRelativeLocaleUrl(otherLocale)}
+        lang={otherLocale}
+        hreflang={otherLocale}
+        class="rounded-sm text-sm font-medium underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+      >
+        {otherLocale === 'en' ? 'English' : 'Español'}
+      </a>
+    </div>
+  </Container>
+</header>

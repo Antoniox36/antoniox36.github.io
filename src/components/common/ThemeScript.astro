@@ -1,0 +1,53 @@
+<script is:inline>
+  (() => {
+    const key = 'portfolio-theme';
+    const system = window.matchMedia('(prefers-color-scheme: dark)');
+    const root = document.documentElement;
+    const normalize = (value) => (value === 'light' || value === 'dark' ? value : 'system');
+    let preference = 'system';
+
+    try {
+      preference = normalize(localStorage.getItem(key));
+    } catch {
+      // El tema funciona aunque el almacenamiento esté bloqueado.
+    }
+
+    const applyTheme = () => {
+      const dark = preference === 'dark' || (preference === 'system' && system.matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+      root.style.colorScheme = root.dataset.theme;
+
+      const select = document.getElementById('theme-select');
+      if (select instanceof HTMLSelectElement) select.value = preference;
+    };
+
+    applyTheme();
+    system.addEventListener('change', applyTheme);
+
+    window.addEventListener('storage', (event) => {
+      if (event.key === key || event.key === null) {
+        preference = normalize(event.newValue);
+        applyTheme();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const select = document.getElementById('theme-select');
+      if (!(select instanceof HTMLSelectElement)) return;
+
+      select.value = preference;
+      select.disabled = false;
+
+      select.addEventListener('change', () => {
+        preference = normalize(select.value);
+        applyTheme();
+
+        try {
+          localStorage.setItem(key, preference);
+        } catch {
+          // La elección se mantiene durante esta página.
+        }
+      });
+    });
+  })();
+</script>

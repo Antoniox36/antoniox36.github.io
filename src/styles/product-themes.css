@@ -1,0 +1,119 @@
+/* PREVEX — Light */
+
+:root:has(.case-study.product-prevex) {
+  --page: #edf4ef;
+  --surface: #ffffff;
+  --surface-raised: #dcebe4;
+  --ink: #17352d;
+  --muted: #506c61;
+  --line: #c4d7cc;
+  --accent: #176653;
+  --action: #176653;
+  --action-hover: #104b3d;
+  --action-text: #ffffff;
+}
+
+/* PREVEX — Dark */
+
+:root[data-theme='dark']:has(.case-study.product-prevex) {
+  --page: #10221e;
+  --surface: #17332c;
+  --surface-raised: #214239;
+  --ink: #e5f3eb;
+  --muted: #a3bfb0;
+  --line: #34574a;
+  --accent: #80d9b6;
+  --action: #80d9b6;
+  --action-hover: #a8ebcf;
+  --action-text: #10221e;
+}
+
+/* ATENEA — Light */
+
+:root:has(.case-study.product-atenea) {
+  --page: #f7f1e6;
+  --surface: #fffaf1;
+  --surface-raised: #e9ddc5;
+  --ink: #30291f;
+  --muted: #71634f;
+  --line: #d9cbb2;
+  --accent: #795b2c;
+  --action: #795b2c;
+  --action-hover: #5b421d;
+  --action-text: #ffffff;
+}
+
+/* ATENEA — Dark */
+
+:root[data-theme='dark']:has(.case-study.product-atenea) {
+  --page: #121e30;
+  --surface: #1b2a40;
+  --surface-raised: #263850;
+  --ink: #f4ebda;
+  --muted: #bdb7aa;
+  --line: #39485b;
+  --accent: #e1bd7d;
+  --action: #e1bd7d;
+  --action-hover: #f1d6a3;
+  --action-text: #17263c;
+}
+
+/* AIRECENTINELA — Light */
+
+:root:has(.case-study.product-airecentinela) {
+  --page: #edf6fa;
+  --surface: #ffffff;
+  --surface-raised: #dcecf4;
+  --ink: #14354b;
+  --muted: #4d697c;
+  --line: #c5dbe6;
+  --accent: #126c91;
+  --action: #126c91;
+  --action-hover: #0c506e;
+  --action-text: #ffffff;
+}
+
+/* AIRECENTINELA — Dark */
+
+:root[data-theme='dark']:has(.case-study.product-airecentinela) {
+  --page: #0b1929;
+  --surface: #10263b;
+  --surface-raised: #19364d;
+  --ink: #e6f4fa;
+  --muted: #9db9cc;
+  --line: #29475e;
+  --accent: #55d5e9;
+  --action: #55d5e9;
+  --action-hover: #9deaf5;
+  --action-text: #0b1929;
+}
+
+.case-study .product-intro h1 span {
+  color: var(--accent);
+}
+
+.case-study .catalog-eyebrow {
+  color: var(--accent);
+}
+
+.case-study .product-stage {
+  margin-block: clamp(2rem, 5vw, 5rem);
+}
+
+.case-study .case-metrics dd {
+  color: var(--accent);
+}
+
+.case-study.product-atenea .product-intro h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+}
+
+.case-study.product-airecentinela .case-metrics dd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.case-study.product-prevex .product-intro h1 {
+  font-weight: 800;
+}

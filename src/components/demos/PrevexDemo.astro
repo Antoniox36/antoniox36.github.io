@@ -1,0 +1,151 @@
+---
+import type { Locale } from '../../types/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+---
+
+<prevex-demo class="demo-window">
+  <header class="demo-toolbar">
+    <div class="demo-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <strong>PREVEX / Risk assessment</strong>
+
+    <span class="demo-indicator">DEMO</span>
+  </header>
+
+  <div class="demo-body">
+    <div class="demo-heading">
+      <span class="demo-label">01 / PREVEX</span>
+
+      <h3>{es ? 'Evaluación de riesgos' : 'Risk assessment'}</h3>
+
+      <p>
+        {es
+          ? 'Modifica los parámetros para explorar la matriz.'
+          : 'Adjust the parameters to explore the matrix.'}
+      </p>
+    </div>
+
+    <div class="risk-layout">
+      <div class="risk-controls">
+        <label>
+          {es ? 'Probabilidad' : 'Probability'}
+
+          <select data-probability>
+            {Array.from({ length: 5 }, (_, i) => (
+              <option value={i + 1} selected={i === 2}>
+                {i + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label>
+          {es ? 'Impacto' : 'Impact'}
+
+          <select data-impact>
+            {Array.from({ length: 5 }, (_, i) => (
+              <option value={i + 1} selected={i === 3}>
+                {i + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <div class="demo-result">
+          <span>{es ? 'Puntuación ilustrativa' : 'Illustrative score'}</span>
+
+          <strong data-score aria-live="polite">
+            12
+          </strong>
+
+          <small>/ 25</small>
+        </div>
+      </div>
+
+      <div class="risk-matrix-container">
+        <div class="risk-matrix">
+          {Array.from({ length: 25 }, (_, i) => {
+            const impact = 5 - Math.floor(i / 5);
+            const probability = (i % 5) + 1;
+            const score = impact * probability;
+
+            return (
+              <div
+                class:list={[
+                  'risk-cell',
+                  score >= 15 ? 'risk-high' : score >= 8 ? 'risk-medium' : 'risk-low',
+                ]}
+                data-cell
+                data-probability={probability}
+                data-impact={impact}
+              >
+                {score}
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="matrix-caption">{es ? 'Probabilidad × Impacto' : 'Probability × Impact'}</div>
+      </div>
+    </div>
+
+    <p class="demo-disclaimer">
+      {es
+        ? 'Demostración web simplificada. No sustituye una evaluación profesional de riesgos ni reproduce todas las reglas del sistema original.'
+        : 'Simplified web demonstration. It does not replace a professional risk assessment or reproduce every rule of the original system.'}
+    </p>
+  </div>
+</prevex-demo>
+
+<script>
+  class PrevexDemo extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+
+      this.dataset.ready = 'true';
+
+      const probability = this.querySelector<HTMLSelectElement>('select[data-probability]');
+
+      const impact = this.querySelector<HTMLSelectElement>('select[data-impact]');
+
+      const output = this.querySelector('[data-score]');
+
+      const cells = this.querySelectorAll<HTMLElement>('[data-cell]');
+
+      if (!probability || !impact || !output) return;
+
+      const update = () => {
+        const p = Number(probability.value);
+        const i = Number(impact.value);
+
+        output.textContent = String(p * i);
+
+        cells.forEach((cell) => {
+          const active =
+            Number(cell.dataset.probability) === p && Number(cell.dataset.impact) === i;
+
+          cell.classList.toggle('risk-selected', active);
+        });
+      };
+
+      probability.addEventListener('change', update);
+      impact.addEventListener('change', update);
+
+      update();
+    }
+  }
+
+  if (!customElements.get('prevex-demo')) {
+    customElements.define('prevex-demo', PrevexDemo);
+  }
+</script>

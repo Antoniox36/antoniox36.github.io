@@ -1,0 +1,278 @@
+---
+import type { Locale } from '../../types/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const es = locale === 'es';
+---
+
+<environment-demo class="demo-window">
+  <header class="demo-toolbar">
+    <div class="demo-dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <strong>AireCentinela AI / Monitor</strong>
+
+    <span class="demo-indicator">DEMO</span>
+  </header>
+
+  <div class="demo-body">
+    <div class="demo-heading">
+      <span class="demo-label">03 / ENVIRONMENTAL AI</span>
+
+      <h3>{es ? 'Monitoreo ambiental' : 'Environmental monitoring'}</h3>
+    </div>
+
+    <div class="environment-controls">
+      <div class="demo-result">
+        <span data-reading-label>{es ? 'Temperatura' : 'Temperature'}</span>
+
+        <strong data-reading>24.8</strong>
+
+        <small data-unit>°C</small>
+      </div>
+
+      <label>
+        {es ? 'Variable ambiental' : 'Environmental variable'}
+
+        <select data-metric>
+          <option value="temperature">{es ? 'Temperatura' : 'Temperature'}</option>
+
+          <option value="humidity">{es ? 'Humedad' : 'Humidity'}</option>
+
+          <option value="pressure">{es ? 'Presión' : 'Pressure'}</option>
+
+          <option value="eco2">eCO₂</option>
+          <option value="tvoc">TVOC</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="environment-chart">
+      <svg
+        viewBox="0 0 640 270"
+        role="img"
+        aria-label={
+          es ? 'Gráfica de datos ambientales simulados' : 'Chart of simulated environmental data'
+        }
+      >
+        <g data-grid></g>
+        <path data-area class="chart-area"></path>
+        <polyline data-line class="chart-line"></polyline>
+        <g data-points></g>
+      </svg>
+    </div>
+
+    <div class="environment-chart-footer">
+      <span>{es ? '12 muestras simuladas' : '12 simulated samples'}</span>
+
+      <button type="button" data-refresh>
+        {es ? 'Nueva simulación' : 'New simulation'}
+      </button>
+    </div>
+
+    <p class="demo-disclaimer">
+      {es
+        ? 'Datos sintéticos de demostración. No existe conexión con sensores físicos ni se ejecuta el modelo Isolation Forest original.'
+        : 'Synthetic demonstration data. No physical sensors are connected and the original Isolation Forest model is not running.'}
+    </p>
+  </div>
+</environment-demo>
+
+<script>
+  class EnvironmentDemo extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.ready) return;
+
+      this.dataset.ready = 'true';
+
+      const es = document.documentElement.lang === 'es';
+
+      const metrics = {
+        temperature: {
+          label: es ? 'Temperatura' : 'Temperature',
+          unit: '°C',
+          center: 24.8,
+          variation: 1.5,
+          decimals: 1,
+        },
+        humidity: {
+          label: es ? 'Humedad' : 'Humidity',
+          unit: '%',
+          center: 62,
+          variation: 5,
+          decimals: 1,
+        },
+        pressure: {
+          label: es ? 'Presión' : 'Pressure',
+          unit: 'hPa',
+          center: 1008,
+          variation: 3,
+          decimals: 1,
+        },
+        eco2: {
+          label: 'eCO₂',
+          unit: 'ppm',
+          center: 460,
+          variation: 40,
+          decimals: 0,
+        },
+        tvoc: {
+          label: 'TVOC',
+          unit: 'ppb',
+          center: 25,
+          variation: 10,
+          decimals: 0,
+        },
+      };
+
+      const select = this.querySelector<HTMLSelectElement>('[data-metric]');
+
+      const reading = this.querySelector('[data-reading]');
+      const readingLabel = this.querySelector('[data-reading-label]');
+
+      const unit = this.querySelector('[data-unit]');
+      const grid = this.querySelector('[data-grid]');
+      const line = this.querySelector('[data-line]');
+      const area = this.querySelector('[data-area]');
+      const dots = this.querySelector('[data-points]');
+
+      if (!select || !reading || !readingLabel || !unit || !grid || !line || !area || !dots) {
+        return;
+      }
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      const createSVG = (tag: string, attributes: Record<string, string>, content?: string) => {
+        const element = document.createElementNS(svgNS, tag);
+
+        Object.entries(attributes).forEach(([key, value]) => {
+          element.setAttribute(key, value);
+        });
+
+        if (content !== undefined) {
+          element.textContent = content;
+        }
+
+        return element;
+      };
+
+      const draw = () => {
+        const key = select.value as keyof typeof metrics;
+        const metric = metrics[key];
+
+        const values = Array.from({ length: 12 }, (_, i) =>
+          Number(
+            (
+              metric.center +
+              Math.sin(i * 0.6) * metric.variation * 0.5 +
+              (Math.random() - 0.5) * metric.variation
+            ).toFixed(metric.decimals),
+          ),
+        );
+
+        const left = 75;
+        const right = 620;
+        const top = 20;
+        const bottom = 230;
+
+        const min = Math.min(...values) - metric.variation * 0.25;
+
+        const max = Math.max(...values) + metric.variation * 0.25;
+
+        const x = (index: number) => left + (index / (values.length - 1)) * (right - left);
+
+        const y = (value: number) => bottom - ((value - min) / (max - min)) * (bottom - top);
+
+        grid.replaceChildren();
+        dots.replaceChildren();
+
+        for (let i = 0; i <= 4; i++) {
+          const position = top + ((bottom - top) * i) / 4;
+
+          const value = max - ((max - min) * i) / 4;
+
+          grid.append(
+            createSVG('line', {
+              x1: String(left),
+              y1: String(position),
+              x2: String(right),
+              y2: String(position),
+              stroke: 'currentColor',
+              opacity: '0.18',
+              'stroke-dasharray': '4 5',
+            }),
+          );
+
+          grid.append(
+            createSVG(
+              'text',
+              {
+                x: String(left - 12),
+                y: String(position + 4),
+                'text-anchor': 'end',
+                fill: 'currentColor',
+                'font-size': '12',
+              },
+              value.toFixed(metric.decimals),
+            ),
+          );
+        }
+
+        values.forEach((value, index) => {
+          if (index % 3 === 0 || index === values.length - 1) {
+            grid.append(
+              createSVG(
+                'text',
+                {
+                  x: String(x(index)),
+                  y: '255',
+                  'text-anchor': 'middle',
+                  fill: 'currentColor',
+                  'font-size': '11',
+                },
+                String(index + 1),
+              ),
+            );
+          }
+
+          dots.append(
+            createSVG('circle', {
+              cx: String(x(index)),
+              cy: String(y(value)),
+              r: '3',
+              fill: 'var(--demo-accent)',
+            }),
+          );
+        });
+
+        const points = values.map((value, index) => `${x(index)},${y(value)}`).join(' ');
+
+        line.setAttribute('points', points);
+
+        area.setAttribute('d', `M ${left},${bottom} L ${points} L ${right},${bottom} Z`);
+
+        reading.textContent = values[values.length - 1].toFixed(metric.decimals);
+
+        readingLabel.textContent = metric.label;
+        unit.textContent = metric.unit;
+      };
+
+      select.addEventListener('change', draw);
+
+      this.querySelector('[data-refresh]')?.addEventListener('click', draw);
+
+      draw();
+    }
+  }
+
+  if (!customElements.get('environment-demo')) {
+    customElements.define('environment-demo', EnvironmentDemo);
+  }
+</script>

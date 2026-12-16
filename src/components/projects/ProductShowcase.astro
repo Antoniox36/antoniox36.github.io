@@ -5,7 +5,8 @@ import type { ImageMetadata } from 'astro';
 import login from '../../assets/projects/atenea/login.png';
 import analytics from '../../assets/projects/atenea/analytics.png';
 
-import ProjectVisual from '../ui/ProjectVisual.astro';
+import PrevexDemo from '../demos/PrevexDemo.astro';
+import AireCentinelaDemo from '../demos/AireCentinelaDemo.astro';
 
 import type { ProjectId } from '../../types/project';
 import type { Locale } from '../../types/site';
@@ -150,9 +151,11 @@ const images = [
         : 'Original system evidence. Some images have been cropped to protect personal information.'}
     </p>
   </product-showcase>
-) : (
-  <ProjectVisual project={project} locale={locale} />
-)}
+) : project === 'prevex' ? (
+  <PrevexDemo locale={locale} />
+) : project === 'airecentinela' ? (
+  <AireCentinelaDemo locale={locale} />
+) : null}
 
 <script>
   class ProductShowcase extends HTMLElement {

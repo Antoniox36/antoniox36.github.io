@@ -5,9 +5,14 @@ import SiteFooter from '../components/layout/SiteFooter.astro';
 import { siteConfig } from '../data/site';
 import { ui } from '../i18n/ui';
 import type { Locale } from '../types/site';
+import MotionScript from '../components/common/MotionScript.astro';
 
 import '../styles/global.css';
 import '../styles/refinements.css';
+import '../styles/editorial.css';
+import '../styles/product-themes.css';
+import '../styles/demos.css';
+import '../styles/polish.css';
 
 interface Props {
   locale: Locale;
@@ -51,5 +56,7 @@ const pageTitle = `${title} | ${siteConfig.author}`;
     </main>
 
     <SiteFooter locale={locale} />
+
+    <MotionScript />
   </body>
 </html>

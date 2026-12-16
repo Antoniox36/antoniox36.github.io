@@ -2,7 +2,7 @@
 import { ArrowUpRight } from '@lucide/astro';
 import type { Project } from '../../types/project';
 import type { Locale } from '../../types/site';
-import { ui } from '../../i18n/ui';
+import { getProjectUrl } from '../../utils/project-routes';
 import ProjectVisual from './ProjectVisual.astro';
 
 interface Props {
@@ -12,7 +12,6 @@ interface Props {
 }
 
 const { project, locale, featured = false } = Astro.props;
-const t = ui[locale];
 ---
 
 <article
@@ -39,10 +38,10 @@ const t = ui[locale];
     </div>
 
     <a
-      href={project.repository}
+      href={getProjectUrl(locale, project.id)}
       class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent"
     >
-      {t.repository}
+      {locale === 'es' ? 'Ver proyecto' : 'View project'}
       <ArrowUpRight size={17} aria-hidden="true" />
     </a>
   </div>

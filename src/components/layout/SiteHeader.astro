@@ -1,6 +1,8 @@
 ---
 import GitHubIcon from '../icons/GitHubIcon.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getProjectsUrl, getProjectUrl } from '../../utils/project-routes';
+import { projects } from '../../data/projects';
 import { SunMoon } from '@lucide/astro';
 import { ui } from '../../i18n/ui';
 import type { Locale } from '../../types/site';
@@ -15,6 +17,16 @@ const { locale } = Astro.props;
 const t = ui[locale];
 const homeUrl = getRelativeLocaleUrl(locale);
 const otherLocale = locale === 'es' ? 'en' : 'es';
+const path = Astro.url.pathname.replace(/\/$/, '');
+const currentProject = projects.find(
+  (project) => path === getProjectUrl(locale, project.id).replace(/\/$/, ''),
+);
+const inCatalog = path === getProjectsUrl(locale).replace(/\/$/, '');
+const languageUrl = currentProject
+  ? getProjectUrl(otherLocale, currentProject.id)
+  : inCatalog
+    ? getProjectsUrl(otherLocale)
+    : getRelativeLocaleUrl(otherLocale);
 ---
 
 <header class="site-header">
@@ -29,7 +41,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
           <a href={homeUrl}>{t.home}</a>
         </li>
         <li>
-          <a href={`${homeUrl}#projects`}>{t.projects}</a>
+          <a href={getProjectsUrl(locale)}>{t.projects}</a>
         </li>
         <li>
           <a href={`${homeUrl}#technologies`}>{t.technologies}</a>
@@ -50,7 +62,7 @@ const otherLocale = locale === 'es' ? 'en' : 'es';
       </label>
 
       <a
-        href={getRelativeLocaleUrl(otherLocale)}
+        href={languageUrl}
         lang={otherLocale}
         hreflang={otherLocale}
         class="language-control"

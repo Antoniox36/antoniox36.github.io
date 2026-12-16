@@ -29,15 +29,14 @@ const pageTitle = `${title} | ${siteConfig.author}`;
     <meta name="author" content={siteConfig.author} />
     <meta name="generator" content={Astro.generator} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
 
     <title>{pageTitle}</title>
 
     <ThemeScript />
   </head>
 
-  <body class="flex min-h-screen flex-col bg-page font-sans text-ink antialiased">
+  <body id="top" class="flex min-h-screen flex-col bg-page font-sans text-ink antialiased">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-3 focus:text-ink focus:outline-2 focus:outline-offset-4 focus:outline-ink"

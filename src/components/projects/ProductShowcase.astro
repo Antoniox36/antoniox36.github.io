@@ -1,0 +1,414 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+import login from '../../assets/projects/atenea/login.png';
+import analytics from '../../assets/projects/atenea/analytics.png';
+
+import ProjectVisual from '../ui/ProjectVisual.astro';
+
+import type { ProjectId } from '../../types/project';
+import type { Locale } from '../../types/site';
+
+interface Props {
+  project: ProjectId;
+  locale: Locale;
+}
+
+const { project, locale } = Astro.props;
+const es = locale === 'es';
+
+const labels: Record<string, Record<Locale, string>> = {
+  agenda: {
+    es: 'Agenda de aprendizaje',
+    en: 'Learning agenda',
+  },
+  analitica: {
+    es: 'Analítica académica',
+    en: 'Academic analytics',
+  },
+  calendario: {
+    es: 'Calendario de tutorías',
+    en: 'Tutoring calendar',
+  },
+  recursos: {
+    es: 'Recursos académicos',
+    en: 'Learning resources',
+  },
+};
+
+const captures = Object.entries(
+  import.meta.glob<{ default: ImageMetadata }>('../../assets/projects/*/capture-*.{png,jpg,webp}', {
+    eager: true,
+  }),
+)
+  .filter(([path]) => path.includes(`/projects/${project}/`))
+  .map(([path, module]) => {
+    const name =
+      path
+        .split('/')
+        .pop()
+        ?.replace(/^capture-/, '')
+        .replace(/\.[^.]+$/, '') ?? '';
+
+    return {
+      image: module.default,
+      label: labels[name]?.[locale] ?? name.replace(/-/g, ' '),
+    };
+  });
+
+const images = [
+  ...captures,
+  ...(project === 'atenea'
+    ? [
+        {
+          image: login,
+          label: es ? 'Inicio de sesión' : 'Sign in',
+        },
+        ...(captures.some(({ image }) => image.src.includes('capture-analitica'))
+          ? []
+          : [
+              {
+                image: analytics,
+                label: es ? 'Analítica' : 'Analytics',
+              },
+            ]),
+      ]
+    : []),
+];
+---
+
+{images.length > 0 ? (
+  <product-showcase class="showcase">
+    <div class="showcase-toolbar">
+      <div class="showcase-window">
+        <span />
+        <span />
+        <span />
+      </div>
+
+      <span class="showcase-heading">{es ? 'Explora el producto' : 'Explore the product'}</span>
+
+      <span class="showcase-counter" aria-live="polite">
+        01 / {String(images.length).padStart(2, '0')}
+      </span>
+    </div>
+
+    <div class="showcase-stage">
+      {images.map(({ image, label }, index) => (
+        <figure class="showcase-slide" data-slide hidden={index !== 0}>
+          <a
+            href={image.src}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${es ? 'Ampliar' : 'Enlarge'}: ${label}`}
+          >
+            <Image
+              src={image}
+              alt={label}
+              width={Math.min(image.width, 1600)}
+              format="webp"
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+          </a>
+
+          <figcaption>{label}</figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="showcase-navigation">
+      <button type="button" data-prev aria-label={es ? 'Anterior' : 'Previous'}>
+        ←
+      </button>
+
+      <span>{es ? 'Interfaces del sistema' : 'System interfaces'}</span>
+
+      <button type="button" data-next aria-label={es ? 'Siguiente' : 'Next'}>
+        →
+      </button>
+    </div>
+
+    <div class="showcase-thumbnails">
+      {images.map(({ image, label }, index) => (
+        <button
+          type="button"
+          data-thumbnail={index}
+          aria-label={label}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+        >
+          <Image src={image} alt="" width={240} format="webp" loading="lazy" />
+
+          <span>{label}</span>
+        </button>
+      ))}
+    </div>
+
+    <p class="showcase-note">
+      {es
+        ? 'Evidencias del sistema original. Algunas imágenes han sido recortadas para proteger información personal.'
+        : 'Original system evidence. Some images have been cropped to protect personal information.'}
+    </p>
+  </product-showcase>
+) : (
+  <ProjectVisual project={project} locale={locale} />
+)}
+
+<script>
+  class ProductShowcase extends HTMLElement {
+    connectedCallback() {
+      if (this.dataset.initialized === 'true') return;
+
+      this.dataset.initialized = 'true';
+
+      const slides = Array.from(this.querySelectorAll<HTMLElement>('[data-slide]'));
+
+      const thumbnails = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-thumbnail]'));
+
+      const counter = this.querySelector('.showcase-counter');
+
+      let current = 0;
+
+      const show = (index: number) => {
+        if (!slides.length) return;
+
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, position) => {
+          slide.hidden = position !== current;
+        });
+
+        thumbnails.forEach((thumbnail, position) => {
+          thumbnail.setAttribute('aria-pressed', String(position === current));
+        });
+
+        if (counter) {
+          counter.textContent =
+            `${String(current + 1).padStart(2, '0')} / ` + String(slides.length).padStart(2, '0');
+        }
+      };
+
+      this.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+
+      this.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+
+      thumbnails.forEach((thumbnail, index) => {
+        thumbnail.addEventListener('click', () => show(index));
+      });
+
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          show(current - 1);
+        }
+
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          show(current + 1);
+        }
+      });
+
+      show(0);
+    }
+  }
+
+  if (!customElements.get('product-showcase')) {
+    customElements.define('product-showcase', ProductShowcase);
+  }
+</script>
+
+<style>
+  .showcase {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .showcase-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .showcase-window {
+    display: flex;
+    gap: 6px;
+  }
+
+  .showcase-window span {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.6;
+  }
+
+  .showcase-heading,
+  .showcase-counter {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .showcase-stage {
+    padding: clamp(1rem, 4vw, 3rem);
+    background: radial-gradient(
+      ellipse at center,
+      color-mix(in srgb, var(--action) 9%, var(--surface)),
+      var(--surface)
+    );
+  }
+
+  .showcase-slide {
+    margin: 0;
+  }
+
+  .showcase-slide[hidden] {
+    display: none;
+  }
+
+  .showcase-slide:not([hidden]) {
+    animation: showcase-enter 450ms ease both;
+  }
+
+  .showcase-slide a {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .showcase-slide img {
+    display: block;
+    width: 100%;
+    height: clamp(240px, 42vw, 650px);
+    object-fit: contain;
+    border-radius: 4px;
+  }
+
+  .showcase-slide figcaption {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .showcase-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .showcase-navigation button {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition:
+      background 200ms ease,
+      color 200ms ease;
+  }
+
+  .showcase-navigation button:hover {
+    background: var(--action);
+    color: var(--action-text);
+  }
+
+  .showcase-thumbnails {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0 1.5rem 1.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+
+  .showcase-thumbnails button {
+    flex: 0 0 150px;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    opacity: 0.55;
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition:
+      opacity 200ms ease,
+      border-color 200ms ease;
+  }
+
+  .showcase-thumbnails button:hover,
+  .showcase-thumbnails button[aria-pressed='true'] {
+    opacity: 1;
+    border-color: var(--action);
+  }
+
+  .showcase-thumbnails img {
+    display: block;
+    width: 100%;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 3px;
+  }
+
+  .showcase-thumbnails span {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.7rem;
+    text-align: left;
+  }
+
+  .showcase-note {
+    padding: 0 1.5rem 1.5rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  @keyframes showcase-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .showcase-toolbar {
+      padding: 1rem;
+    }
+
+    .showcase-heading {
+      display: none;
+    }
+
+    .showcase-thumbnails button {
+      flex-basis: 120px;
+    }
+
+    .showcase-stage {
+      padding: 0.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-slide,
+    .showcase-thumbnails button,
+    .showcase-navigation button {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>

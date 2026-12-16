@@ -117,3 +117,28 @@ No incrementar la versión a 0.3.0 hasta completar la revisión técnica y visua
 - Código fuente actualizado.
 
 El código fuente y los resultados verificables prevalecen sobre las afirmaciones históricas de cualquier conversación.
+
+## Revision visual y funcional - 2026-12-15
+
+Version actual: 0.2.0.
+Fase activa: 05 - Presentacion de productos.
+
+Estado confirmado:
+
+- Identidad editorial implementada.
+- Inicio y rutas bilingues funcionales.
+- Identidades cromaticas independientes.
+- Galeria original de Atenea funcional.
+- Demostracion interactiva de PREVEX funcional.
+- Cinco variables ambientales simuladas en AireCentinela.
+- Temas claro y oscuro funcionales.
+- Navegacion bilingue conservando la ruta.
+- 16 de 17 pruebas visuales superadas.
+
+Pendiente:
+
+- Aprovechamiento del espacio.
+- Validacion de polish.css y MotionScript.astro.
+- Refinamiento de las paginas individuales.
+- Consolidacion de tablas historicas de documentacion.
+- Publicacion de la version 0.3.0.

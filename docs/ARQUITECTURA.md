@@ -188,3 +188,27 @@ capturas reales de los sistemas.
 
 .github/workflows/deploy.yml automatiza la instalacion,
 validacion, compilacion y publicacion del directorio dist.
+
+## Revision visual y funcional - 2026-12-15
+
+### Componentes de demostracion
+
+- src/components/demos/PrevexDemo.astro
+- src/components/demos/AireCentinelaDemo.astro
+- src/components/projects/ProductShowcase.astro
+
+ProductShowcase centraliza la seleccion de demostraciones
+y galerias de productos.
+
+### Capas de estilos
+
+- global.css: fundamentos.
+- refinements.css: ajustes iniciales.
+- editorial.css: identidad global.
+- product-themes.css: identidades individuales.
+- demos.css: ventanas interactivas.
+- projects.css: catalogo y casos de estudio.
+- polish.css: refinamiento espacial pendiente de validar.
+
+MotionScript.astro introduce animaciones progresivas
+mediante IntersectionObserver, pendiente de validacion.

@@ -174,3 +174,18 @@ Se sustituye la compilacion predeterminada de Jekyll
 por un workflow de GitHub Actions compatible con Astro.
 
 La publicacion requiere superar npm run validate.
+
+## Revision visual y funcional - 2026-12-15
+
+### Identidad visual y demostraciones
+
+- Mantener una identidad editorial global.
+- PREVEX: verde petroleo.
+- Atenea: dorado y azul profundo.
+- AireCentinela: azul y cian.
+- Priorizar capturas originales cuando existan.
+- Identificar explicitamente los datos simulados.
+- Reutilizar componentes entre rutas.
+- Utilizar CSS y APIs nativas para animaciones.
+- Respetar prefers-reduced-motion.
+- No incorporar dependencias innecesarias.

@@ -339,3 +339,20 @@ Su verificacion definitiva depende del resultado del workflow.
 ### Proxima fase
 
 Fase 05: catalogo de proyectos y casos de estudio individuales.
+
+## Revision visual y funcional - 2026-12-15
+
+### Resultados de aceptacion
+
+| Apartado                    | Resultado |
+| --------------------------- | --------- |
+| Inicio                      | 2/3       |
+| PREVEX                      | 3/3       |
+| Atenea                      | 3/3       |
+| AireCentinela               | 4/4       |
+| Temas, idiomas y responsive | 4/4       |
+| Total                       | 16/17     |
+
+La distribucion espacial sigue pendiente de refinamiento.
+
+La fase 05 permanece abierta.

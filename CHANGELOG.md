@@ -104,3 +104,17 @@ This project follows Semantic Versioning.
 - Light theme requires further visual refinement.
 - Full responsive and accessibility audits remain pending.
 - Production deployment requires workflow verification.
+
+## Revision visual y funcional - 2026-12-15
+
+### Unreleased - Visual development
+
+- Redesigned the homepage with an editorial composition.
+- Added bilingual product pages and individual color themes.
+- Added original Atenea screenshots.
+- Added interactive PREVEX risk assessment demonstration.
+- Added environmental charts with five simulated variables.
+- Passed 16 of 17 visual acceptance checks.
+- Spatial refinements and scroll animations pending validation.
+
+The current released version remains 0.2.0.

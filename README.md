@@ -116,3 +116,22 @@ Production URL: https://antoniox36.github.io/
 - Light theme refinement.
 - Responsive and accessibility improvements.
 - Automated testing.
+
+## Revision visual y funcional - 2026-12-15
+
+### Current development status
+
+The portfolio includes three individual product experiences:
+
+- PREVEX: interactive risk assessment demonstration.
+- Sistema Atenea: original application screenshots.
+- AireCentinela AI: simulated environmental monitoring.
+
+The website supports Spanish and English, light and dark
+themes, and responsive layouts.
+
+Demonstrations are simplified web implementations.
+Environmental measurements are synthetic.
+
+Version 0.2.0 remains active while the visual redesign
+for version 0.3.0 is being developed.

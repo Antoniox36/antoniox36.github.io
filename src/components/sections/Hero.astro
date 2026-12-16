@@ -1,9 +1,6 @@
 ---
-import GitHubIcon from '../icons/GitHubIcon.astro';
-import { ArrowDown } from '@lucide/astro';
-import Terminal from '../ui/Terminal.astro';
+import { ArrowDownRight, ArrowUpRight } from '@lucide/astro';
 import { siteConfig } from '../../data/site';
-import { ui } from '../../i18n/ui';
 import type { Locale } from '../../types/site';
 
 interface Props {
@@ -11,98 +8,244 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const t = ui[locale];
+const es = locale === 'es';
 ---
 
-<section id="home" class="hero workspace-container" aria-labelledby="page-title">
-  <div class="hero-copy">
-    <p class="eyebrow">{t.workspace} / 2026</p>
+<section class="workspace-container personal-intro">
+  <div class="intro-meta editorial-label">
+    <span>{es ? 'Desarrollo de software' : 'Software development'}/ El Salvador</span>
 
-    <p class="mt-7 font-mono text-sm text-muted">
-      {siteConfig.author} — {t.developer}
-    </p>
+    <span class="intro-edition">Portfolio — 2026</span>
+  </div>
 
-    <h1 id="page-title" class="hero-title">
-      {t.heroFirst}
-      <span>{t.heroSecond}</span>
+  <div class="intro-composition">
+    <h1 class="personal-name">
+      <span>Antonio</span>
+      <span>
+        Ramos<span class="name-period">.</span>
+      </span>
     </h1>
 
-    <p class="mt-7 max-w-xl text-lg leading-relaxed text-muted">{t.introduction}</p>
+    <div class="orbital-art" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle
+          cx="200"
+          cy="200"
+          r="185"
+          stroke="currentColor"
+          stroke-dasharray="2 8"
+          opacity=".35"
+        />
 
-    <div class="mt-9 flex flex-wrap gap-3">
-      <a href="#projects" class="button-primary">
-        {t.explore}
-        <ArrowDown size={17} aria-hidden="true" />
-      </a>
+        <circle cx="200" cy="200" r="150" stroke="currentColor" />
 
-      <a href={siteConfig.links.github} class="button-secondary">
-        <GitHubIcon size={18} />
-        GitHub
-      </a>
+        <g class="orbital-motion">
+          {Array.from({ length: 6 }, (_, i) => (
+            <ellipse
+              cx="200"
+              cy="200"
+              rx="65"
+              ry="150"
+              transform={`rotate(${i * 30} 200 200)`}
+              stroke="currentColor"
+              opacity=".7"
+            />
+          ))}
+
+          <circle cx="200" cy="50" r="7" fill="currentColor" />
+
+          <circle cx="200" cy="350" r="4" fill="currentColor" />
+        </g>
+
+        <circle cx="200" cy="200" r="30" stroke="currentColor" opacity=".5" />
+
+        <circle cx="200" cy="200" r="6" fill="currentColor" />
+
+        <path d="M200 0 V20 M200 380 V400 M0 200 H20 M380 200 H400" stroke="currentColor" />
+      </svg>
+
+      <span class="orbital-caption editorial-label">Systems / Logic / Design</span>
     </div>
   </div>
 
-  <div class="hero-terminal">
-    <div class="terminal-label">
-      <span>01 / INTERACTIVE WORKSPACE</span>
-      <span class="status-dot" aria-hidden="true"></span>
+  <div class="intro-bottom">
+    <div>
+      <p class="intro-statement">
+        {es ? 'Software, datos e ingeniería aplicada.' : 'Software, data and applied engineering.'}
+      </p>
+
+      <p class="intro-description">
+        {es
+          ? 'Estudiante y desarrollador de software. Construyo sistemas que conectan tecnología, lógica y necesidades reales.'
+          : 'Student and software developer. I build systems that connect technology, logic and real-world needs.'}
+      </p>
     </div>
 
-    <Terminal locale={locale} />
+    <div class="intro-links">
+      <a href="#projects" class="editorial-link">
+        {es ? 'Explorar proyectos' : 'Explore projects'}
+        <ArrowDownRight size={22} aria-hidden="true" />
+      </a>
 
-    <div class="mt-4 flex justify-between font-mono text-[10px] text-muted">
-      <span>ANTONIOX36</span>
-      <span>SOFTWARE / DATA / HARDWARE</span>
+      <a href={siteConfig.links.github} class="editorial-link">
+        GitHub
+        <ArrowUpRight size={18} aria-hidden="true" />
+      </a>
     </div>
   </div>
 </section>
 
 <style>
-  .hero {
+  .personal-intro {
+    padding-top: clamp(3rem, 7vw, 7rem);
+    padding-bottom: clamp(3rem, 5vw, 6rem);
+  }
+
+  .intro-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .intro-composition {
     display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
     align-items: center;
     gap: 3rem;
-    padding-block: clamp(4rem, 9vw, 8rem);
+    padding-block: clamp(3rem, 6vw, 6rem);
   }
 
-  .hero-title {
-    margin-top: 1rem;
-    font-size: clamp(2.8rem, 6.5vw, 5.6rem);
-    line-height: 1.04;
-    font-weight: 700;
-    letter-spacing: -0.065em;
+  .personal-name {
+    font-size: clamp(5rem, 12vw, 13rem);
+    font-weight: 750;
+    line-height: 0.85;
+    letter-spacing: -0.085em;
   }
 
-  .hero-title span {
+  .personal-name > span {
     display: block;
+    animation: name-enter 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .personal-name > span:nth-child(2) {
+    animation-delay: 100ms;
+  }
+
+  .name-period {
     color: var(--accent);
   }
 
-  .hero-terminal {
-    min-width: 0;
+  .orbital-art {
+    position: relative;
+    width: min(100%, 420px);
+    justify-self: end;
+    color: var(--accent);
   }
 
-  .terminal-label {
+  .orbital-art svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .orbital-motion {
+    transform-origin: 200px 200px;
+    animation: orbital-rotation 70s linear infinite;
+  }
+
+  .orbital-caption {
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.62rem;
+  }
+
+  .intro-bottom {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    margin-bottom: 0.8rem;
+    gap: 3rem;
+    border-top: 1px solid var(--line);
+    padding-top: 2rem;
+  }
+
+  .intro-statement {
+    font-size: clamp(1.4rem, 2.5vw, 2.3rem);
+    font-weight: 550;
+    letter-spacing: -0.04em;
+  }
+
+  .intro-description {
+    max-width: 55ch;
+    margin-top: 0.8rem;
     color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
+    line-height: 1.7;
   }
 
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+  .intro-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-shrink: 0;
   }
 
-  @media (min-width: 1024px) {
-    .hero {
-      grid-template-columns: 1.2fr 0.8fr;
+  @keyframes orbital-rotation {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes name-enter {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .intro-composition {
+      gap: 1rem;
+    }
+
+    .personal-name {
+      font-size: clamp(4rem, 12vw, 8rem);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .intro-edition {
+      display: none;
+    }
+
+    .intro-composition {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .personal-name {
+      font-size: clamp(3.8rem, 17vw, 7rem);
+    }
+
+    .orbital-art {
+      width: 150px;
+      justify-self: end;
+    }
+
+    .intro-bottom {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbital-motion,
+    .personal-name > span {
+      animation: none;
     }
   }
 </style>

@@ -1,65 +1,144 @@
 ---
-import { CodeXml, Database, Cpu, GitBranch } from '@lucide/astro';
 import type { Locale } from '../../types/site';
-import { ui } from '../../i18n/ui';
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const t = ui[locale];
+const es = locale === 'es';
 
 const groups = [
   {
-    icon: CodeXml,
-    title: locale === 'es' ? 'Desarrollo de software' : 'Software development',
-    items: ['Python', 'Java', 'TypeScript', 'JavaScript', 'Astro', 'PySide6'],
+    number: '01',
+    title: es ? 'Desarrollo de software' : 'Software development',
+    tools: ['Python', 'Java', 'TypeScript', 'JavaScript', 'Astro', 'PySide6'],
   },
   {
-    icon: Database,
-    title: locale === 'es' ? 'Datos y almacenamiento' : 'Data and storage',
-    items: ['SQL', 'MySQL', 'SQLite', 'Pentaho', 'RapidMiner'],
+    number: '02',
+    title: es ? 'Datos y analítica' : 'Data and analytics',
+    tools: ['SQL', 'MySQL', 'SQLite', 'Pentaho', 'RapidMiner'],
   },
   {
-    icon: Cpu,
-    title: locale === 'es' ? 'Hardware e IA' : 'Hardware and AI',
-    items: ['Arduino', 'C++', 'PyQt6', 'Matplotlib', 'Isolation Forest'],
+    number: '03',
+    title: es ? 'Hardware e inteligencia artificial' : 'Hardware and AI',
+    tools: ['Arduino', 'C++', 'PyQt6', 'Matplotlib', 'Isolation Forest'],
   },
   {
-    icon: GitBranch,
-    title: locale === 'es' ? 'Entorno de desarrollo' : 'Development environment',
-    items: ['Git', 'GitHub', 'VS Code', 'PowerShell', 'Node.js', 'npm'],
+    number: '04',
+    title: es ? 'Herramientas de desarrollo' : 'Development tools',
+    tools: ['Git', 'GitHub', 'VS Code', 'PowerShell', 'Node.js', 'npm'],
   },
 ];
 ---
 
-<section
-  id="technologies"
-  class="workspace-container border-t border-line py-20"
-  aria-labelledby="technologies-title"
->
-  <p class="eyebrow">03 / {t.toolkit}</p>
+<section id="technologies" class="workspace-container editorial-section capabilities">
+  <div class="capabilities-heading">
+    <p class="editorial-label">02 — {es ? 'Capacidades' : 'Capabilities'}</p>
 
-  <h2 id="technologies-title" class="section-title mt-5">
-    {t.toolkitHeading}
-  </h2>
+    <h2 class="editorial-heading">
+      {es ? 'Las herramientas detrás del trabajo.' : 'The tools behind the work.'}
+    </h2>
 
-  <p class="mt-4 max-w-2xl text-muted">{t.toolkitDescription}</p>
+    <p class="capabilities-description">
+      {es
+        ? 'Tecnologías utilizadas en proyectos de software, gestión de datos y sistemas electrónicos.'
+        : 'Technologies used across software, data management and electronic systems.'}
+    </p>
+  </div>
 
-  <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-    {groups.map(({ icon: Icon, title, items }) => (
-      <article class="panel p-6">
-        <Icon size={26} class="text-accent" aria-hidden="true" />
+  <div class="capabilities-list">
+    {groups.map((group) => (
+      <div class="capability-row">
+        <span class="capability-number">{group.number}</span>
 
-        <h3 class="mt-5 text-base font-semibold">{title}</h3>
+        <h3>{group.title}</h3>
 
-        <div class="mt-5 flex flex-wrap gap-2">
-          {items.map((item) => (
-            <span class="tech-tag">{item}</span>
+        <ul>
+          {group.tools.map((tool) => (
+            <li>{tool}</li>
           ))}
-        </div>
-      </article>
+        </ul>
+      </div>
     ))}
   </div>
 </section>
+
+<style>
+  .capabilities-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    align-items: end;
+    gap: 2rem;
+    margin-bottom: 4rem;
+  }
+
+  .capabilities-heading > .editorial-label {
+    grid-column: 1 / -1;
+  }
+
+  .capabilities-description {
+    color: var(--muted);
+    line-height: 1.7;
+    max-width: 35ch;
+  }
+
+  .capabilities-list {
+    border-top: 1px solid var(--line);
+  }
+
+  .capability-row {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: center;
+    gap: 2rem;
+    padding-block: 2.5rem;
+    border-bottom: 1px solid var(--line);
+    transition: background 250ms ease;
+  }
+
+  .capability-row:hover {
+    background: var(--surface);
+  }
+
+  .capability-number {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  .capability-row h3 {
+    font-size: clamp(1.1rem, 2vw, 1.6rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  .capability-row ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.3rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .capability-row li:not(:last-child)::after {
+    content: ' /';
+    margin-left: 1rem;
+    opacity: 0.5;
+  }
+
+  @media (max-width: 768px) {
+    .capabilities-heading {
+      grid-template-columns: 1fr;
+    }
+
+    .capability-row {
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .capability-row ul {
+      grid-column: 2;
+    }
+  }
+</style>

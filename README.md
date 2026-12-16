@@ -10,9 +10,9 @@ and professional growth.
 
 ## Project status
 
-- Version: 0.1.0
+- Version: 0.2.0
 - Status: Under development
-- Deployment: GitHub Pages (planned)
+- Deployment: GitHub Pages via GitHub Actions
 - License: Not yet defined
 
 ## Technology stack
@@ -61,7 +61,7 @@ The development server is available at http://localhost:4321.
 | npm run format:check | Verify code formatting      |
 | npm run validate     | Run all project validations |
 
-## Planned features
+## Implemented and planned features
 
 - Responsive and minimalist interface.
 - Light and dark themes.
@@ -73,6 +73,8 @@ The development server is available at http://localhost:4321.
 - Automated deployment.
 
 ## Documentation
+
+- [Development context](docs/CONTEXTO.md)
 
 - [Development progress](docs/PROGRESO.md)
 - [Architecture](docs/ARQUITECTURA.md)

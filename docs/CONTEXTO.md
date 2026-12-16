@@ -5,140 +5,179 @@
 - Proyecto: Portafolio personal de Antonio Ramos.
 - Repositorio: https://github.com/Antoniox36/antoniox36.github.io
 - Producción: https://antoniox36.github.io/
-- Versión base: 0.2.0.
-- Fase actual: 05.
+- Versión actual: 0.2.0.
 - Rama principal: main.
+- Fase activa: 05 — Cierre de presentación de productos.
+- Última actualización: 15/12/2026.
 
 ## Objetivo
 
-Construir un portafolio profesional con identidad visual propia que presente productos de software, capacidades técnicas y trayectoria del desarrollador.
+Construir un portafolio profesional con identidad visual propia
+que presente productos de software, capacidades técnicas,
+formación académica y trayectoria del desarrollador.
 
-El sitio no debe parecer una plantilla genérica ni un dashboard administrativo.
+El sitio debe evitar la apariencia de una plantilla genérica
+o de un dashboard administrativo.
 
-## Tecnologías
+## Stack tecnológico
 
-- Astro.
-- TypeScript.
-- Tailwind CSS.
-- Lucide.
-- Node.js y npm.
-- ESLint y Prettier.
-- GitHub Actions y GitHub Pages.
+- Astro 7.5.1.
+- TypeScript 6.0.3.
+- Tailwind CSS 4.3.5.
+- Lucide 1.91.0.
+- Node.js 24.24.0.
+- npm 11.21.3.
+- ESLint 10.17.0.
+- Prettier 3.10.3.
+- GitHub Actions.
+- GitHub Pages.
 
-Arquitectura estática, modular, bilingüe y compatible con temas claro y oscuro.
+Arquitectura estática, modular y bilingüe.
 
 ## Proyectos incluidos
 
-- PREVEX: sistema de prevención de riesgos laborales.
-- Sistema Atenea: plataforma de gestión de tutorías.
-- AireCentinela AI: sistema de monitoreo ambiental y detección de anomalías.
+### PREVEX
 
-VeloApex queda excluido del portafolio.
+Sistema de prevención de riesgos laborales.
 
-## Estado actual
+- Identidad verde petróleo.
+- Demostración interactiva de evaluación de riesgos.
+- Matriz de probabilidad e impacto.
 
-Las fases 00, 01 y 02 están completadas.
+Repositorio:
+https://github.com/Antoniox36/PREVEX
 
-Las fases 03 y 04 fueron implementadas, pero requieren revisión artística.
+### Sistema Atenea
 
-La fase 05 dispone de catálogo, rutas individuales, datos de casos de estudio y componentes de presentación.
+Sistema de gestión de tutorías.
 
-Sistema Atenea cuenta con evidencias extraídas de sus documentos originales.
+- Identidad dorada y azul profundo.
+- Galería de capturas originales.
+- Evidencias visuales extraídas de documentación del proyecto.
 
-PREVEX y AireCentinela AI todavía requieren demostraciones visuales propias.
+Repositorio:
+https://github.com/Antoniox36/sistema_atenea
 
-La fase 10 tiene infraestructura de despliegue adelantada.
+### AireCentinela AI
 
-## Problemas identificados
+Sistema de monitoreo ambiental y detección de anomalías.
 
-- Exceso de tarjetas y contenedores.
-- Composición visual repetitiva.
-- Identidad artística insuficiente.
-- Escasez de evidencias visuales en dos productos.
-- Tema claro pendiente de refinamiento.
-- Animaciones demasiado básicas.
-- Documentación con estados históricos que necesitan consolidación.
+- Identidad azul y cian.
+- Demostración de cinco variables ambientales.
+- Gráficas interactivas con datos sintéticos.
+
+Repositorio:
+https://github.com/Antoniox36/AireCentinela-AI
+
+VeloApex queda excluido del catálogo.
+
+## Estado del desarrollo
+
+| Fase | Descripción                      | Estado                       |
+| ---- | -------------------------------- | ---------------------------- |
+| 00   | Entorno                          | Completada                   |
+| 01   | Inicialización                   | Completada                   |
+| 02   | Arquitectura                     | Completada                   |
+| 03   | Identidad visual                 | Completada                   |
+| 04   | Página principal                 | Completada                   |
+| 05   | Presentación de productos        | En cierre                    |
+| 06   | Perfil y trayectoria             | Pendiente                    |
+| 07   | Internacionalización             | Parcial                      |
+| 08   | SEO, accesibilidad y rendimiento | Parcial                      |
+| 09   | Pruebas automatizadas            | Pendiente                    |
+| 10   | Despliegue                       | Infraestructura implementada |
+| 11   | Lanzamiento estable              | Pendiente                    |
+
+## Funcionalidades implementadas
+
+- Identidad editorial Digital Workspace.
+- Monograma personal AR.
+- Terminal interactiva.
+- Página principal bilingüe.
+- Catálogo de proyectos.
+- Páginas individuales de productos.
+- Identidades cromáticas independientes.
+- Galería original de Sistema Atenea.
+- Demostraciones de PREVEX y AireCentinela AI.
+- Temas claro, oscuro y automático.
+- Navegación entre idiomas conservando la ruta.
+- Animaciones progresivas mediante IntersectionObserver.
+- Compatibilidad con movimiento reducido.
+- Despliegue automatizado mediante GitHub Actions.
+
+## Validación
+
+El usuario confirmó 16 de 17 pruebas de aceptación visual
+y funcional.
+
+Las demostraciones, galerías, temas e idiomas funcionan.
+
+La compilación posterior a la integración de polish.css
+y MotionScript.astro fue exitosa.
+
+La revisión visual definitiva del aprovechamiento del
+espacio y las animaciones continúa pendiente.
 
 ## Dirección artística
 
 Digital Workspace — Product Showcase.
 
-Priorizar:
+Principios:
 
 - Composición editorial.
-- Identidad personal reconocible.
 - Tipografía expresiva.
+- Identidad personal reconocible.
+- Distribuciones asimétricas.
 - Presentación visual de productos.
 - Evidencias auténticas.
 - Demostraciones interactivas.
 - Animaciones con propósito.
-- Diseños diferenciados por proyecto.
 - Accesibilidad y rendimiento.
 
-No utilizar imágenes generadas como supuestas evidencias de funcionamiento.
+Evitar diseños repetitivos basados exclusivamente en tarjetas.
 
-Las reconstrucciones y simulaciones deben identificarse explícitamente.
+No presentar imágenes generadas como evidencias reales.
+Identificar explícitamente las reconstrucciones y simulaciones.
 
 ## Metodología obligatoria
 
-1. Revisar los archivos reales antes de modificar código.
+1. Revisar los archivos reales antes de modificarlos.
 2. Trabajar mediante bloques funcionales completos.
 3. Proporcionar comandos de creación cuando sean necesarios.
 4. Indicar rutas exactas.
 5. Entregar códigos completos directamente en el chat.
-6. Diferenciar comandos de terminal y código para archivos.
-7. Utilizar ZIP únicamente para recursos gráficos cuando sea conveniente.
-8. Evitar instalaciones innecesarias.
+6. Diferenciar terminal y editor.
+7. Utilizar ZIP únicamente para recursos gráficos cuando convenga.
+8. Evitar dependencias innecesarias.
 9. Ejecutar validación integral.
 10. Revisar visualmente los resultados.
-11. Actualizar documentación.
+11. Actualizar la documentación.
 12. Realizar commits y verificar GitHub.
 
 No cerrar una fase únicamente porque el código compila.
 
 ## Próxima intervención
 
-Consolidar el estado local y revisar la arquitectura visual completa.
+- Consolidar la documentación histórica.
+- Confirmar el último despliegue.
+- Revisar el aprovechamiento del espacio.
+- Cerrar la fase 05 y preparar la versión 0.3.0.
+- Comenzar la fase 06: perfil y trayectoria personal.
 
-Rediseñar de manera coherente la página principal, el catálogo y los casos de estudio.
+## Recuperación del contexto
 
-Implementar demostraciones diferenciadas para PREVEX y AireCentinela AI.
+Al continuar desde otra conversación, revisar:
 
-No incrementar la versión a 0.3.0 hasta completar la revisión técnica y visual.
+1. docs/CONTEXTO.md
+2. docs/PROGRESO.md
+3. docs/ARQUITECTURA.md
+4. docs/DECISIONES.md
+5. CHANGELOG.md
+6. Historial reciente de Git.
+7. Código fuente actualizado.
 
-## Fuentes de continuidad
+El código y los resultados verificables prevalecen sobre
+las afirmaciones históricas de cualquier conversación.
 
-- docs/CONTEXTO.md
-- docs/PROGRESO.md
-- docs/ARQUITECTURA.md
-- docs/DECISIONES.md
-- CHANGELOG.md
-- Historial de Git.
-- Código fuente actualizado.
-
-El código fuente y los resultados verificables prevalecen sobre las afirmaciones históricas de cualquier conversación.
-
-## Revision visual y funcional - 2026-12-15
-
-Version actual: 0.2.0.
-Fase activa: 05 - Presentacion de productos.
-
-Estado confirmado:
-
-- Identidad editorial implementada.
-- Inicio y rutas bilingues funcionales.
-- Identidades cromaticas independientes.
-- Galeria original de Atenea funcional.
-- Demostracion interactiva de PREVEX funcional.
-- Cinco variables ambientales simuladas en AireCentinela.
-- Temas claro y oscuro funcionales.
-- Navegacion bilingue conservando la ruta.
-- 16 de 17 pruebas visuales superadas.
-
-Pendiente:
-
-- Aprovechamiento del espacio.
-- Validacion de polish.css y MotionScript.astro.
-- Refinamiento de las paginas individuales.
-- Consolidacion de tablas historicas de documentacion.
-- Publicacion de la version 0.3.0.
+No repetir instalaciones ni reconstruir funcionalidades
+existentes sin una justificación técnica.

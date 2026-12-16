@@ -79,7 +79,7 @@ en el código fuente.
 
 ## ADR-009 — Internacionalización
 
-Estado: Planificada.
+Estado: Aceptada e implementada parcialmente.
 
 Decisión: ofrecer contenido en inglés y español.
 
@@ -106,7 +106,7 @@ y reutilizable.
 
 ## ADR-012 — Identidad visual
 
-Estado: Planificada.
+Estado: Aceptada e implementada parcialmente.
 
 Decisión: implementar un diseño minimalista, adaptable
 y compatible con temas claro y oscuro.

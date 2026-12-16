@@ -21,7 +21,7 @@ tÃ©cnicas, experiencia acadÃ©mica y trayectoria profesional.
 | ESLint         | AnÃ¡lisis estÃ¡tico               |
 | Prettier       | Formato de cÃ³digo                |
 | GitHub Actions | AutomatizaciÃ³n futura            |
-| GitHub Pages   | Alojamiento previsto              |
+| GitHub Pages   | Alojamiento estático              |
 | Playwright     | Pruebas automatizadas futuras     |
 
 ## 3. Capas de arquitectura
@@ -46,7 +46,7 @@ proyectos, habilidades y trayectoria.
 GeneraciÃ³n de archivos estÃ¡ticos mediante Astro y publicaciÃ³n
 automatizada en GitHub Pages.
 
-## 4. Estructura prevista
+## 4. Estructura inicial prevista (referencia histórica)
 
 ```text
 antoniox36.github.io/
@@ -125,7 +125,7 @@ estÃ¡tico mediante GitHub Pages.
 
 ## 9. Estado de la arquitectura
 
-Versión: 0.1.0. Arquitectura base implementada.
+Referencia histórica: arquitectura base de la versión 0.1.0.
 
 - types/site.ts: configuración tipada e idiomas admitidos.
 - data/site.ts: datos centrales del sitio.

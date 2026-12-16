@@ -2,16 +2,16 @@
 
 ## 1. InformaciÃ³n general
 
-| Campo           | InformaciÃ³n                                |
-| --------------- | ------------------------------------------- |
-| Proyecto        | Developer Portfolio                         |
-| Autor           | Antonio Ramos                               |
-| GitHub          | Antoniox36                                  |
-| Fecha de inicio | 14/12/2026                                  |
-| VersiÃ³n actual | 0.0.1                                       |
-| Rama principal  | main                                        |
-| Estado          | Arquitectura base completada                |
-| Fase actual     | 03 — Identidad visual (pendiente de inicio) |
+| Campo           | InformaciÃ³n        |
+| --------------- | ------------------- |
+| Proyecto        | Developer Portfolio |
+| Autor           | Antonio Ramos       |
+| GitHub          | Antoniox36          |
+| Fecha de inicio | 14/12/2026          |
+| VersiÃ³n actual | 0.0.1               |
+| Rama principal  | main                |
+| Estado          | Desarrollo activo   |
+| Fase actual     | 05 - Cierre         |
 
 Repositorio:
 
@@ -50,20 +50,20 @@ con temas claro y oscuro.
 
 ## 4. Plan general
 
-| Fase | DescripciÃ³n                     | Estado     |
-| ---- | -------------------------------- | ---------- |
-| 00   | PreparaciÃ³n del entorno         | Completada |
-| 01   | InicializaciÃ³n del proyecto     | Completada |
-| 02   | Arquitectura y modularización    | Completada |
-| 03   | Identidad visual                 | Pendiente  |
-| 04   | PÃ¡gina principal                | Pendiente  |
-| 05   | Portafolio de proyectos          | Pendiente  |
-| 06   | Trayectoria y habilidades        | Pendiente  |
-| 07   | InternacionalizaciÃ³n            | Pendiente  |
-| 08   | SEO, accesibilidad y rendimiento | Pendiente  |
-| 09   | Pruebas automatizadas            | Pendiente  |
-| 10   | Despliegue                       | Pendiente  |
-| 11   | Lanzamiento estable              | Pendiente  |
+| Fase | DescripciÃ³n                     | Estado                       |
+| ---- | -------------------------------- | ---------------------------- |
+| 00   | PreparaciÃ³n del entorno         | Completada                   |
+| 01   | InicializaciÃ³n del proyecto     | Completada                   |
+| 02   | Arquitectura y modularización    | Completada                   |
+| 03   | Identidad visual                 | Completada                   |
+| 04   | PÃ¡gina principal                | Completada                   |
+| 05   | Portafolio de proyectos          | En cierre                    |
+| 06   | Trayectoria y habilidades        | Pendiente                    |
+| 07   | InternacionalizaciÃ³n            | Parcial                      |
+| 08   | SEO, accesibilidad y rendimiento | Parcial                      |
+| 09   | Pruebas automatizadas            | Pendiente                    |
+| 10   | Despliegue                       | Infraestructura implementada |
+| 11   | Lanzamiento estable              | Pendiente                    |
 
 ## 5. Fase 00 â€” PreparaciÃ³n del entorno
 

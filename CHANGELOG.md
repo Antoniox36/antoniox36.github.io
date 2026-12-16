@@ -1,76 +1,47 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to this project will be documented here.
 
 This project follows Semantic Versioning.
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-15
-
 ### Added
 
-- Reusable layout, container, header and footer.
-- Shared homepage with typed Spanish and English dictionaries.
-- Static routes for Spanish and English.
-- Language navigation and localized metadata.
-- Light, dark and automatic themes with persistent preferences.
-- Centralized theme colors.
+- Bilingual project catalog and individual product pages.
+- Structured project case studies.
+- Individual product color identities.
+- Original Sistema Atenea screenshot gallery.
+- Interactive PREVEX risk assessment demonstration.
+- AireCentinela AI environmental monitoring simulation.
+- Progressive scroll animations.
+- Reduced-motion support.
+- Master development context documentation.
 
 ### Changed
 
-- Completed the base architecture.
-- Updated project documentation and package version.
-
-### Added
-
-- Tailwind CSS 4 integration.
-- Lucide icon library.
-- TypeScript validation tools.
-- ESLint configuration.
-- Prettier configuration.
-- EditorConfig settings.
-- Node.js version configuration.
-- VS Code workspace settings.
-- Project validation commands.
-- Git attributes for consistent line endings.
-- Architecture documentation.
-- Technical decision records.
-- Development progress tracking.
-- Typed site configuration and locale type.
-- Centralized site metadata and GitHub profile link.
-- Reusable base layout with page title and description properties.
-- Keyboard skip link to the main content.
-- Global stylesheet loading through the base layout.
-
-### Changed
-
-- Extended Git ignore rules.
-- Configured the planned production URL.
-- Disabled the Astro development toolbar.
-- Replaced the default project README.
-- Replaced the Astro starter page with a provisional portfolio introduction.
-- Rendered the homepage through the base layout using Tailwind CSS and Lucide.
-- Updated development tracking to close phase 01 and begin phase 02.
+- Redesigned the homepage with an editorial composition.
+- Improved product presentation and desktop layouts.
+- Improved navigation between localized project pages.
+- Consolidated development documentation.
 
 ### Fixed
 
-- Deprecated TypeScript SDK setting in VS Code.
-- Git line-ending configuration on Windows.
+- Product showcase component integration.
+- Environmental chart presentation.
+- Conditional rendering of product demonstrations.
+- CSS file saving and integration issues.
 
-## [0.0.1] - 2026-12-14
+### Validation
 
-### Added
+- Passed 16 of 17 visual acceptance checks.
+- Integrated spatial refinements and motion components.
+- Successfully completed subsequent local validation.
 
-- Initial Astro project.
-- Minimal starter template.
-- Git repository initialization.
-- Initial project structure.
-- Local development server.
-- Git attributes for consistent line endings.
-- Architecture documentation.
-- Technical decision records.
-- Development progress tracking.
+### Pending
+
+- Final visual review of spatial composition and animations.
+- Verification of the latest production deployment.
 
 ## [0.2.0] - 2026-12-15
 
@@ -98,23 +69,52 @@ This project follows Semantic Versioning.
 - Incompatible GitHub icon imports.
 - Tailwind CSS editor language association.
 - Base layout syntax and locale propagation.
+- Default Jekyll deployment incompatibility.
 
-### Known issues
+## [0.1.0] - 2026-12-15
 
-- Light theme requires further visual refinement.
-- Full responsive and accessibility audits remain pending.
-- Production deployment requires workflow verification.
+### Added
 
-## Revision visual y funcional - 2026-12-15
+- Reusable layout, container, header and footer.
+- Typed site configuration.
+- Centralized metadata.
+- Shared Spanish and English dictionaries.
+- Static localized routes.
+- Language navigation.
+- Persistent light, dark and automatic themes.
+- Centralized theme colors.
+- Keyboard skip link.
+- Tailwind CSS 4 integration.
+- Lucide icon library.
+- TypeScript validation.
+- ESLint and Prettier configuration.
+- EditorConfig and Node.js version configuration.
+- VS Code workspace settings.
+- Project validation commands.
 
-### Unreleased - Visual development
+### Changed
 
-- Redesigned the homepage with an editorial composition.
-- Added bilingual product pages and individual color themes.
-- Added original Atenea screenshots.
-- Added interactive PREVEX risk assessment demonstration.
-- Added environmental charts with five simulated variables.
-- Passed 16 of 17 visual acceptance checks.
-- Spatial refinements and scroll animations pending validation.
+- Extended Git ignore rules.
+- Configured the production URL.
+- Disabled the Astro development toolbar.
+- Replaced the starter README and homepage.
+- Updated project architecture and documentation.
 
-The current released version remains 0.2.0.
+### Fixed
+
+- Deprecated TypeScript SDK setting.
+- Git line-ending configuration on Windows.
+
+## [0.0.1] - 2026-12-14
+
+### Added
+
+- Initial Astro project.
+- Minimal starter template.
+- Git repository initialization.
+- Initial project structure.
+- Local development server.
+- Git attributes.
+- Architecture documentation.
+- Technical decision records.
+- Development progress tracking.

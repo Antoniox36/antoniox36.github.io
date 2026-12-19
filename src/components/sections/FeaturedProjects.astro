@@ -44,7 +44,7 @@ const headlines = {
 
   <div class="work-list">
     {projects.map((project) => (
-      <article class:list={['work-project', project.id]}>
+      <article class:list={['work-project', project.id]} data-reveal>
         <div class="work-information">
           <p class="work-category">
             {project.number} / {project.category[locale]}

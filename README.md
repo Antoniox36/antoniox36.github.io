@@ -1,4 +1,4 @@
-# Developer Portfolio â€” Antonio Ramos
+# Developer Portfolio — Antonio Ramos
 
 Personal developer portfolio built with Astro, TypeScript and Tailwind CSS.
 
@@ -60,6 +60,7 @@ The development server is available at http://localhost:4321.
 | npm run format       | Format project files        |
 | npm run format:check | Verify code formatting      |
 | npm run validate     | Run all project validations |
+| npm test             | Run motion regression tests |
 
 ## Implemented and planned features
 
@@ -85,7 +86,7 @@ The development server is available at http://localhost:4321.
 
 Antonio Ramos
 
-[GitHub â€” Antoniox36](https://github.com/Antoniox36)
+[GitHub — Antoniox36](https://github.com/Antoniox36)
 
 ---
 
@@ -94,7 +95,7 @@ Currently under development.
 ## Digital Workspace
 
 The portfolio features a developer-oriented visual identity,
-an interactive terminal, bilingual navigation, featured
+bilingual navigation, featured
 projects and a categorized technology stack.
 
 ### Featured projects
@@ -137,3 +138,13 @@ Environmental measurements are synthetic.
 
 Version 0.2.0 remains active while the visual redesign
 for version 0.3.0 is being developed.
+
+## Review status — December 19, 2026
+
+Version 0.2.0 remains active. The latest production workflow for main commit
+`02432e8` succeeded. The current review fixes the previously empty motion component
+and repairs historical documentation. Pull requests run validation without deploying.
+
+`npm run validate` includes motion regression tests using Node.js. Browser acceptance
+of layout, themes and animations remains required before releasing 0.3.0.
+See [technical review](docs/REVISION_2026-12-19.md) for evidence and limitations.

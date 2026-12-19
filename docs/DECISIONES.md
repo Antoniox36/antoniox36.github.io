@@ -111,8 +111,8 @@ Estado: Aceptada e implementada parcialmente.
 Decisión: implementar un diseño minimalista, adaptable
 y compatible con temas claro y oscuro.
 
-La identidad visual definitiva será establecida
-durante la fase 03.
+La fase 03 estableció la identidad Digital Workspace; los refinamientos
+editoriales y la aceptación visual final se registran en CONTEXTO.md.
 
 ## ADR-013 — Documentación
 
@@ -189,3 +189,16 @@ La publicacion requiere superar npm run validate.
 - Utilizar CSS y APIs nativas para animaciones.
 - Respetar prefers-reduced-motion.
 - No incorporar dependencias innecesarias.
+
+## ADR-016 — Animaciones progresivas y validación de cambios
+
+Estado: Aceptada (19/12/2026).
+
+El contenido se entrega visible. Solo los proyectos fuera de la ventana se animan
+con IntersectionObserver. Movimiento reducido, fallo del observador y navegación
+por teclado no deben dejar contenido oculto. Las pruebas de esta lógica utilizan
+el ejecutor de Node.js sin dependencias adicionales.
+
+Los pull requests ejecutan validación con permisos de lectura; publicar continúa
+siendo responsabilidad del workflow de main. La validación técnica no sustituye
+la aceptación visual ni autoriza por sí sola un aumento de versión.

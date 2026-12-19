@@ -22,7 +22,7 @@ const es = locale === 'es';
   </header>
   <div class="editorial-index">
     {projects.map((project) => (
-      <article class={`editorial-project product-${project.id}`}>
+      <article class={`editorial-project product-${project.id}`} data-reveal>
         <div class="editorial-copy">
           <span class="catalog-eyebrow">
             {project.number} / {project.category[locale]}

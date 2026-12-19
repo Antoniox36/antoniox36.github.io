@@ -27,12 +27,19 @@ This project follows Semantic Versioning.
 
 ### Fixed
 
+- Implemented the previously empty scroll animation component with accessible fallbacks.
+- Repaired UTF-8 text and reconciled outdated project status records.
+
 - Product showcase component integration.
 - Environmental chart presentation.
 - Conditional rendering of product demonstrations.
 - CSS file saving and integration issues.
 
 ### Validation
+
+- Added seven motion regression tests using the Node.js test runner.
+- Added pull request validation without deploying to GitHub Pages.
+- Verified successful production workflow for main commit `02432e8`.
 
 - Passed 16 of 17 visual acceptance checks.
 - Integrated spatial refinements and motion components.
@@ -41,7 +48,7 @@ This project follows Semantic Versioning.
 ### Pending
 
 - Final visual review of spatial composition and animations.
-- Verification of the latest production deployment.
+- Browser acceptance of this review branch before releasing 0.3.0.
 
 ## [0.2.0] - 2026-12-15
 

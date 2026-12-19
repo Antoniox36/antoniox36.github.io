@@ -8,7 +8,7 @@
 - Versión actual: 0.2.0.
 - Rama principal: main.
 - Fase activa: 05 — Cierre de presentación de productos.
-- Última actualización: 15/12/2026.
+- Última actualización: 19/12/2026.
 
 ## Objetivo
 
@@ -73,26 +73,26 @@ VeloApex queda excluido del catálogo.
 
 ## Estado del desarrollo
 
-| Fase | Descripción                      | Estado                       |
-| ---- | -------------------------------- | ---------------------------- |
-| 00   | Entorno                          | Completada                   |
-| 01   | Inicialización                   | Completada                   |
-| 02   | Arquitectura                     | Completada                   |
-| 03   | Identidad visual                 | Completada                   |
-| 04   | Página principal                 | Completada                   |
-| 05   | Presentación de productos        | En cierre                    |
-| 06   | Perfil y trayectoria             | Pendiente                    |
-| 07   | Internacionalización             | Parcial                      |
-| 08   | SEO, accesibilidad y rendimiento | Parcial                      |
-| 09   | Pruebas automatizadas            | Pendiente                    |
-| 10   | Despliegue                       | Infraestructura implementada |
-| 11   | Lanzamiento estable              | Pendiente                    |
+| Fase | Descripción                      | Estado                                          |
+| ---- | -------------------------------- | ----------------------------------------------- |
+| 00   | Entorno                          | Completada                                      |
+| 01   | Inicialización                   | Completada                                      |
+| 02   | Arquitectura                     | Completada                                      |
+| 03   | Identidad visual                 | Completada                                      |
+| 04   | Página principal                 | Completada                                      |
+| 05   | Presentación de productos        | En cierre                                       |
+| 06   | Perfil y trayectoria             | Pendiente                                       |
+| 07   | Internacionalización             | Parcial                                         |
+| 08   | SEO, accesibilidad y rendimiento | Parcial                                         |
+| 09   | Pruebas automatizadas            | Pendiente                                       |
+| 10   | Despliegue                       | Despliegue verificado; revisión final pendiente |
+| 11   | Lanzamiento estable              | Pendiente                                       |
 
 ## Funcionalidades implementadas
 
 - Identidad editorial Digital Workspace.
 - Monograma personal AR.
-- Terminal interactiva.
+- Componente de terminal interactiva disponible; el inicio actual utiliza Hero editorial.
 - Página principal bilingüe.
 - Catálogo de proyectos.
 - Páginas individuales de productos.
@@ -112,8 +112,12 @@ y funcional.
 
 Las demostraciones, galerías, temas e idiomas funcionan.
 
-La compilación posterior a la integración de polish.css
-y MotionScript.astro fue exitosa.
+La compilación histórica fue exitosa, pero MotionScript.astro estaba vacío en main.
+La rama de revisión del 19/12/2026 incorpora su implementación y pruebas de lógica.
+Los resultados actuales están en REVISION_2026-12-19.md.
+
+El despliegue de main 02432e8 finalizó correctamente en GitHub Actions y la
+página principal respondió HTTP 200. Esto no sustituye la aceptación visual.
 
 La revisión visual definitiva del aprovechamiento del
 espacio y las animaciones continúa pendiente.
@@ -158,10 +162,9 @@ No cerrar una fase únicamente porque el código compila.
 
 ## Próxima intervención
 
-- Consolidar la documentación histórica.
-- Confirmar el último despliegue.
-- Revisar el aprovechamiento del espacio.
-- Cerrar la fase 05 y preparar la versión 0.3.0.
+- Revisar e integrar la rama de correcciones técnicas y documentación.
+- Revisar visualmente espacio, animaciones, tema claro y móvil.
+- Cerrar la fase 05 y preparar 0.3.0 solo tras la aceptación visual.
 - Comenzar la fase 06: perfil y trayectoria personal.
 
 ## Recuperación del contexto
@@ -181,3 +184,10 @@ las afirmaciones históricas de cualquier conversación.
 
 No repetir instalaciones ni reconstruir funcionalidades
 existentes sin una justificación técnica.
+
+## Trabajo desde el celular
+
+Antonio autorizó el 19/12/2026 preparar cambios directamente en una rama de GitHub.
+Entregar una solicitud de cambios revisable, pruebas y resumen; no exigir PowerShell
+para tareas que puede realizar el agente. Conservar la versión 0.2.0 hasta cerrar la
+aceptación visual de fase 05.

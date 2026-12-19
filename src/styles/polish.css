@@ -1,4 +1,4 @@
-﻿/* Global composition */
+/* Global composition */
 
 .workspace-container {
   width: min(calc(100% - 6rem), 1680px);
@@ -112,7 +112,7 @@
   transform: none;
 }
 
-.motion-ready [data-reveal='pending'] {
+.motion-ready [data-reveal='pending']:not(:focus-within) {
   opacity: 0;
   transform: translateY(24px);
 }

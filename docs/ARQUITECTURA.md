@@ -1,89 +1,88 @@
-# Arquitectura â€” Developer Portfolio
+# Arquitectura — Developer Portfolio
 
-## 1. DescripciÃ³n general
+## 1. Descripción general
 
 Developer Portfolio es un sitio web personal construido mediante
-una arquitectura modular basada en Astro y generaciÃ³n estÃ¡tica.
+una arquitectura modular basada en Astro y generación estática.
 
-Su propÃ³sito es presentar proyectos de software, habilidades
-tÃ©cnicas, experiencia acadÃ©mica y trayectoria profesional.
+Su propósito es presentar proyectos de software, habilidades
+técnicas, experiencia académica y trayectoria profesional.
 
-## 2. Stack tecnolÃ³gico
+## 2. Stack tecnológico
 
-| TecnologÃ­a    | Responsabilidad                   |
-| -------------- | --------------------------------- |
-| Astro          | Framework y generaciÃ³n estÃ¡tica |
-| TypeScript     | LÃ³gica y tipado estricto         |
-| Tailwind CSS   | Estilos y diseÃ±o adaptable       |
-| Lucide         | IconografÃ­a                      |
-| Node.js        | Entorno de desarrollo             |
-| npm            | GestiÃ³n de dependencias          |
-| ESLint         | AnÃ¡lisis estÃ¡tico               |
-| Prettier       | Formato de cÃ³digo                |
-| GitHub Actions | AutomatizaciÃ³n futura            |
-| GitHub Pages   | Alojamiento estático              |
-| Playwright     | Pruebas automatizadas futuras     |
+| Tecnología     | Responsabilidad                 |
+| -------------- | ------------------------------- |
+| Astro          | Framework y generación estática |
+| TypeScript     | Lógica y tipado estricto        |
+| Tailwind CSS   | Estilos y diseño adaptable      |
+| Lucide         | Iconografía                     |
+| Node.js        | Entorno de desarrollo           |
+| npm            | Gestión de dependencias         |
+| ESLint         | Análisis estático               |
+| Prettier       | Formato de código               |
+| GitHub Actions | Validación y despliegue         |
+| GitHub Pages   | Alojamiento estático            |
+| Playwright     | Pruebas automatizadas futuras   |
 
 ## 3. Capas de arquitectura
 
-### PresentaciÃ³n
+### Presentación
 
-Componentes Astro, layouts, navegaciÃ³n, estilos, iconos
+Componentes Astro, layouts, navegación, estilos, iconos
 y elementos visuales reutilizables.
 
-### LÃ³gica
+### Lógica
 
 Funciones TypeScript responsables de la interactividad,
-gestiÃ³n de temas, idiomas y utilidades generales.
+gestión de temas, idiomas y utilidades generales.
 
 ### Datos
 
-Archivos estructurados que almacenarÃ¡n informaciÃ³n sobre
+Archivos estructurados que almacenarán información sobre
 proyectos, habilidades y trayectoria.
 
-### DistribuciÃ³n
+### Distribución
 
-GeneraciÃ³n de archivos estÃ¡ticos mediante Astro y publicaciÃ³n
+Generación de archivos estáticos mediante Astro y publicación
 automatizada en GitHub Pages.
 
 ## 4. Estructura inicial prevista (referencia histórica)
 
 ```text
 antoniox36.github.io/
-â”œâ”€â”€ .github/
-â”‚   â””â”€â”€ workflows/
-â”œâ”€â”€ .vscode/
-â”œâ”€â”€ docs/
-â”œâ”€â”€ public/
-â”‚   â”œâ”€â”€ images/
-â”‚   â””â”€â”€ icons/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ components/
-â”‚   â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ i18n/
-â”‚   â”œâ”€â”€ layouts/
-â”‚   â”œâ”€â”€ pages/
-â”‚   â”œâ”€â”€ styles/
-â”‚   â””â”€â”€ utils/
-â”œâ”€â”€ tests/
-â”œâ”€â”€ astro.config.mjs
-â”œâ”€â”€ package.json
-â””â”€â”€ tsconfig.json
+├── .github/
+│   └── workflows/
+├── .vscode/
+├── docs/
+├── public/
+│   ├── images/
+│   └── icons/
+├── src/
+│   ├── components/
+│   ├── data/
+│   ├── i18n/
+│   ├── layouts/
+│   ├── pages/
+│   ├── styles/
+│   └── utils/
+├── tests/
+├── astro.config.mjs
+├── package.json
+└── tsconfig.json
 ```
 
-La estructura serÃ¡ implementada progresivamente.
-No todos los directorios existen durante la fase 01.
+Esta estructura refleja la planificación inicial; consultar las capas actuales al final del documento.
 
-## 5. Flujo de construcciÃ³n
+## 5. Flujo de construcción
 
 ```text
-CÃ³digo fuente
+Código fuente
      |
      v
-ValidaciÃ³n de tipos y calidad
+Validación de tipos y calidad
      |
      v
-CompilaciÃ³n mediante Astro
+Compilación mediante Astro
      |
      v
 Directorio dist/
@@ -97,31 +96,31 @@ GitHub Pages
 
 ## 6. Principios de desarrollo
 
-- SeparaciÃ³n de responsabilidades.
+- Separación de responsabilidades.
 - Componentes reutilizables.
 - Tipado estricto.
-- DiseÃ±o adaptable.
+- Diseño adaptable.
 - Accesibilidad.
 - Rendimiento.
 - Dependencias justificadas.
 - Mantenimiento sencillo.
-- Contenido separado de la presentaciÃ³n.
+- Contenido separado de la presentación.
 
 ## 7. Seguridad y privacidad
 
 - No almacenar credenciales en el repositorio.
-- No publicar informaciÃ³n personal sensible.
+- No publicar información personal sensible.
 - Revisar las dependencias incorporadas.
 - Excluir archivos de entorno mediante .gitignore.
 - Evitar servicios externos innecesarios.
 
 ## 8. Restricciones
 
-La primera versiÃ³n no utilizarÃ¡ backend, base de datos
+La primera versión no utilizará backend, base de datos
 ni frameworks adicionales de interfaz.
 
-El proyecto deberÃ¡ mantener compatibilidad con alojamiento
-estÃ¡tico mediante GitHub Pages.
+El proyecto deberá mantener compatibilidad con alojamiento
+estático mediante GitHub Pages.
 
 ## 9. Estado de la arquitectura
 
@@ -144,8 +143,7 @@ Astro genera las versiones española e inglesa compartiendo componentes.
 La navegación de idioma utiliza astro:i18n.
 La preferencia visual se guarda en localStorage.
 
-Pendiente: identidad visual definitiva, contenido del portafolio,
-SEO avanzado, pruebas automatizadas y despliegue.
+Esta sección describe la base histórica de 0.1.0; las secciones siguientes registran su evolución.
 
 ## Arquitectura visual v0.2.0
 
@@ -208,7 +206,13 @@ y galerias de productos.
 - product-themes.css: identidades individuales.
 - demos.css: ventanas interactivas.
 - projects.css: catalogo y casos de estudio.
-- polish.css: refinamiento espacial pendiente de validar.
+- polish.css: refinamiento espacial y estados de animación; aceptación visual pendiente.
 
-MotionScript.astro introduce animaciones progresivas
-mediante IntersectionObserver, pendiente de validacion.
+La revisión del 19/12/2026 detectó que MotionScript.astro estaba vacío.
+Ahora carga utils/motion.ts, que aplica IntersectionObserver a los proyectos
+marcados con data-reveal. El contenido queda visible sin JavaScript, con movimiento
+reducido o si falla el observador. El foco de teclado revela el proyecto de inmediato.
+
+Las pruebas unitarias se ejecutan con npm test y forman parte de npm run validate.
+El workflow ci.yml valida pull requests sin publicar. deploy.yml conserva la
+publicación de main. La revisión visual en navegador sigue pendiente.

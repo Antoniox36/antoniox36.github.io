@@ -2,7 +2,7 @@ import type { Locale } from './site';
 
 export type LocalizedText = Record<Locale, string>;
 
-export type ProjectId = 'prevex' | 'atenea' | 'airecentinela';
+export type ProjectId = 'prevex' | 'atenea' | 'airecentinela' | 'dexnova';
 
 export interface Project {
   id: ProjectId;
@@ -11,6 +11,6 @@ export interface Project {
   category: LocalizedText;
   description: LocalizedText;
   technologies: readonly string[];
-  repository: string;
+  repository: string | null;
   accent: string;
 }

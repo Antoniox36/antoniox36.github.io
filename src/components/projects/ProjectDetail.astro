@@ -17,6 +17,7 @@ const headlines = {
   prevex: { es: 'La prevención, en un solo lugar.', en: 'Prevention, in one place.' },
   atenea: { es: 'Un espacio para aprender juntos.', en: 'A space to learn together.' },
   airecentinela: { es: 'Entender el aire que nos rodea.', en: 'Understand the air around us.' },
+  dexnova: { es: 'Del aula al dispositivo.', en: 'From the classroom to the device.' },
 };
 ---
 
@@ -38,9 +39,17 @@ const headlines = {
       <h2>{headlines[project.id][locale]}</h2>
       <p>{study.overview[locale]}</p>
     </div>
-    <a class="catalog-link" href={project.repository}>
-      {es ? 'Ver código fuente' : 'View source code'} ↗
-    </a>
+    {project.repository ? (
+      <a class="catalog-link" href={project.repository}>
+        {es ? 'Ver código fuente' : 'View source code'} ↗
+      </a>
+    ) : (
+      <p class="product-stack">
+        {es
+          ? 'Proyecto personal · En desarrollo · Código no publicado'
+          : 'Personal project · In development · Source not published'}
+      </p>
+    )}
   </header>
   <div class="product-stage">
     <ProductShowcase project={project.id} locale={locale} />

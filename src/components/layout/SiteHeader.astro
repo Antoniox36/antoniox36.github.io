@@ -161,7 +161,13 @@ const languageUrl = currentProject
   }
 
   @media (max-width: 640px) {
+    .site-header {
+      position: relative;
+    }
+
     .header-content {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
       gap: 0.75rem;
       padding-block: 0.75rem;
     }
@@ -169,10 +175,14 @@ const languageUrl = currentProject
     .header-actions {
       width: 100%;
       gap: 0.5rem;
+      flex-wrap: nowrap;
+      min-width: 0;
     }
 
     .theme-control {
       flex: 1;
+      min-width: 0;
+      padding-inline: 0.4rem;
     }
 
     select {
@@ -182,12 +192,19 @@ const languageUrl = currentProject
     }
 
     nav {
+      grid-column: 1 / -1;
       padding-top: 0.25rem;
     }
 
     nav ul {
       justify-content: space-between;
       gap: 0.75rem;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .theme-control :global(svg) {
+      display: none;
     }
   }
 </style>

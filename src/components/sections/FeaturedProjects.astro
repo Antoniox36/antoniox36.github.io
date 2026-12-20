@@ -16,6 +16,7 @@ const { locale } = Astro.props;
 const es = locale === 'es';
 
 const headlines = {
+  dexnova: { es: 'Explorar, aprender, evolucionar.', en: 'Explore, learn, evolve.' },
   prevex: {
     es: 'Prevenir antes de reaccionar.',
     en: 'Prevent before reacting.',
@@ -39,7 +40,7 @@ const headlines = {
       <h2 class="editorial-heading">{es ? 'Proyectos seleccionados.' : 'Selected work.'}</h2>
     </div>
 
-    <span class="editorial-label">2026 / 01—03</span>
+    <span class="editorial-label">2026 / 01—{String(projects.length).padStart(2, '0')}</span>
   </header>
 
   <div class="work-list">
@@ -121,6 +122,11 @@ const headlines = {
   .work-project.airecentinela {
     background: #10263b;
     color: #e6f4fa;
+  }
+
+  .work-project.dexnova {
+    background: #f4e4e1;
+    color: #492020;
   }
 
   .work-information {
@@ -210,18 +216,28 @@ const headlines = {
   }
 
   @media (max-width: 640px) {
+    .work-information h3 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      margin-top: 1rem;
+    }
+
+    .work-link {
+      margin-top: 1.25rem;
+      min-height: 44px;
+    }
+
     .work-heading {
       flex-direction: column;
       align-items: flex-start;
     }
 
     .work-information {
-      padding: 1.5rem;
+      padding: 1.25rem;
     }
 
     .work-art {
-      padding-inline: 1rem;
-      padding-bottom: 1rem;
+      padding-inline: 0.5rem;
+      padding-bottom: 0.5rem;
     }
   }
 </style>

@@ -191,3 +191,18 @@ Antonio autorizó el 19/12/2026 preparar cambios directamente en una rama de Git
 Entregar una solicitud de cambios revisable, pruebas y resumen; no exigir PowerShell
 para tareas que puede realizar el agente. Conservar la versión 0.2.0 hasta cerrar la
 aceptación visual de fase 05.
+
+# Actualización: DexNova y proporciones móviles
+
+Antonio pidió integrar DexNova y precisó que la desproporción móvil afecta a la
+cabecera y al nombre. La rama del PR #1 incorpora DexNova como cuarto proyecto,
+con ficha y ruta en ambos idiomas. Se usa únicamente el contexto confirmado:
+aplicación Android de consulta mediante API, evolución personal de un proyecto
+académico, trabajo por fases, pruebas e instalación en dispositivo físico.
+No se afirma una versión final publicada. No se incluyen código privado, APK,
+capturas inventadas ni resultados actuales de pruebas de DexNova.
+
+La conexión GitHub devolvió 404 para PokedexApi y DexNova durante esta revisión;
+no permite concluir si el repositorio fue renombrado o falta autorización.
+La cabecera móvil pasa a dos filas y deja de ser fija; el nombre reduce su escala.
+Se conservan el plan, la versión 0.2.0 y la fase 05 abierta hasta aceptación visual.

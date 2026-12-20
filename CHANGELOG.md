@@ -6,6 +6,11 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+- DexNova integrado en inicio, catálogo y caso de estudio bilingüe como proyecto
+  personal en desarrollo; sin descargas ni enlaces a código privado.
+- Cabecera móvil reducida a dos filas y sin posición fija; escala del nombre
+  ajustada tras la observación del usuario. Mejoras de ancho en títulos y galerías.
+
 - Refinamiento móvil de la cabecera y la portada, áreas táctiles ampliadas y
   estado de navegación actual. Vista privada preparada para revisión desde teléfono.
 

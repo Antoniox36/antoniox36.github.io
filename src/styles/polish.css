@@ -139,7 +139,12 @@
 
 @media (max-width: 640px) {
   html {
-    scroll-padding-top: 13rem;
+    scroll-padding-top: 1rem;
+  }
+
+  #projects,
+  #technologies {
+    scroll-margin-top: 0;
   }
 
   .workspace-container {

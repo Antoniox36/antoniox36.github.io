@@ -266,6 +266,8 @@ Versión vigente: **0.2.0**. Fase 05 en cierre; 0.3.0 todavía no liberada.
 
 - Fases 00–04 completadas según el historial de aceptación.
 - Catálogo y casos de estudio de PREVEX, Atenea y AireCentinela implementados.
+- DexNova incorporado a inicio, catálogo y caso de estudio en español e inglés,
+  como proyecto personal en desarrollo. Sin publicación de código, APK o recursos privados.
 - Temas e idiomas confirmados por el usuario; revisión visual histórica: 16/17.
 - Despliegue de main `02432e8` confirmado en GitHub Actions.
 - Corregido MotionScript.astro vacío: la rama de revisión incorpora animaciones
@@ -274,6 +276,10 @@ Versión vigente: **0.2.0**. Fase 05 en cierre; 0.3.0 todavía no liberada.
 - Ajustes móviles implementados en la rama de revisión: cabecera, controles táctiles,
   portada compacta y separación de anclas. Vista privada publicada para revisión
   desde teléfono; no implica aceptación visual ni cierre de fase.
+- Tras el comentario de Antonio sobre cabecera y nombre desproporcionados:
+  cabecera móvil en dos filas, monograma compacto y posición no fija;
+  nombre con escala y espaciado ajustados. Validación: 12 páginas, siete pruebas,
+  Astro Check sin diagnósticos; pendiente de aceptación visual en teléfono.
 - No cerrar fase 05 ni aumentar a 0.3.0 hasta completar esa revisión.
 
 Evidencias, límites de validación y siguiente paso: [revisión técnica](REVISION_2026-12-19.md).

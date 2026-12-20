@@ -20,8 +20,20 @@ import { siteConfig } from '../../data/site';
     />
   </svg>
 
-  <span class="flex flex-col">
+  <span class="brand-wordmark flex flex-col">
     <span class="text-sm font-semibold tracking-tight">{siteConfig.author}</span>
     <span class="font-mono text-[10px] tracking-widest text-muted">DIGITAL WORKSPACE</span>
   </span>
 </span>
+
+<style>
+  @media (max-width: 640px) {
+    .brand-wordmark {
+      display: none;
+    }
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+</style>

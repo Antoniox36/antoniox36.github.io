@@ -16,8 +16,8 @@ const es = locale === 'es';
     <h1>{es ? 'Software con propósito.' : 'Software with purpose.'}</h1>
     <p>
       {es
-        ? 'Tres proyectos, tres formas de resolver problemas.'
-        : 'Three projects, three ways to solve problems.'}
+        ? `${projects.length} proyectos, distintas formas de resolver problemas.`
+        : `${projects.length} projects, different ways to solve problems.`}
     </p>
   </header>
   <div class="editorial-index">

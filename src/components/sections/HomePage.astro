@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from './Hero.astro';
 import FeaturedProjects from './FeaturedProjects.astro';
 import TechStack from './TechStack.astro';
+import Profile from './Profile.astro';
 import type { Locale } from '../../types/site';
 
 interface Props {
@@ -15,5 +16,6 @@ const { locale } = Astro.props;
 <BaseLayout locale={locale}>
   <Hero locale={locale} />
   <FeaturedProjects locale={locale} />
+  <Profile locale={locale} />
   <TechStack locale={locale} />
 </BaseLayout>

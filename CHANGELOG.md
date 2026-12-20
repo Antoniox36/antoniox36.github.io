@@ -6,57 +6,36 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
-- DexNova integrado en inicio, catálogo y caso de estudio bilingüe como proyecto
-  personal en desarrollo; sin descargas ni enlaces a código privado.
-- Cabecera móvil reducida a dos filas y sin posición fija; escala del nombre
-  ajustada tras la observación del usuario. Mejoras de ancho en títulos y galerías.
-
-- Refinamiento móvil de la cabecera y la portada, áreas táctiles ampliadas y
-  estado de navegación actual. Vista privada preparada para revisión desde teléfono.
+Changes below are in PR #1, not a published 0.3.0 release.
 
 ### Added
 
-- Bilingual project catalog and individual product pages.
-- Structured project case studies.
-- Individual product color identities.
-- Original Sistema Atenea screenshot gallery.
-- Interactive PREVEX risk assessment demonstration.
-- AireCentinela AI environmental monitoring simulation.
-- Progressive scroll animations.
-- Reduced-motion support.
-- Master development context documentation.
+- Bilingual project catalog and four individual case studies.
+- Original Atenea gallery, simplified PREVEX risk demo and synthetic AireCentinela demo.
+- DexNova technical overview, explicitly marked as a personal project in development;
+  no private source code, APK or fabricated screenshots.
+- Bilingual profile, education and working approach, with typed data separated from presentation.
+- Seven motion regression tests and read-only pull request validation.
 
 ### Changed
 
-- Redesigned the homepage with an editorial composition.
-- Improved product presentation and desktop layouts.
-- Improved navigation between localized project pages.
-- Consolidated development documentation.
+- Editorial product presentation and localized navigation.
+- Mobile header reduced to two non-sticky rows; smaller name typography and compact monogram.
+- Header links to Profile; technology access remains available within that section.
+- Documentation consolidated to distinguish current state, historical evidence and deployment.
 
 ### Fixed
 
-- Implemented the previously empty scroll animation component with accessible fallbacks.
-- Repaired UTF-8 text and reconciled outdated project status records.
+- Implemented the previously empty motion component with reduced-motion and keyboard-focus fallbacks.
+- Repaired incorrectly decoded text and stale project counts/status records.
+- Improved narrow-screen titles, image sizing and nested spacing.
 
-- Product showcase component integration.
-- Environmental chart presentation.
-- Conditional rendering of product demonstrations.
-- CSS file saving and integration issues.
+### Acceptance and remaining work
 
-### Validation
-
-- Added seven motion regression tests using the Node.js test runner.
-- Added pull request validation without deploying to GitHub Pages.
-- Verified successful production workflow for main commit `02432e8`.
-
-- Passed 16 of 17 visual acceptance checks.
-- Integrated spatial refinements and motion components.
-- Successfully completed subsequent local validation.
-
-### Pending
-
-- Final visual review of spatial composition and animations.
-- Browser acceptance of this review branch before releasing 0.3.0.
+- Antonio accepted the mobile refinements and requested continuation to phase 06.
+- The new profile content and appearance remain under review.
+- Full accessibility, internationalization, performance and E2E audits remain in the plan.
+- Main deployment and a 0.3.0 release remain separate from private preview publication.
 
 ## [0.2.0] - 2026-12-15
 

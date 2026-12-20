@@ -144,7 +144,7 @@ mediante npm run validate.
 Justificación: establecer un procedimiento uniforme
 de validación antes de integrar cambios.
 
-## Decisiones de consolidacion v0.2.0
+## Historial de decisiones de consolidación v0.2.0
 
 ### Identidad visual
 
@@ -166,7 +166,7 @@ un componente SVG independiente para GitHub.
 ### Temas
 
 Se mantienen los modos claro, oscuro y automatico.
-El refinamiento estetico del modo claro queda pendiente.
+El refinamiento del modo claro quedó pendiente en esa etapa; consultar el estado vigente en CONTEXTO.md.
 
 ### Despliegue automatizado
 
@@ -175,7 +175,7 @@ por un workflow de GitHub Actions compatible con Astro.
 
 La publicacion requiere superar npm run validate.
 
-## Revision visual y funcional - 2026-12-15
+## Historial de revisión visual y funcional — 15/12/2026
 
 ### Identidad visual y demostraciones
 
@@ -202,3 +202,33 @@ el ejecutor de Node.js sin dependencias adicionales.
 Los pull requests ejecutan validación con permisos de lectura; publicar continúa
 siendo responsabilidad del workflow de main. La validación técnica no sustituye
 la aceptación visual ni autoriza por sí sola un aumento de versión.
+
+## ADR-017 — Evidencias y privacidad de DexNova
+
+Estado: Aceptada (19/12/2026).
+
+Incluir DexNova como proyecto personal Android en desarrollo, usando información
+confirmada. `repository: null` representa la ausencia de código público enlazable.
+No publicar APK, código privado o capturas inventadas. El resumen visual es texto
+técnico explícitamente identificado, no una simulación del producto.
+
+## ADR-018 — Perfil y trayectoria verificables
+
+Estado: Implementada para revisión (20/12/2026).
+
+Mantener contenido bilingüe en `data/profile.ts` y presentación en `Profile.astro`.
+Usar formación y forma de trabajo confirmadas por Antonio. No asignar porcentajes
+de habilidad, títulos profesionales no obtenidos ni experiencia laboral inventada.
+Distinguir trabajo asistido por IA de afirmaciones de desarrollo autónomo.
+
+Perfil se integra como sección del inicio. La cabecera conserva tres enlaces para
+respetar la composición móvil aceptada; las tecnologías se enlazan desde Perfil.
+
+## ADR-019 — Estado de rama, aceptación y publicación
+
+Estado: Aceptada (20/12/2026).
+
+Registrar por separado implementación, aceptación del usuario, integración y
+despliegue. El PR y la copia privada pueden contener avances no presentes en main.
+Mantener 0.2.0 mientras no se prepare la entrega integrada 0.3.0; no crear una
+etiqueta estable solo por superar las pruebas locales.

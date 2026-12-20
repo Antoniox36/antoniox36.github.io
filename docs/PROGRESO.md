@@ -11,13 +11,13 @@
 | Versión actual  | 0.2.0               |
 | Rama principal  | main                |
 | Estado          | Desarrollo activo   |
-| Fase actual     | 05 - Cierre         |
+| Fase actual     | 06 - Revisión       |
 
 Repositorio:
 
 https://github.com/Antoniox36/antoniox36.github.io
 
-URL prevista:
+URL de producción:
 
 https://antoniox36.github.io
 
@@ -57,11 +57,11 @@ con temas claro y oscuro.
 | 02   | Arquitectura y modularización    | Completada                                      |
 | 03   | Identidad visual                 | Completada                                      |
 | 04   | Página principal                 | Completada                                      |
-| 05   | Portafolio de proyectos          | En cierre                                       |
-| 06   | Trayectoria y habilidades        | Pendiente                                       |
+| 05   | Portafolio de proyectos          | Aceptada; integración pendiente                 |
+| 06   | Trayectoria y habilidades        | Implementada en revisión                        |
 | 07   | Internacionalización             | Parcial                                         |
 | 08   | SEO, accesibilidad y rendimiento | Parcial                                         |
-| 09   | Pruebas automatizadas            | Pendiente                                       |
+| 09   | Pruebas automatizadas            | Parcial: siete pruebas de movimiento            |
 | 10   | Despliegue                       | Despliegue verificado; revisión final pendiente |
 | 11   | Lanzamiento estable              | Pendiente                                       |
 
@@ -240,9 +240,9 @@ la revisión vigente parte de `02432e8` (consolidación del contexto).
 ## 11. Metodología de trabajo
 
 1. Definir los objetivos de cada bloque.
-2. Proporcionar comandos para crear archivos y directorios.
+2. Crear o modificar los archivos autorizados; proporcionar comandos cuando se soliciten.
 3. Indicar la ubicación exacta de cada archivo.
-4. Implementar el código completo.
+4. Implementar bloques completos en la rama de revisión.
 5. Ejecutar las pruebas correspondientes.
 6. Corregir las incidencias detectadas.
 7. Actualizar la documentación.
@@ -260,33 +260,34 @@ la revisión vigente parte de `02432e8` (consolidación del contexto).
 - Conservar package-lock.json.
 - Mantener actualizada la documentación.
 
-## 13. Punto de continuación — 19/12/2026
+## 13. Punto de continuación — 20/12/2026
 
-Versión vigente: **0.2.0**. Fase 05 en cierre; 0.3.0 todavía no liberada.
+Versión del paquete: **0.2.0**. La entrega 0.3.0 está pendiente de integración;
+no se ha publicado una etiqueta ni una nueva versión de producción.
 
-- Fases 00–04 completadas según el historial de aceptación.
-- Catálogo y casos de estudio de PREVEX, Atenea y AireCentinela implementados.
-- DexNova incorporado a inicio, catálogo y caso de estudio en español e inglés,
-  como proyecto personal en desarrollo. Sin publicación de código, APK o recursos privados.
-- Temas e idiomas confirmados por el usuario; revisión visual histórica: 16/17.
-- Despliegue de main `02432e8` confirmado en GitHub Actions.
-- Corregido MotionScript.astro vacío: la rama de revisión incorpora animaciones
-  progresivas con contenido visible por defecto y respeto al movimiento reducido.
-- Pendiente de aceptación visual: distribución, animaciones, móvil y tema claro.
-- Ajustes móviles implementados en la rama de revisión: cabecera, controles táctiles,
-  portada compacta y separación de anclas. Vista privada publicada para revisión
-  desde teléfono; no implica aceptación visual ni cierre de fase.
-- Tras el comentario de Antonio sobre cabecera y nombre desproporcionados:
-  cabecera móvil en dos filas, monograma compacto y posición no fija;
-  nombre con escala y espaciado ajustados. Validación: 12 páginas, siete pruebas,
-  Astro Check sin diagnósticos; pendiente de aceptación visual en teléfono.
-- No cerrar fase 05 ni aumentar a 0.3.0 hasta completar esa revisión.
+- Fase 05: cuatro proyectos bilingües, incluido DexNova; ajustes de cabecera y
+  nombre en móvil aceptados por Antonio al pedir continuar con la documentación.
+- Fase 06: perfil y trayectoria implementados en español e inglés. Formación,
+  método de trabajo y aprendizaje aplicado, sin experiencia o credenciales inventadas.
+- Perfil se incorpora al inicio mediante datos separados y un componente reutilizable.
+  La cabecera conserva tres entradas: Inicio, Proyectos y Perfil.
+- Pruebas actuales: siete casos de movimiento; compilación de doce páginas.
+  La auditoría E2E y la de accesibilidad siguen pendientes, aunque exista aceptación visual.
+- Cambios en PR #1 y copia privada de revisión; main sigue separado de esta entrega.
+- Próximo paso: revisión de Perfil, después fase 07 (auditoría de internacionalización).
 
-Evidencias, límites de validación y siguiente paso: [revisión técnica](REVISION_2026-12-19.md).
-La siguiente fase funcional será perfil y trayectoria; se redactará a partir de
-información confirmada por Antonio, sin atribuir dominio técnico no demostrado.
+Evidencias y límites: [revisión técnica](REVISION_2026-12-19.md).
 
-## Consolidacion v0.2.0
+## 14. Fase 06 — Perfil y trayectoria
+
+- [x] Datos confirmados y tipados en `src/data/profile.ts`.
+- [x] Formación técnica y universitaria, con fecha solo donde fue confirmada.
+- [x] Forma de trabajo modular, coordinación y apoyo de IA descritos con transparencia.
+- [x] Componente bilingüe y adaptación a una columna en móvil.
+- [x] Enlace desde cabecera y acceso al bloque de tecnologías.
+- [ ] Aceptación del nuevo texto y presentación por Antonio.
+
+## Historial — Consolidación v0.2.0
 
 ### Fases 03 y 04: identidad visual y pagina de inicio
 
@@ -316,7 +317,7 @@ compilar y desplegar el sitio estatico generado por Astro.
 La configuracion se adelanta respecto a la fase 10.
 El workflow de main `02432e8` finalizó correctamente; véase la revisión del 19/12/2026.
 
-### Pendientes visuales
+### Pendientes registrados en esa etapa
 
 - Refinar la identidad del tema claro.
 - Revisar contraste y consistencia cromatica.
@@ -329,7 +330,7 @@ El workflow de main `02432e8` finalizó correctamente; véase la revisión del 1
 
 La fase 05 incorporó el catálogo y los casos de estudio. El estado vigente figura en la sección 13.
 
-## Revision visual y funcional - 2026-12-15
+## Historial — Revisión visual y funcional del 15/12/2026
 
 ### Resultados de aceptacion
 
@@ -342,6 +343,5 @@ La fase 05 incorporó el catálogo y los casos de estudio. El estado vigente fig
 | Temas, idiomas y responsive | 4/4       |
 | Total                       | 16/17     |
 
-La distribucion espacial sigue pendiente de refinamiento.
-
-La fase 05 permanece abierta.
+En esa revisión, la distribución espacial quedó pendiente y la fase 05 permaneció
+abierta. Los ajustes posteriores y la aceptación actual constan en la sección 13.

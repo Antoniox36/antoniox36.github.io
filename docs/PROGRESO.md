@@ -271,6 +271,9 @@ Versión vigente: **0.2.0**. Fase 05 en cierre; 0.3.0 todavía no liberada.
 - Corregido MotionScript.astro vacío: la rama de revisión incorpora animaciones
   progresivas con contenido visible por defecto y respeto al movimiento reducido.
 - Pendiente de aceptación visual: distribución, animaciones, móvil y tema claro.
+- Ajustes móviles implementados en la rama de revisión: cabecera, controles táctiles,
+  portada compacta y separación de anclas. Vista privada publicada para revisión
+  desde teléfono; no implica aceptación visual ni cierre de fase.
 - No cerrar fase 05 ni aumentar a 0.3.0 hasta completar esa revisión.
 
 Evidencias, límites de validación y siguiente paso: [revisión técnica](REVISION_2026-12-19.md).

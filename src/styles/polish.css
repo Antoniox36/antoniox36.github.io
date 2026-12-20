@@ -138,6 +138,10 @@
 }
 
 @media (max-width: 640px) {
+  html {
+    scroll-padding-top: 13rem;
+  }
+
   .workspace-container {
     width: calc(100% - 2rem);
   }

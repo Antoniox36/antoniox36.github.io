@@ -38,10 +38,14 @@ const languageUrl = currentProject
     <nav aria-label={t.navigation}>
       <ul class="flex flex-wrap items-center gap-5 text-sm font-medium text-muted">
         <li>
-          <a href={homeUrl}>{t.home}</a>
+          <a href={homeUrl} aria-current={!currentProject && !inCatalog ? 'page' : undefined}>
+            {t.home}
+          </a>
         </li>
         <li>
-          <a href={getProjectsUrl(locale)}>{t.projects}</a>
+          <a href={getProjectsUrl(locale)} aria-current={inCatalog ? 'page' : undefined}>
+            {t.projects}
+          </a>
         </li>
         <li>
           <a href={`${homeUrl}#technologies`}>{t.technologies}</a>
@@ -109,6 +113,26 @@ const languageUrl = currentProject
     color: var(--accent);
   }
 
+  nav a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.35em;
+  }
+
+  nav a,
+  .github-control,
+  .language-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .github-control,
+  .language-control {
+    min-width: 44px;
+  }
+
   .theme-control,
   .language-control {
     display: flex;
@@ -122,6 +146,7 @@ const languageUrl = currentProject
   }
 
   select {
+    min-height: 28px;
     background: var(--surface);
     color: var(--ink);
   }
@@ -132,6 +157,37 @@ const languageUrl = currentProject
       width: 100%;
       padding-top: 0.8rem;
       border-top: 1px solid var(--line);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .header-content {
+      gap: 0.75rem;
+      padding-block: 0.75rem;
+    }
+
+    .header-actions {
+      width: 100%;
+      gap: 0.5rem;
+    }
+
+    .theme-control {
+      flex: 1;
+    }
+
+    select {
+      flex: 1;
+      min-width: 0;
+      font-size: 1rem;
+    }
+
+    nav {
+      padding-top: 0.25rem;
+    }
+
+    nav ul {
+      justify-content: space-between;
+      gap: 0.75rem;
     }
   }
 </style>

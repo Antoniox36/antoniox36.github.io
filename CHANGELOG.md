@@ -6,6 +6,9 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+- Refinamiento móvil de la cabecera y la portada, áreas táctiles ampliadas y
+  estado de navegación actual. Vista privada preparada para revisión desde teléfono.
+
 ### Added
 
 - Bilingual project catalog and individual product pages.

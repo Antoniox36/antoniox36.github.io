@@ -217,28 +217,45 @@ const es = locale === 'es';
   }
 
   @media (max-width: 640px) {
+    .personal-intro {
+      padding-block: 2rem;
+    }
+
     .intro-edition {
       display: none;
     }
 
     .intro-composition {
-      grid-template-columns: 1fr;
-      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr) 64px;
+      gap: 0.75rem;
+      padding-block: 2.5rem;
     }
 
     .personal-name {
-      font-size: clamp(3.8rem, 17vw, 7rem);
+      font-size: clamp(3rem, 13.5vw, 5.4rem);
     }
 
     .orbital-art {
-      width: 150px;
+      width: 64px;
       justify-self: end;
+    }
+
+    .orbital-caption {
+      display: none;
     }
 
     .intro-bottom {
       flex-direction: column;
       align-items: flex-start;
       gap: 1.5rem;
+    }
+
+    .intro-links {
+      width: 100%;
+    }
+
+    .editorial-link {
+      min-height: 44px;
     }
   }
 

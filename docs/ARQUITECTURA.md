@@ -42,7 +42,7 @@ son secciones del inicio, no rutas adicionales.
   encapsulados y detalles desplegables para ampliar formación y método.
 - `projects/ProjectCard.astro`: tarjeta visual compartida por inicio y catálogo.
 - `projects/ProjectLogo.astro`: recursos originales de PREVEX/Atenea, emblema conceptual
-  de AireCentinela e icono provisional de DexNova. Procedencia en RECURSOS_VISUALES.md.
+  de AireCentinela y launcher original de DexNova. Los iconos se sirven en PNG. Procedencia en RECURSOS_VISUALES.md.
 - `projects/ProjectCatalog.astro` y `ProjectDetail.astro`: vistas derivadas de datos.
 - `projects/ProductShowcase.astro`: galería de Atenea, demos de PREVEX/AireCentinela
   o resumen técnico `DexNovaOverview.astro`, explícitamente no presentado como captura.

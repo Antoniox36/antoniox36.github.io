@@ -6,8 +6,8 @@ const text = (es: string, en: string) => ({ es, en });
 export const caseStudies: Record<ProjectId, CaseStudy> = {
   dexnova: {
     overview: text(
-      'Aplicación Android de consulta de información mediante API, retomada desde un proyecto académico para evolucionar su estructura y experiencia de uso. Continúa en desarrollo personal.',
-      'An Android application for exploring information through an API, revisited from an academic project to improve its structure and user experience. Personal development is ongoing.',
+      'Aplicación Android de consulta de información mediante API, retomada desde un proyecto académico para evolucionar su estructura y experiencia de uso. Versión personal 2.0.0 terminada e instalada en Android físico.',
+      'An Android application for exploring information through an API, revisited from an academic project to improve its structure and user experience. Personal version 2.0.0 completed and installed on a physical Android device.',
     ),
     problem: text(
       'La versión inicial permitía consultar datos, pero necesitaba mejoras de carga, organización y mantenimiento.',
@@ -40,8 +40,8 @@ export const caseStudies: Record<ProjectId, CaseStudy> = {
       {
         title: text('Evolución del proyecto', 'Project evolution'),
         description: text(
-          'Mejoras de interfaz y rendimiento en curso; no se presenta como una versión final publicada.',
-          'Interface and performance improvements are in progress; this is not presented as a published final release.',
+          'Versión personal 2.0.0 instalada y validada. La distribución pública del APK sigue pendiente.',
+          'Personal version 2.0.0 installed and validated. Public APK distribution remains pending.',
         ),
       },
     ],

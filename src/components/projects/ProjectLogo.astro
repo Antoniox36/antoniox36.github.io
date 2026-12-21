@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { Smartphone } from '@lucide/astro';
+import dexnova from '../../assets/projects/dexnova/logo.png';
 import prevex from '../../assets/projects/prevex/logo.png';
 import atenea from '../../assets/projects/atenea/logo.png';
 import aire from '../../assets/projects/airecentinela/emblem.png';
@@ -17,15 +17,11 @@ const image =
       ? atenea
       : project === 'airecentinela'
         ? aire
-        : null;
+        : dexnova;
 ---
 
 <span class:list={['project-logo', project]} style={`--logo-size:${size}px`} aria-hidden="true">
-  {image ? (
-    <Image src={image} alt="" width={size * 2} format="webp" loading="lazy" />
-  ) : (
-    <Smartphone size={size * 0.6} />
-  )}
+  <Image src={image} alt="" width={size * 2} format="png" loading="lazy" />
 </span>
 <style>
   .project-logo {
@@ -36,7 +32,7 @@ const image =
     align-items: center;
     justify-content: center;
     border-radius: 12px;
-    background: #fff;
+    background: transparent;
     overflow: hidden;
   }
   .project-logo :global(img) {
@@ -46,7 +42,7 @@ const image =
   }
   .dexnova {
     color: #962b38;
-    background: #fbe8e7;
+    background: transparent;
   }
   .airecentinela {
     background: transparent;

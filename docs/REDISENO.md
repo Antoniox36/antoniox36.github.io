@@ -28,8 +28,9 @@ con cambio claro/oscuro. Falta aceptación del usuario, teléfono físico y audi
 completa de teclado/zoom. No confundir reglas responsive y build
 correcto con una auditoría visual ejecutada en dispositivos reales.
 
-Pendientes: logo original de DexNova, confirmar la propuesta de AireCentinela y
-la aportación individual detallada en proyectos de equipo antes de ampliarla.
+Rediseño aceptado por Antonio. DexNova incorpora su icono original en PNG y
+versión personal 2.0.0 terminada. Queda confirmar la aportación individual
+detallada en proyectos de equipo antes de ampliarla.
 No se inventaron resultados cuantitativos, clientes, experiencia ni testimonios.
 
 Las siguientes fases conservan su orden: 07 traducciones/navegación, 08 SEO y

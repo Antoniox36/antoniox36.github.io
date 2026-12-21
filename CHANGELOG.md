@@ -10,6 +10,10 @@ Changes below are in PR #1, not a published 0.3.0 release.
 
 ### Added
 
+- Original DexNova launcher exported to PNG; all four project icons served as PNG.
+- DexNova updated to completed personal version 2.0.0, confirmed by the owner and
+  project documentation. Source and APK remain private.
+
 - Shared visual project cards and original PREVEX/Atenea logos; generated conceptual
   AireCentinela emblem. DexNova retains an explicitly provisional icon.
 - Public email contact authorized by Antonio and seven theme regression tests.

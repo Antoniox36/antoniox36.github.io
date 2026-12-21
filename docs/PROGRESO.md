@@ -356,9 +356,22 @@ cliente potencial. Ajusta fases 03–06 sin cambiar el orden del plan.
 - [x] Contacto por correo autorizado; perfil y tecnologías abreviados.
 - [x] Logos originales de PREVEX/Atenea y propuesta conceptual de AireCentinela.
 - [x] Estilos globales consolidados y pruebas de regresión del tema.
-- [ ] Obtener logo original de DexNova cuando sea accesible.
-- [ ] Aceptación visual del rediseño en celular y PC.
+- [x] Obtener logo original de DexNova y servir todos los iconos en PNG.
+- [x] Rediseño aceptado por Antonio el 21/12/2026.
 - [ ] Integrar PR #1 y publicar 0.3.0 cuando corresponda.
 
 Las aprobaciones anteriores se conservan como historial, no como validación de
 esta composición nueva. Detalles: REDISENO.md y RECURSOS_VISUALES.md.
+
+## Actualización de DexNova e iconos — 21/12/2026
+
+Antonio confirmó DexNova terminada y aceptó el rediseño. El acceso a PokedexApi
+ya funciona; su README de develop confirma la instalación personal 2.0.0. Se
+sustituye el icono provisional por el launcher original dn_launcher, convertido
+sin rediseñarlo de VectorDrawable a PNG de 512 px. Fuente: recurso mipmap-anydpi
+dn_launcher.xml, blob 7c56d40c75299724fff5f194c19e07d76a6d9b9a.
+
+Los cuatro iconos de proyecto se sirven como PNG con transparencia. Capturas de
+interfaz conservan WebP. No se publica código ni APK de DexNova, ni se cambia la
+visibilidad de su repositorio. Las menciones anteriores a falta de acceso o
+proyecto en desarrollo quedan como historial y son sustituidas por este estado.

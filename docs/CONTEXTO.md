@@ -24,20 +24,21 @@ Mantener movimiento reducido. No confundir ilustraciones con capturas reales.
 
 ## Contenido vigente
 
-| Proyecto         | Alcance presentado                                                  |
-| ---------------- | ------------------------------------------------------------------- |
-| PREVEX           | Prevención de riesgos laborales; matriz interactiva simplificada    |
-| Sistema Atenea   | Gestión de tutorías; galería de capturas originales                 |
-| AireCentinela AI | Monitoreo ambiental; demostración con datos sintéticos              |
-| DexNova          | Aplicación Android personal en desarrollo; resumen técnico bilingüe |
+| Proyecto         | Alcance presentado                                                    |
+| ---------------- | --------------------------------------------------------------------- |
+| PREVEX           | Prevención de riesgos laborales; matriz interactiva simplificada      |
+| Sistema Atenea   | Gestión de tutorías; galería de capturas originales                   |
+| AireCentinela AI | Monitoreo ambiental; demostración con datos sintéticos                |
+| DexNova          | Aplicación Android personal 2.0.0 terminada; resumen técnico bilingüe |
 
 VeloApex permanece fuera del catálogo. Las simulaciones y los resúmenes técnicos
 se identifican como tales. No inventar capturas, métricas o resultados.
 
-DexNova fue solicitado expresamente. La conexión devolvió 404 para PokedexApi y
-DexNova el 19/12/2026; eso no prueba eliminación ni cambio de nombre. Su ficha usa
-solo información confirmada en la conversación. No publicar código privado, APK,
-recursos de terceros ni afirmar que su versión final está liberada.
+DexNova 2.0.0 está terminada según Antonio y su README en develop (instalación
+personal confirmada el 21/12/2026). El repositorio privado PokedexApi ya es
+accesible; su icono de launcher se exportó fielmente a PNG. Solo se incorpora el
+icono autorizado y contenido descriptivo; no publicar código ni APK privados.
+La distribución pública de la aplicación sigue pendiente.
 
 ## Fase 06: perfil y trayectoria
 
@@ -91,9 +92,8 @@ No agregar dependencias, backend, frameworks ni nuevas fases sin justificación.
 
 ## Próximo paso
 
-Revisar el rediseño del 21/12 en celular y PC: proporción, contacto, logos y tema.
-La aceptación previa no cubre automáticamente esta nueva composición. Obtener el
-logo original de DexNova cuando el repositorio sea accesible. Después continuar
+Antonio aceptó el rediseño y pidió finalizar los iconos en PNG. DexNova ya tiene
+su icono original y estado de versión personal terminada. Continuar
 fase 07 (traducciones y navegación), seguida de fase 08 (SEO, accesibilidad y
 rendimiento). Preparar 0.3.0 al integrar, sin adelantar etiqueta ni lanzamiento.
 

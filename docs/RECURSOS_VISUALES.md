@@ -1,15 +1,16 @@
 # Recursos visuales de los proyectos
 
 Revisión: 21/12/2026. Los originales se conservan en `src/assets/projects/`.
-Astro genera derivados WebP al compilar; no se modifica el archivo fuente.
+Los cuatro iconos se sirven como PNG con transparencia y tamaño optimizado.
+Las capturas conservan WebP; no se modifica el original de cada proyecto.
 
-| Proyecto         | Recurso                         | Procedencia y condición                                                                                                                                                                                                                              |
-| ---------------- | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PREVEX           | `prevex/logo.png`               | Original de `Antoniox36/PREVEX`, `app/static/img/logo_prevex.png`. Blob `25595e25de691fc43ef0c7675a82be3864a6b87f`, idéntico al archivo local.                                                                                                       |
-| Sistema Atenea   | `atenea/logo.png`               | Original de `Antoniox36/sistema_atenea`, `ui/assets/atenea.png`. Blob `b89840f09311efd7936481bc19e021a44332d0b5`, idéntico al archivo local.                                                                                                         |
-| Sistema Atenea   | `atenea/capture-analitica.webp` | Captura existente del sistema para la tarjeta. La galería mantiene sus evidencias y aviso de recortes para proteger información personal.                                                                                                            |
-| AireCentinela AI | `airecentinela/emblem.png`      | Propuesta generada para este rediseño, inspirada en placa y sensores. Antonio indicó Arduino Uno, CS811 y PW-611. Interpretación simbólica, no fotografía, plano de conexión ni identificación técnica de esos módulos. Pendiente aceptación visual. |
-| DexNova          | Icono `Smartphone` de Lucide    | Provisional, no logo oficial. El conector no permitió acceder a PokedexApi/DexNova; no se infiere eliminación. Sustituir cuando se obtenga el recurso original autorizado.                                                                           |
+| Proyecto         | Recurso                         | Procedencia y condición                                                                                                                                                                                                                                           |
+| ---------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PREVEX           | `prevex/logo.png`               | Original de `Antoniox36/PREVEX`, `app/static/img/logo_prevex.png`. Blob `25595e25de691fc43ef0c7675a82be3864a6b87f`, idéntico al archivo local.                                                                                                                    |
+| Sistema Atenea   | `atenea/logo.png`               | Original de `Antoniox36/sistema_atenea`, `ui/assets/atenea.png`. Blob `b89840f09311efd7936481bc19e021a44332d0b5`, idéntico al archivo local.                                                                                                                      |
+| Sistema Atenea   | `atenea/capture-analitica.webp` | Captura existente del sistema para la tarjeta. La galería mantiene sus evidencias y aviso de recortes para proteger información personal.                                                                                                                         |
+| AireCentinela AI | `airecentinela/emblem.png`      | Propuesta generada para este rediseño, inspirada en placa y sensores. Antonio indicó Arduino Uno, CS811 y PW-611. Interpretación simbólica, no fotografía, plano de conexión ni identificación técnica de esos módulos. Propuesta aceptada junto con el rediseño. |
+| DexNova          | `dexnova/logo.png`              | Launcher original `mipmap-anydpi/dn_launcher.xml` de PokedexApi/develop, blob `7c56d40c75299724fff5f194c19e07d76a6d9b9a`. Conversión fiel VectorDrawable → SVG temporal → PNG 512 px. Autorizado por Antonio.                                                     |
 
 Los logos funcionan como decoración junto al nombre textual del proyecto. No se
 atribuyen a un proyecto imágenes de otros productos. La portada y el catálogo

@@ -55,8 +55,8 @@ export const projects = [
     number: '04',
     category: { es: 'Desarrollo móvil', en: 'Mobile development' },
     description: {
-      es: 'Aplicación Android de consulta de datos mediante API. Evolución personal de un proyecto académico, con mejoras de arquitectura, pruebas e interfaz en desarrollo.',
-      en: 'An Android application for exploring API data. A personal evolution of an academic project, with ongoing architecture, testing and interface improvements.',
+      es: 'Aplicación Android para explorar datos mediante API. Proyecto personal en desarrollo.',
+      en: 'Android app for exploring API data. A personal project in development.',
     },
     technologies: ['Android', 'API REST', 'Gradle', 'ADB'],
     repository: null,

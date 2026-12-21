@@ -1,7 +1,7 @@
 # Developer Portfolio — Antonio Ramos
 
 A bilingual portfolio built with Astro, TypeScript and Tailwind CSS, with the
-Digital Workspace editorial identity, light/dark/system themes and static pages.
+compact visual identity, system-default theme toggle and static pages.
 
 ## Current status
 
@@ -10,6 +10,8 @@ Digital Workspace editorial identity, light/dark/system themes and static pages.
   integration into main remains pending.
 - Phase 06: bilingual profile and background implemented in the review branch;
   content and visual acceptance pending.
+- Visual redesign: compact mobile header, image-led project cards, original project
+  logos, shorter profile and public email contact. Awaiting mobile/desktop review.
 - Production: [GitHub Pages](https://antoniox36.github.io/).
 - Review: [PR #1](https://github.com/Antoniox36/antoniox36.github.io/pull/1).
   A separate private Sites copy supports phone review; it is not production hosting.
@@ -24,7 +26,8 @@ Digital Workspace editorial identity, light/dark/system themes and static pages.
 | AireCentinela AI | Environmental monitoring; explicitly synthetic demo data                              |
 | DexNova          | Personal Android project in development; technical overview, no private source or APK |
 
-The homepage also contains an academic profile, working approach, education and
+The homepage features two projects and compact links to the remaining two. Full
+demos and galleries belong to case pages. It also contains an academic profile, working approach, education and
 learning milestones, and technologies used in projects. It does not assign skill
 percentages or claim unverified employment, qualifications or product releases.
 

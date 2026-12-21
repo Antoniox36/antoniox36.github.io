@@ -1,9 +1,8 @@
 ---
-import GitHubIcon from '../icons/GitHubIcon.astro';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getProjectsUrl, getProjectUrl } from '../../utils/project-routes';
 import { projects } from '../../data/projects';
-import { SunMoon } from '@lucide/astro';
+import { Sun, Moon } from '@lucide/astro';
 import { ui } from '../../i18n/ui';
 import type { Locale } from '../../types/site';
 import { siteConfig } from '../../data/site';
@@ -54,16 +53,18 @@ const languageUrl = currentProject
     </nav>
 
     <div class="header-actions">
-      <label class="theme-control">
-        <SunMoon size={17} aria-hidden="true" />
-        <span class="sr-only">{t.theme}</span>
-
-        <select id="theme-select" disabled>
-          <option value="system">{t.system}</option>
-          <option value="light">{t.light}</option>
-          <option value="dark">{t.dark}</option>
-        </select>
-      </label>
+      <button
+        id="theme-toggle"
+        type="button"
+        class="theme-control"
+        hidden
+        data-light={locale === 'es' ? 'Activar tema claro' : 'Switch to light theme'}
+        data-dark={locale === 'es' ? 'Activar tema oscuro' : 'Switch to dark theme'}
+        aria-label={t.theme}
+      >
+        <Sun size={20} class="theme-sun" aria-hidden="true" />
+        <Moon size={20} class="theme-moon" aria-hidden="true" />
+      </button>
 
       <a
         href={languageUrl}
@@ -74,137 +75,80 @@ const languageUrl = currentProject
       >
         {otherLocale.toUpperCase()}
       </a>
-
-      <a href={siteConfig.links.github} aria-label="GitHub" class="github-control">
-        <GitHubIcon size={20} />
-      </a>
     </div>
   </div>
 </header>
 
 <style>
   .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 40;
     border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--page) 90%, transparent);
-    backdrop-filter: blur(18px);
+    background: var(--page);
   }
-
   .header-content {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
     align-items: center;
-    justify-content: space-between;
-    gap: 1.2rem;
-    padding-block: 1.15rem;
+    gap: 2rem;
+    padding-block: 0.8rem;
   }
-
   .header-actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.4rem;
   }
-
-  nav a:hover,
-  .github-control:hover {
-    color: var(--accent);
-  }
-
-  nav a[aria-current='page'] {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
-  }
-
   nav a,
-  .github-control,
+  .theme-control,
   .language-control {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-height: 44px;
   }
-
-  .github-control,
-  .language-control {
-    min-width: 44px;
-  }
-
   .theme-control,
   .language-control {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+    min-width: 44px;
     border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    padding: 0.5rem 0.65rem;
+    border-radius: 50%;
+    background: var(--surface);
     font-size: 0.75rem;
-    background: var(--surface);
+    font-weight: 600;
   }
-
-  select {
-    min-height: 28px;
-    background: var(--surface);
-    color: var(--ink);
+  .theme-control[hidden] {
+    display: none;
   }
-
-  @media (max-width: 850px) {
-    nav {
-      order: 3;
-      width: 100%;
-      padding-top: 0.8rem;
-      border-top: 1px solid var(--line);
-    }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--accent);
   }
-
-  @media (max-width: 640px) {
-    .site-header {
-      position: relative;
-    }
-
+  nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 0.4em;
+  }
+  :global(.theme-sun) {
+    display: none;
+  }
+  :global([data-theme='dark'] .theme-sun) {
+    display: block;
+  }
+  :global([data-theme='dark'] .theme-moon) {
+    display: none;
+  }
+  @media (max-width: 760px) {
     .header-content {
-      display: grid;
-      grid-template-columns: 32px minmax(0, 1fr);
-      gap: 0.75rem;
-      padding-block: 0.75rem;
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 1rem;
     }
-
-    .header-actions {
-      width: 100%;
-      gap: 0.5rem;
-      flex-wrap: nowrap;
-      min-width: 0;
-    }
-
-    .theme-control {
-      flex: 1;
-      min-width: 0;
-      padding-inline: 0.4rem;
-    }
-
-    select {
-      flex: 1;
-      min-width: 0;
-      font-size: 1rem;
-    }
-
     nav {
-      grid-column: 1 / -1;
-      padding-top: 0.25rem;
+      grid-row: 2;
+      grid-column: 1/-1;
     }
-
     nav ul {
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 1rem;
     }
-  }
-
-  @media (max-width: 380px) {
-    .theme-control :global(svg) {
-      display: none;
+    .header-actions {
+      grid-column: 2;
+      grid-row: 1;
     }
   }
 </style>

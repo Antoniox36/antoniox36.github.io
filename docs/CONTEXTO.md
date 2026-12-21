@@ -1,6 +1,6 @@
 # Contexto maestro del desarrollo
 
-Última actualización: 20/12/2026. Este documento describe la rama de revisión;
+Última actualización: 21/12/2026. Este documento describe la rama de revisión;
 no debe confundirse con la versión desplegada desde main.
 
 ## Estado actual
@@ -15,11 +15,12 @@ no debe confundirse con la versión desplegada desde main.
 
 ## Objetivo y dirección visual
 
-Portafolio estático, modular y bilingüe con identidad **Digital Workspace —
-Product Showcase**: composición editorial, monograma AR, tipografía expresiva,
-proyectos con identidad propia y evidencias auténticas. Evitar una plantilla de
-panel administrativo y una sucesión uniforme de tarjetas. Mantener español e inglés,
-modos claro/oscuro/automático y movimiento reducido.
+Portafolio estático, modular y bilingüe. Rediseño autorizado: cabecera y nombre
+contenidos, menos texto, iconos y recursos reales. Portada con dos destacados
+(PREVEX y Atenea), enlaces compactos a AireCentinela y DexNova, catálogo de tarjetas
+y evidencia completa solo en casos individuales. Contacto por correo autorizado.
+Tema del sistema por defecto y botón sol/luna con elección manual y restauración.
+Mantener movimiento reducido. No confundir ilustraciones con capturas reales.
 
 ## Contenido vigente
 
@@ -49,21 +50,21 @@ recursos de terceros ni afirmar que su versión final está liberada.
   apoyo de IA, revisión de lógica, integración y pruebas.
 - No atribuir título de ingeniero, experiencia laboral no confirmada,
   certificaciones no demostradas ni porcentajes de dominio.
-- Cabecera: Inicio / Proyectos / Perfil. Las tecnologías se enlazan desde Perfil.
-  Se conservan tres entradas para no ampliar la cabecera móvil aprobada.
+- Cabecera: Inicio / Proyectos / Perfil. Tecnologías aparece después de Perfil.
+  Se conservan tres entradas para mantener compacta la cabecera móvil.
 
 ## Plan conservado
 
-| Fase                                  | Estado                                                  |
-| ------------------------------------- | ------------------------------------------------------- |
-| 00–04                                 | Completadas según historial                             |
-| 05 — Proyectos                        | Aceptada por el usuario; integración pendiente          |
-| 06 — Perfil y trayectoria             | Implementada en revisión                                |
-| 07 — Internacionalización             | Parcial; contenido actual bilingüe, auditoría pendiente |
-| 08 — SEO, accesibilidad y rendimiento | Parcial; auditoría pendiente                            |
-| 09 — Pruebas automatizadas            | Parcial; siete pruebas de movimiento, sin suite E2E     |
-| 10 — Despliegue                       | Infraestructura existente; revisión final pendiente     |
-| 11 — Lanzamiento estable              | Pendiente                                               |
+| Fase                                  | Estado                                                     |
+| ------------------------------------- | ---------------------------------------------------------- |
+| 00–04                                 | Completadas según historial                                |
+| 05 — Proyectos                        | Aceptada por el usuario; integración pendiente             |
+| 06 — Perfil y trayectoria             | Implementada en revisión                                   |
+| 07 — Internacionalización             | Parcial; contenido actual bilingüe, auditoría pendiente    |
+| 08 — SEO, accesibilidad y rendimiento | Parcial; auditoría pendiente                               |
+| 09 — Pruebas automatizadas            | Parcial; catorce pruebas de movimiento/tema, sin suite E2E |
+| 10 — Despliegue                       | Infraestructura existente; revisión final pendiente        |
+| 11 — Lanzamiento estable              | Pendiente                                                  |
 
 ## Validación y aceptación
 
@@ -90,10 +91,11 @@ No agregar dependencias, backend, frameworks ni nuevas fases sin justificación.
 
 ## Próximo paso
 
-Revisar el contenido y la presentación de Perfil. Después continuar con la
-fase 07: auditoría de traducciones y navegación localizada. La fase 08 cubrirá
-SEO, accesibilidad y rendimiento. Preparar la entrega 0.3.0 al integrar la fase 05,
-sin crear una etiqueta ni publicar una versión estable por adelantado.
+Revisar el rediseño del 21/12 en celular y PC: proporción, contacto, logos y tema.
+La aceptación previa no cubre automáticamente esta nueva composición. Obtener el
+logo original de DexNova cuando el repositorio sea accesible. Después continuar
+fase 07 (traducciones y navegación), seguida de fase 08 (SEO, accesibilidad y
+rendimiento). Preparar 0.3.0 al integrar, sin adelantar etiqueta ni lanzamiento.
 
 ## Recuperación del contexto
 

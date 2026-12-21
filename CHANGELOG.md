@@ -10,6 +10,10 @@ Changes below are in PR #1, not a published 0.3.0 release.
 
 ### Added
 
+- Shared visual project cards and original PREVEX/Atenea logos; generated conceptual
+  AireCentinela emblem. DexNova retains an explicitly provisional icon.
+- Public email contact authorized by Antonio and seven theme regression tests.
+
 - Bilingual project catalog and four individual case studies.
 - Original Atenea gallery, simplified PREVEX risk demo and synthetic AireCentinela demo.
 - DexNova technical overview, explicitly marked as a personal project in development;
@@ -19,9 +23,13 @@ Changes below are in PR #1, not a published 0.3.0 release.
 
 ### Changed
 
+- Compact introduction, two featured projects, shorter profile and technology groups.
+- Full galleries/demos restricted to case pages; technical inventory behind disclosure.
+- Sun/moon button follows system by default; manual choice persists and can be reset.
+- Consolidated three obsolete CSS override files into one global foundation.
 - Editorial product presentation and localized navigation.
 - Mobile header reduced to two non-sticky rows; smaller name typography and compact monogram.
-- Header links to Profile; technology access remains available within that section.
+- Header links to Profile; technology section follows the profile.
 - Documentation consolidated to distinguish current state, historical evidence and deployment.
 
 ### Fixed
@@ -33,7 +41,7 @@ Changes below are in PR #1, not a published 0.3.0 release.
 ### Acceptance and remaining work
 
 - Antonio accepted the mobile refinements and requested continuation to phase 06.
-- The new profile content and appearance remain under review.
+- The new profile and the subsequent visual redesign remain under review.
 - Full accessibility, internationalization, performance and E2E audits remain in the plan.
 - Main deployment and a 0.3.0 release remain separate from private preview publication.
 

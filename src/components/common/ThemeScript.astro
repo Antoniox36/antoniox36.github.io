@@ -5,49 +5,59 @@
     const root = document.documentElement;
     const normalize = (value) => (value === 'light' || value === 'dark' ? value : 'system');
     let preference = 'system';
-
     try {
       preference = normalize(localStorage.getItem(key));
     } catch {
-      // El tema funciona aunque el almacenamiento esté bloqueado.
+      /* Storage is optional. */
     }
-
-    const applyTheme = () => {
+    const apply = () => {
       const dark = preference === 'dark' || (preference === 'system' && system.matches);
       root.dataset.theme = dark ? 'dark' : 'light';
       root.style.colorScheme = root.dataset.theme;
-
-      const select = document.getElementById('theme-select');
-      if (select instanceof HTMLSelectElement) select.value = preference;
+      const button = document.getElementById('theme-toggle');
+      if (button) {
+        const label = dark ? button.dataset.light : button.dataset.dark;
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+      }
+      const reset = document.getElementById('theme-reset');
+      if (reset) {
+        reset.disabled = preference === 'system';
+        reset.textContent = preference === 'system' ? reset.dataset.active : reset.dataset.reset;
+      }
     };
-
-    applyTheme();
-    system.addEventListener('change', applyTheme);
-
+    const save = (value) => {
+      preference = value;
+      try {
+        if (value === 'system') localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch {
+        /* Keep the choice for this page. */
+      }
+      apply();
+    };
+    apply();
+    system.addEventListener('change', apply);
     window.addEventListener('storage', (event) => {
       if (event.key === key || event.key === null) {
         preference = normalize(event.newValue);
-        applyTheme();
+        apply();
       }
     });
-
     document.addEventListener('DOMContentLoaded', () => {
-      const select = document.getElementById('theme-select');
-      if (!(select instanceof HTMLSelectElement)) return;
-
-      select.value = preference;
-      select.disabled = false;
-
-      select.addEventListener('change', () => {
-        preference = normalize(select.value);
-        applyTheme();
-
-        try {
-          localStorage.setItem(key, preference);
-        } catch {
-          // La elección se mantiene durante esta página.
-        }
-      });
+      const button = document.getElementById('theme-toggle');
+      if (button) {
+        button.hidden = false;
+        button.addEventListener('click', () =>
+          save(root.dataset.theme === 'dark' ? 'light' : 'dark'),
+        );
+      }
+      const reset = document.getElementById('theme-reset');
+      if (reset) {
+        reset.hidden = false;
+        reset.addEventListener('click', () => save('system'));
+      }
+      apply();
     });
   })();
 </script>

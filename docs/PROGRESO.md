@@ -345,3 +345,20 @@ La fase 05 incorporó el catálogo y los casos de estudio. El estado vigente fig
 
 En esa revisión, la distribución espacial quedó pendiente y la fase 05 permaneció
 abierta. Los ajustes posteriores y la aceptación actual constan en la sección 13.
+
+## Rediseño transversal — 21/12/2026
+
+Solicitado tras revisar el sitio como empleador, responsable de contratación y
+cliente potencial. Ajusta fases 03–06 sin cambiar el orden del plan.
+
+- [x] Cabecera y nombre compactos; tarjetas compartidas y demos solo en casos.
+- [x] Botón sol/luna, sistema por defecto y restauración del automático.
+- [x] Contacto por correo autorizado; perfil y tecnologías abreviados.
+- [x] Logos originales de PREVEX/Atenea y propuesta conceptual de AireCentinela.
+- [x] Estilos globales consolidados y pruebas de regresión del tema.
+- [ ] Obtener logo original de DexNova cuando sea accesible.
+- [ ] Aceptación visual del rediseño en celular y PC.
+- [ ] Integrar PR #1 y publicar 0.3.0 cuando corresponda.
+
+Las aprobaciones anteriores se conservan como historial, no como validación de
+esta composición nueva. Detalles: REDISENO.md y RECURSOS_VISUALES.md.

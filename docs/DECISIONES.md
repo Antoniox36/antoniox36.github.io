@@ -232,3 +232,25 @@ Registrar por separado implementación, aceptación del usuario, integración y
 despliegue. El PR y la copia privada pueden contener avances no presentes en main.
 Mantener 0.2.0 mientras no se prepare la entrega integrada 0.3.0; no crear una
 etiqueta estable solo por superar las pruebas locales.
+
+## ADR-020 — Portada visual, tema compacto y evidencia por proyecto
+
+Fecha: 21/12/2026. Estado: implementada en revisión; aceptación visual pendiente.
+
+Antonio pidió reducir texto, equilibrar celular y PC, usar imágenes/logos reales
+y sustituir el selector por sol/luna con tema del sistema predeterminado.
+
+La portada destaca dos proyectos y enlaza los restantes. El catálogo reutiliza
+ProjectCard; las demos completas y galerías solo aparecen en cada caso. ProjectLogo
+centraliza los originales y los recursos conceptuales identificados. El correo
+facilitado por Antonio se incorpora como contacto público mediante mailto.
+
+Se consolida la base global de estilos y se preserva la arquitectura Astro estática.
+El tema se inicializa antes de pintar, escucha preferencias del sistema y cambios
+entre pestañas y permite restablecer el modo automático. Siete pruebas cubren ese
+comportamiento, incluido el almacenamiento bloqueado.
+
+Consecuencia: menos contenido inicial y menor repetición de demos; el detalle
+sigue accesible. DexNova conserva un icono provisional hasta obtener su original.
+La ilustración de AireCentinela no es evidencia fotográfica. Ver REDISENO.md y
+RECURSOS_VISUALES.md.

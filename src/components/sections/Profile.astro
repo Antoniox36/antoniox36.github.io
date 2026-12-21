@@ -1,4 +1,5 @@
 ---
+import { GraduationCap, Network, Layers } from '@lucide/astro';
 import { profile } from '../../data/profile';
 import type { Locale } from '../../types/site';
 interface Props {
@@ -6,98 +7,87 @@ interface Props {
 }
 const { locale } = Astro.props;
 const es = locale === 'es';
+const icons = [Network, GraduationCap, Layers];
 ---
 
-<section id="about" class="workspace-container profile-section" aria-labelledby="profile-heading">
-  <div class="profile-intro">
-    <p class="editorial-label">02 — {es ? 'Perfil y trayectoria' : 'Profile and background'}</p>
-    <h2 id="profile-heading">{profile.heading[locale]}</h2>
-    <p>{profile.introduction[locale]}</p>
-    <h3>{es ? 'Cómo trabajo' : 'How I work'}</h3>
-    <p>{profile.approach[locale]}</p>
-    <a class="editorial-link" href="#technologies">
-      {es ? 'Ver tecnologías utilizadas' : 'Explore the technologies I use'}{' '}
-      <span aria-hidden="true">↓</span>
-    </a>
+<section id="about" class="workspace-container editorial-section profile-section">
+  <div>
+    <p class="editorial-label">{es ? 'Sobre mí' : 'About me'}</p>
+    <h2 class="editorial-heading">
+      {es ? 'Curiosidad y trabajo en equipo.' : 'Curiosity and teamwork.'}
+    </h2>
+    <p class="profile-summary">
+      {es
+        ? 'Estudiante de Ingeniería en Sistemas y Redes Informáticas en la UGB, San Miguel. Me enfoco en organizar, integrar y validar proyectos de software.'
+        : 'Systems and Computer Networks Engineering student at UGB, San Miguel. I focus on organizing, integrating and validating software projects.'}
+    </p>
+    <details>
+      <summary>{es ? 'Cómo trabajo' : 'How I work'}</summary>
+      <p>{profile.approach[locale]}</p>
+    </details>
   </div>
-  <ol
-    class="profile-journey"
-    aria-label={es ? 'Formación y aprendizaje' : 'Education and learning'}
-  >
-    {profile.milestones.map((milestone, index) => (
-      <li>
-        <span class="journey-number" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-        <div>
-          <p class="editorial-label">{milestone.stage[locale]}</p>
-          <h3>{milestone.title[locale]}</h3>
-          <p>{milestone.description[locale]}</p>
-        </div>
-      </li>
-    ))}
-  </ol>
+  <ul class="milestones">
+    {profile.milestones.map((milestone, i) => {
+      const Icon = icons[i];
+      return (
+        <li>
+          <Icon size={22} aria-hidden="true" />
+          <div>
+            <p class="editorial-label">{milestone.stage[locale]}</p>
+            <h3>{milestone.title[locale]}</h3>
+            <details>
+              <summary>{es ? 'Ver formación y contexto' : 'Education and context'}</summary>
+              <p>{milestone.description[locale]}</p>
+            </details>
+          </div>
+        </li>
+      );
+    })}
+  </ul>
 </section>
-
 <style>
   .profile-section {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    padding-block: clamp(3rem, 6vw, 6rem);
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
     border-top: 1px solid var(--line);
   }
   h2 {
-    font-size: clamp(2rem, 3.5vw, 3.8rem);
-    line-height: 1.08;
-    font-weight: 650;
-    letter-spacing: -0.045em;
-    margin-block: 1.5rem;
+    margin-top: 0.7rem;
+  }
+  .profile-summary,
+  details p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+  summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding-block: 0.8rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .milestones li {
+    display: flex;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .milestones :global(svg) {
+    flex-shrink: 0;
+    color: var(--accent);
+    margin-top: 0.3rem;
   }
   h3 {
-    font-size: 1.2rem;
+    font-size: 1rem;
     font-weight: 600;
-    margin-block: 1rem 0.5rem;
+    margin-top: 0.25rem;
   }
-  p:not(.editorial-label) {
-    color: var(--muted);
-    line-height: 1.75;
-    max-width: 62ch;
-  }
-  .profile-intro > h3 {
-    margin-top: 1.5rem;
-  }
-  .editorial-link {
-    margin-top: 1.25rem;
-    min-height: 44px;
-  }
-  .profile-journey li {
-    display: grid;
-    grid-template-columns: 2rem minmax(0, 1fr);
-    gap: 1rem;
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-  .profile-journey li:first-child {
-    padding-top: 0;
-    border-top: 0;
-  }
-  .journey-number {
-    color: var(--accent);
-    font: 0.8rem/1.5 var(--font-mono);
-  }
-  @media (max-width: 800px) {
+  @media (max-width: 760px) {
     .profile-section {
       grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 640px) {
-    h2 {
-      font-size: clamp(1.8rem, 8vw, 2.5rem);
-    }
-    .profile-journey li {
-      gap: 0.5rem;
-      grid-template-columns: 1.5rem minmax(0, 1fr);
+      gap: 1.5rem;
     }
   }
 </style>

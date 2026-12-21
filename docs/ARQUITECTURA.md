@@ -1,6 +1,6 @@
 # Arquitectura — Developer Portfolio
 
-Estado de la rama de revisión al 20/12/2026. Arquitectura estática y modular con
+Estado de la rama de revisión al 21/12/2026. Arquitectura estática y modular con
 Astro, TypeScript y Tailwind CSS; publicación en GitHub Pages.
 
 ## Capas
@@ -39,37 +39,43 @@ son secciones del inicio, no rutas adicionales.
   Textos tipados como `LocalizedText`; no hay escalas de dominio.
 - `sections/HomePage.astro`: Hero → FeaturedProjects → Profile → TechStack.
 - `sections/Profile.astro`: dos columnas en escritorio y una en móvil, estilos
-  encapsulados y enlace al bloque de tecnologías.
+  encapsulados y detalles desplegables para ampliar formación y método.
+- `projects/ProjectCard.astro`: tarjeta visual compartida por inicio y catálogo.
+- `projects/ProjectLogo.astro`: recursos originales de PREVEX/Atenea, emblema conceptual
+  de AireCentinela e icono provisional de DexNova. Procedencia en RECURSOS_VISUALES.md.
 - `projects/ProjectCatalog.astro` y `ProjectDetail.astro`: vistas derivadas de datos.
 - `projects/ProductShowcase.astro`: galería de Atenea, demos de PREVEX/AireCentinela
   o resumen técnico `DexNovaOverview.astro`, explícitamente no presentado como captura.
+  Solo se carga en el caso individual, no en portada ni catálogo.
 - `layout/SiteHeader.astro`: navegación, temas y cambio de idioma. Dos filas en
   móvil, monograma compacto y posición no fija; tres enlaces principales.
-- `ui/Brand.astro` y `layout/SiteFooter.astro`: identidad y pie compartidos.
+- `ui/Brand.astro` y `layout/SiteFooter.astro`: identidad y contacto por correo,
+  enlace GitHub y restauración del tema del sistema.
 
-`Terminal.astro`, `ProjectCard.astro`, `ProjectVisual.astro` y `Container.astro`
+`ui/Terminal.astro`, `ui/ProjectCard.astro`, `ui/ProjectVisual.astro` y `ui/Container.astro`
 se conservan como componentes anteriores; no describirlos como la portada vigente.
 
 ## Estilos
 
-BaseLayout importa, en orden: `global.css`, `refinements.css`, `editorial.css`,
-`product-themes.css`, `demos.css` y `polish.css`. Las páginas de catálogo/caso
-importan además `projects.css`. Los componentes añaden estilos encapsulados.
+BaseLayout importa `global.css`, `product-themes.css` y `demos.css`. Las páginas
+de catálogo/caso importan además `projects.css`. Los componentes añaden estilos
+encapsulados. Se eliminaron refinements.css, editorial.css y polish.css.
 
-- `global.css`: Tailwind, tokens base, foco y reducción de movimiento.
-- `refinements.css`: ajustes heredados; comprobar su especificidad antes de añadir reglas.
-- `editorial.css`: identidad global, tipografía y enlaces.
-- `product-themes.css`: tokens particulares de los casos existentes.
-- `demos.css`: demos de riesgo y ambiente.
-- `projects.css`: catálogo, casos y acento de DexNova.
-- `polish.css`: composición compartida y estados de animación.
+- `global.css`: única definición de contenedor y tokens de tema; Tailwind, botones,
+  tipografía compartida, grilla de tarjetas, foco, aparición y movimiento reducido.
+- `product-themes.css`: identidad de las demostraciones.
+- `demos.css`: simulaciones de riesgo y ambiente.
+- `projects.css`: casos, catálogo y detalles técnicos desplegables.
 
 Los márgenes anidados deben revisarse en móvil. No ocultar desbordamientos globales
 para disimular errores de ancho. Mantener objetivos táctiles y texto legible.
 
 ## Interactividad y accesibilidad
 
-- ThemeScript inicializa la apariencia y conserva la preferencia en localStorage.
+- ThemeScript se ejecuta en head antes de pintar. Sin elección guardada sigue el
+  sistema; el botón sol/luna alterna claro/oscuro y guarda la preferencia. El pie
+  permite borrarla y volver al sistema. Sin JavaScript se ocultan los controles.
+  Se sincronizan cambios del sistema y entre pestañas; localStorage es opcional.
 - MotionScript carga `utils/motion.ts`. Los elementos `data-reveal` están visibles
   por defecto; IntersectionObserver anima solo los que quedan fuera de la ventana.
 - Movimiento reducido, foco de teclado o fallo del observador no dejan contenido oculto.
@@ -80,7 +86,7 @@ para disimular errores de ancho. Mantener objetivos táctiles y texto legible.
 ## Calidad y distribución
 
 `npm run validate` ejecuta tipos → lint → formato → pruebas → build.
-`npm test` usa el ejecutor de Node.js para siete casos de movimiento.
+`npm test` usa el ejecutor de Node.js para siete casos de movimiento y siete casos de tema.
 Playwright no es una dependencia del proyecto ni hay una suite E2E implementada.
 
 `ci.yml` valida pull requests con permisos de lectura. `deploy.yml` publica main

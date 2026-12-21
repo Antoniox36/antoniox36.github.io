@@ -6,42 +6,48 @@ This project follows Semantic Versioning.
 
 ## [Unreleased]
 
+Changes below are in PR #1, not a published 0.3.0 release.
+
 ### Added
 
-- Bilingual project catalog and individual product pages.
-- Structured project case studies.
-- Individual product color identities.
-- Original Sistema Atenea screenshot gallery.
-- Interactive PREVEX risk assessment demonstration.
-- AireCentinela AI environmental monitoring simulation.
-- Progressive scroll animations.
-- Reduced-motion support.
-- Master development context documentation.
+- Original DexNova launcher exported to PNG; all four project icons served as PNG.
+- DexNova updated to completed personal version 2.0.0, confirmed by the owner and
+  project documentation. Source and APK remain private.
+
+- Shared visual project cards and original PREVEX/Atenea logos; generated conceptual
+  AireCentinela emblem. DexNova retains an explicitly provisional icon.
+- Public email contact authorized by Antonio and seven theme regression tests.
+
+- Bilingual project catalog and four individual case studies.
+- Original Atenea gallery, simplified PREVEX risk demo and synthetic AireCentinela demo.
+- DexNova technical overview, explicitly marked as a personal project in development;
+  no private source code, APK or fabricated screenshots.
+- Bilingual profile, education and working approach, with typed data separated from presentation.
+- Seven motion regression tests and read-only pull request validation.
 
 ### Changed
 
-- Redesigned the homepage with an editorial composition.
-- Improved product presentation and desktop layouts.
-- Improved navigation between localized project pages.
-- Consolidated development documentation.
+- Compact introduction, two featured projects, shorter profile and technology groups.
+- Full galleries/demos restricted to case pages; technical inventory behind disclosure.
+- Sun/moon button follows system by default; manual choice persists and can be reset.
+- Consolidated three obsolete CSS override files into one global foundation.
+- Editorial product presentation and localized navigation.
+- Mobile header reduced to two non-sticky rows; smaller name typography and compact monogram.
+- Header links to Profile; technology section follows the profile.
+- Documentation consolidated to distinguish current state, historical evidence and deployment.
 
 ### Fixed
 
-- Product showcase component integration.
-- Environmental chart presentation.
-- Conditional rendering of product demonstrations.
-- CSS file saving and integration issues.
+- Implemented the previously empty motion component with reduced-motion and keyboard-focus fallbacks.
+- Repaired incorrectly decoded text and stale project counts/status records.
+- Improved narrow-screen titles, image sizing and nested spacing.
 
-### Validation
+### Acceptance and remaining work
 
-- Passed 16 of 17 visual acceptance checks.
-- Integrated spatial refinements and motion components.
-- Successfully completed subsequent local validation.
-
-### Pending
-
-- Final visual review of spatial composition and animations.
-- Verification of the latest production deployment.
+- Antonio accepted the mobile refinements and requested continuation to phase 06.
+- The new profile and the subsequent visual redesign remain under review.
+- Full accessibility, internationalization, performance and E2E audits remain in the plan.
+- Main deployment and a 0.3.0 release remain separate from private preview publication.
 
 ## [0.2.0] - 2026-12-15
 

@@ -1,214 +1,105 @@
-# Arquitectura â€” Developer Portfolio
+# Arquitectura — Developer Portfolio
 
-## 1. DescripciÃ³n general
+Estado de la rama de revisión al 21/12/2026. Arquitectura estática y modular con
+Astro, TypeScript y Tailwind CSS; publicación en GitHub Pages.
 
-Developer Portfolio es un sitio web personal construido mediante
-una arquitectura modular basada en Astro y generaciÃ³n estÃ¡tica.
+## Capas
 
-Su propÃ³sito es presentar proyectos de software, habilidades
-tÃ©cnicas, experiencia acadÃ©mica y trayectoria profesional.
+| Capa         | Responsabilidad                                        | Ubicación                      |
+| ------------ | ------------------------------------------------------ | ------------------------------ |
+| Datos        | Configuración, proyectos, casos y perfil bilingüe      | `src/data/`                    |
+| Tipos        | Idiomas, configuración, proyectos y casos de estudio   | `src/types/`                   |
+| Interfaz     | Textos compartidos y navegación localizada             | `src/i18n/ui.ts`               |
+| Presentación | Componentes de página, demos y elementos reutilizables | `src/components/`              |
+| Estructura   | Documento, metadatos, cabecera, pie y scripts          | `src/layouts/BaseLayout.astro` |
+| Rutas        | Inicio, catálogo y cuatro casos por idioma             | `src/pages/`                   |
+| Lógica       | Rutas de proyecto y aparición progresiva               | `src/utils/`                   |
+| Entrega      | Validación de PR y despliegue de main                  | `.github/workflows/`           |
 
-## 2. Stack tecnolÃ³gico
+## Rutas generadas
 
-| TecnologÃ­a    | Responsabilidad                   |
-| -------------- | --------------------------------- |
-| Astro          | Framework y generaciÃ³n estÃ¡tica |
-| TypeScript     | LÃ³gica y tipado estricto         |
-| Tailwind CSS   | Estilos y diseÃ±o adaptable       |
-| Lucide         | IconografÃ­a                      |
-| Node.js        | Entorno de desarrollo             |
-| npm            | GestiÃ³n de dependencias          |
-| ESLint         | AnÃ¡lisis estÃ¡tico               |
-| Prettier       | Formato de cÃ³digo                |
-| GitHub Actions | AutomatizaciÃ³n futura            |
-| GitHub Pages   | Alojamiento estático              |
-| Playwright     | Pruebas automatizadas futuras     |
+| Página   | Español            | Inglés               |
+| -------- | ------------------ | -------------------- |
+| Inicio   | `/`                | `/en/`               |
+| Catálogo | `/proyectos/`      | `/en/projects/`      |
+| Caso     | `/proyectos/{id}/` | `/en/projects/{id}/` |
 
-## 3. Capas de arquitectura
+IDs: `prevex`, `atenea`, `airecentinela`, `dexnova`. Total: **12 páginas**.
+Los archivos `[id].astro` generan las rutas desde `projects`. El selector de idioma
+conserva el caso o catálogo actual. Perfil (`#about`) y tecnologías (`#technologies`)
+son secciones del inicio, no rutas adicionales.
 
-### PresentaciÃ³n
+## Datos y componentes activos
 
-Componentes Astro, layouts, navegaciÃ³n, estilos, iconos
-y elementos visuales reutilizables.
+- `data/site.ts`: identidad, descripción y enlaces generales.
+- `data/projects.ts`: cuatro proyectos; `repository` puede ser `null` para evitar
+  enlaces vacíos o publicación de repositorios privados.
+- `data/case-studies.ts`: contexto, solución, características y estructura técnica.
+- `data/profile.ts`: perfil, forma de trabajo y tres hitos de formación/aprendizaje.
+  Textos tipados como `LocalizedText`; no hay escalas de dominio.
+- `sections/HomePage.astro`: Hero → FeaturedProjects → Profile → TechStack.
+- `sections/Profile.astro`: dos columnas en escritorio y una en móvil, estilos
+  encapsulados y detalles desplegables para ampliar formación y método.
+- `projects/ProjectCard.astro`: tarjeta visual compartida por inicio y catálogo.
+- `projects/ProjectLogo.astro`: recursos originales de PREVEX/Atenea, emblema conceptual
+  de AireCentinela y launcher original de DexNova. Los iconos se sirven en PNG. Procedencia en RECURSOS_VISUALES.md.
+- `projects/ProjectCatalog.astro` y `ProjectDetail.astro`: vistas derivadas de datos.
+- `projects/ProductShowcase.astro`: galería de Atenea, demos de PREVEX/AireCentinela
+  o resumen técnico `DexNovaOverview.astro`, explícitamente no presentado como captura.
+  Solo se carga en el caso individual, no en portada ni catálogo.
+- `layout/SiteHeader.astro`: navegación, temas y cambio de idioma. Dos filas en
+  móvil, monograma compacto y posición no fija; tres enlaces principales.
+- `ui/Brand.astro` y `layout/SiteFooter.astro`: identidad y contacto por correo,
+  enlace GitHub y restauración del tema del sistema.
 
-### LÃ³gica
+`ui/Terminal.astro`, `ui/ProjectCard.astro`, `ui/ProjectVisual.astro` y `ui/Container.astro`
+se conservan como componentes anteriores; no describirlos como la portada vigente.
 
-Funciones TypeScript responsables de la interactividad,
-gestiÃ³n de temas, idiomas y utilidades generales.
+## Estilos
 
-### Datos
+BaseLayout importa `global.css`, `product-themes.css` y `demos.css`. Las páginas
+de catálogo/caso importan además `projects.css`. Los componentes añaden estilos
+encapsulados. Se eliminaron refinements.css, editorial.css y polish.css.
 
-Archivos estructurados que almacenarÃ¡n informaciÃ³n sobre
-proyectos, habilidades y trayectoria.
+- `global.css`: única definición de contenedor y tokens de tema; Tailwind, botones,
+  tipografía compartida, grilla de tarjetas, foco, aparición y movimiento reducido.
+- `product-themes.css`: identidad de las demostraciones.
+- `demos.css`: simulaciones de riesgo y ambiente.
+- `projects.css`: casos, catálogo y detalles técnicos desplegables.
 
-### DistribuciÃ³n
+Los márgenes anidados deben revisarse en móvil. No ocultar desbordamientos globales
+para disimular errores de ancho. Mantener objetivos táctiles y texto legible.
 
-GeneraciÃ³n de archivos estÃ¡ticos mediante Astro y publicaciÃ³n
-automatizada en GitHub Pages.
+## Interactividad y accesibilidad
 
-## 4. Estructura inicial prevista (referencia histórica)
+- ThemeScript se ejecuta en head antes de pintar. Sin elección guardada sigue el
+  sistema; el botón sol/luna alterna claro/oscuro y guarda la preferencia. El pie
+  permite borrarla y volver al sistema. Sin JavaScript se ocultan los controles.
+  Se sincronizan cambios del sistema y entre pestañas; localStorage es opcional.
+- MotionScript carga `utils/motion.ts`. Los elementos `data-reveal` están visibles
+  por defecto; IntersectionObserver anima solo los que quedan fuera de la ventana.
+- Movimiento reducido, foco de teclado o fallo del observador no dejan contenido oculto.
+- Demos y galerías emplean componentes y APIs nativas; no requieren React ni backend.
+- Las imágenes originales se procesan con Astro. Datos sintéticos y resúmenes
+  conceptuales están etiquetados. DexNova no incluye APK ni recursos privados.
 
-```text
-antoniox36.github.io/
-â”œâ”€â”€ .github/
-â”‚   â””â”€â”€ workflows/
-â”œâ”€â”€ .vscode/
-â”œâ”€â”€ docs/
-â”œâ”€â”€ public/
-â”‚   â”œâ”€â”€ images/
-â”‚   â””â”€â”€ icons/
-â”œâ”€â”€ src/
-â”‚   â”œâ”€â”€ components/
-â”‚   â”œâ”€â”€ data/
-â”‚   â”œâ”€â”€ i18n/
-â”‚   â”œâ”€â”€ layouts/
-â”‚   â”œâ”€â”€ pages/
-â”‚   â”œâ”€â”€ styles/
-â”‚   â””â”€â”€ utils/
-â”œâ”€â”€ tests/
-â”œâ”€â”€ astro.config.mjs
-â”œâ”€â”€ package.json
-â””â”€â”€ tsconfig.json
-```
+## Calidad y distribución
 
-La estructura serÃ¡ implementada progresivamente.
-No todos los directorios existen durante la fase 01.
+`npm run validate` ejecuta tipos → lint → formato → pruebas → build.
+`npm test` usa el ejecutor de Node.js para siete casos de movimiento y siete casos de tema.
+Playwright no es una dependencia del proyecto ni hay una suite E2E implementada.
 
-## 5. Flujo de construcciÃ³n
+`ci.yml` valida pull requests con permisos de lectura. `deploy.yml` publica main
+en GitHub Pages tras la validación. `dist/` es salida generada, no fuente editable.
 
-```text
-CÃ³digo fuente
-     |
-     v
-ValidaciÃ³n de tipos y calidad
-     |
-     v
-CompilaciÃ³n mediante Astro
-     |
-     v
-Directorio dist/
-     |
-     v
-GitHub Actions
-     |
-     v
-GitHub Pages
-```
+La copia privada de Sites se genera desde el mismo build para revisión del usuario.
+No sustituye GitHub Pages, no modifica la audiencia del repositorio y no añade
+configuración de Sites al proyecto Astro. Debe actualizarse después de cambios
+visibles; su publicación no implica que main haya recibido esos cambios.
 
-## 6. Principios de desarrollo
+## Límites
 
-- SeparaciÃ³n de responsabilidades.
-- Componentes reutilizables.
-- Tipado estricto.
-- DiseÃ±o adaptable.
-- Accesibilidad.
-- Rendimiento.
-- Dependencias justificadas.
-- Mantenimiento sencillo.
-- Contenido separado de la presentaciÃ³n.
-
-## 7. Seguridad y privacidad
-
-- No almacenar credenciales en el repositorio.
-- No publicar informaciÃ³n personal sensible.
-- Revisar las dependencias incorporadas.
-- Excluir archivos de entorno mediante .gitignore.
-- Evitar servicios externos innecesarios.
-
-## 8. Restricciones
-
-La primera versiÃ³n no utilizarÃ¡ backend, base de datos
-ni frameworks adicionales de interfaz.
-
-El proyecto deberÃ¡ mantener compatibilidad con alojamiento
-estÃ¡tico mediante GitHub Pages.
-
-## 9. Estado de la arquitectura
-
-Referencia histórica: arquitectura base de la versión 0.1.0.
-
-- types/site.ts: configuración tipada e idiomas admitidos.
-- data/site.ts: datos centrales del sitio.
-- i18n/ui.ts: textos de interfaz en español e inglés.
-- layouts/BaseLayout.astro: estructura y metadatos por idioma.
-- components/ui/Container.astro: ancho y márgenes compartidos.
-- components/layout/: cabecera, navegación y pie.
-- components/common/ThemeScript.astro: gestión del tema.
-- components/sections/HomePage.astro: presentación compartida.
-- pages/index.astro y pages/en/index.astro: rutas estáticas.
-- styles/global.css: Tailwind y colores de ambos temas.
-
-Todas las rutas anteriores son relativas a src/.
-
-Astro genera las versiones española e inglesa compartiendo componentes.
-La navegación de idioma utiliza astro:i18n.
-La preferencia visual se guarda en localStorage.
-
-Pendiente: identidad visual definitiva, contenido del portafolio,
-SEO avanzado, pruebas automatizadas y despliegue.
-
-## Arquitectura visual v0.2.0
-
-### Componentes
-
-- common/ThemeScript.astro: gestion de apariencia.
-- icons/GitHubIcon.astro: icono SVG reutilizable.
-- layout/SiteHeader.astro: navegacion principal.
-- layout/SiteFooter.astro: pie de pagina bilingue.
-- sections/HomePage.astro: composicion de inicio.
-- sections/Hero.astro: presentacion principal.
-- sections/FeaturedProjects.astro: proyectos destacados.
-- sections/TechStack.astro: tecnologias.
-- ui/Brand.astro: identidad visual.
-- ui/Container.astro: contenedor reutilizable.
-- ui/ProjectCard.astro: presentacion de proyectos.
-- ui/ProjectVisual.astro: recursos visuales.
-- ui/Terminal.astro: terminal interactiva.
-
-### Datos y tipos
-
-- data/site.ts: configuracion general.
-- data/projects.ts: informacion de proyectos.
-- types/site.ts: tipos generales.
-- types/project.ts: tipos de proyectos.
-- i18n/ui.ts: traducciones de interfaz.
-
-### Estilos
-
-- styles/global.css: sistema visual compartido.
-- styles/refinements.css: ajustes de composicion responsive.
-
-### Recursos
-
-Los recursos graficos se organizan dentro de src/assets.
-Las representaciones conceptuales se diferencian de las
-capturas reales de los sistemas.
-
-### Despliegue
-
-.github/workflows/deploy.yml automatiza la instalacion,
-validacion, compilacion y publicacion del directorio dist.
-
-## Revision visual y funcional - 2026-12-15
-
-### Componentes de demostracion
-
-- src/components/demos/PrevexDemo.astro
-- src/components/demos/AireCentinelaDemo.astro
-- src/components/projects/ProductShowcase.astro
-
-ProductShowcase centraliza la seleccion de demostraciones
-y galerias de productos.
-
-### Capas de estilos
-
-- global.css: fundamentos.
-- refinements.css: ajustes iniciales.
-- editorial.css: identidad global.
-- product-themes.css: identidades individuales.
-- demos.css: ventanas interactivas.
-- projects.css: catalogo y casos de estudio.
-- polish.css: refinamiento espacial pendiente de validar.
-
-MotionScript.astro introduce animaciones progresivas
-mediante IntersectionObserver, pendiente de validacion.
+Sin backend ni base de datos. No guardar credenciales o información sensible.
+No inventar hechos del perfil ni evidencia de proyectos. La validación técnica,
+la aceptación del usuario y el despliegue son comprobaciones distintas; consultar
+PROGRESO y el informe de revisión para su estado.

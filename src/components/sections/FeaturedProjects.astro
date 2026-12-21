@@ -1,227 +1,81 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
-
+import { FolderOpen } from '@lucide/astro';
 import { projects } from '../../data/projects';
-import { getProjectUrl, getProjectsUrl } from '../../utils/project-routes';
-
-import ProductShowcase from '../projects/ProductShowcase.astro';
-
+import { getProjectsUrl, getProjectUrl } from '../../utils/project-routes';
+import ProjectCard from '../projects/ProjectCard.astro';
+import ProjectLogo from '../projects/ProjectLogo.astro';
 import type { Locale } from '../../types/site';
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const es = locale === 'es';
-
-const headlines = {
-  prevex: {
-    es: 'Prevenir antes de reaccionar.',
-    en: 'Prevent before reacting.',
-  },
-  atenea: {
-    es: 'El aprendizaje, conectado.',
-    en: 'Learning, connected.',
-  },
-  airecentinela: {
-    es: 'Comprender nuestro entorno.',
-    en: 'Understanding our environment.',
-  },
-};
+const featured = projects.filter((p) => p.id === 'atenea' || p.id === 'prevex');
+const more = projects.filter((p) => p.id !== 'atenea' && p.id !== 'prevex');
 ---
 
 <section id="projects" class="workspace-container editorial-section">
-  <header class="work-heading">
+  <header class="section-heading">
     <div>
-      <p class="editorial-label">01 — {es ? 'Portafolio' : 'Portfolio'}</p>
-
-      <h2 class="editorial-heading">{es ? 'Proyectos seleccionados.' : 'Selected work.'}</h2>
+      <p class="editorial-label">{es ? 'Trabajo seleccionado' : 'Selected work'}</p>
+      <h2 class="editorial-heading">{es ? 'De la idea al proyecto.' : 'From idea to project.'}</h2>
     </div>
-
-    <span class="editorial-label">2026 / 01—03</span>
+    <a href={getProjectsUrl(locale)} class="editorial-link">
+      {es ? 'Ver todos' : 'View all'} <FolderOpen size={18} aria-hidden="true" />
+    </a>
   </header>
-
-  <div class="work-list">
-    {projects.map((project) => (
-      <article class:list={['work-project', project.id]}>
-        <div class="work-information">
-          <p class="work-category">
-            {project.number} / {project.category[locale]}
-          </p>
-
-          <h3>{project.name}</h3>
-
-          <p class="work-headline">{headlines[project.id][locale]}</p>
-
-          <p class="work-description">{project.description[locale]}</p>
-
-          <p class="work-technologies">{project.technologies.join(' / ')}</p>
-
-          <a href={getProjectUrl(locale, project.id)} class="work-link">
-            {es ? 'Explorar producto' : 'Explore product'}
-
-            <ArrowUpRight size={20} aria-hidden="true" />
-          </a>
-        </div>
-
-        <div class="work-art">
-          <ProductShowcase project={project.id} locale={locale} />
-        </div>
-      </article>
+  <div class="project-grid">
+    {featured.map((project) => (
+      <ProjectCard project={project} locale={locale} />
     ))}
   </div>
-
-  <a href={getProjectsUrl(locale)} class="editorial-link all-projects">
-    {es ? 'Ver todos los proyectos' : 'View all projects'}
-
-    <ArrowUpRight size={20} aria-hidden="true" />
-  </a>
+  <div class="more-projects">
+    {more.map((project) => (
+      <a href={getProjectUrl(locale, project.id)}>
+        <ProjectLogo project={project.id} size={40} />
+        <span class="more-copy">
+          {project.name}
+          <small>{project.category[locale]}</small>
+        </span>
+        <FolderOpen size={18} aria-hidden="true" />
+      </a>
+    ))}
+  </div>
 </section>
-
 <style>
-  .work-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    padding-bottom: 2.5rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .work-heading h2 {
-    margin-top: 1.5rem;
-  }
-
-  .work-list {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-    margin-top: 2rem;
-  }
-
-  .work-project {
+  .more-projects {
     display: grid;
-    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-    align-items: center;
-    min-height: 480px;
-    overflow: hidden;
-  }
-
-  .work-project.prevex {
-    background: #dcebe4;
-    color: #17352d;
-  }
-
-  .work-project.atenea {
-    background: #e9ddc5;
-    color: #30291f;
-  }
-
-  .work-project.airecentinela {
-    background: #10263b;
-    color: #e6f4fa;
-  }
-
-  .work-information {
-    padding: clamp(2rem, 4vw, 4rem);
-  }
-
-  .work-category,
-  .work-technologies {
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    line-height: 1.7;
-    opacity: 0.8;
-  }
-
-  .work-information h3 {
-    margin-top: 1.5rem;
-    font-size: clamp(2.4rem, 4vw, 4rem);
-    line-height: 1;
-    font-weight: 750;
-    letter-spacing: -0.06em;
-    overflow-wrap: anywhere;
-  }
-
-  .work-headline {
-    margin-top: 1rem;
-    font-size: clamp(1.2rem, 2vw, 1.7rem);
-    font-weight: 550;
-    letter-spacing: -0.03em;
-  }
-
-  .work-description {
-    margin-top: 1rem;
-    line-height: 1.7;
-    max-width: 45ch;
-  }
-
-  .work-technologies {
-    margin-top: 1.5rem;
-  }
-
-  .work-link {
-    display: inline-flex;
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-    margin-top: 2rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid currentColor;
-    font-weight: 650;
-    font-size: 0.9rem;
+    margin-top: 1rem;
   }
-
-  .work-art {
+  .more-projects a {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
     min-width: 0;
-    padding: clamp(1.5rem, 3vw, 3rem);
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
   }
-
-  .atenea .work-information {
-    order: 2;
+  .more-projects a:hover {
+    background: var(--surface);
   }
-
-  .atenea .work-art {
-    --surface: #faf5ea;
-    --ink: #30291f;
-    --muted: #71634f;
-    --line: #c9b99b;
-    --action: #795b2c;
-    --action-text: #ffffff;
-    color: var(--ink);
+  .more-projects .more-copy {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
   }
-
-  .all-projects {
-    margin-top: 2rem;
+  small {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0.2rem;
   }
-
-  @media (max-width: 1050px) {
-    .work-project {
-      grid-template-columns: 1fr;
-    }
-
-    .atenea .work-information {
-      order: 0;
-    }
-
-    .work-art {
-      padding-top: 0;
-    }
-  }
-
   @media (max-width: 640px) {
-    .work-heading {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .work-information {
-      padding: 1.5rem;
-    }
-
-    .work-art {
-      padding-inline: 1rem;
-      padding-bottom: 1rem;
+    .more-projects {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

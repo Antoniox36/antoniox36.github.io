@@ -1,139 +1,89 @@
-# Developer Portfolio â€” Antonio Ramos
+# Developer Portfolio — Antonio Ramos
 
-Personal developer portfolio built with Astro, TypeScript and Tailwind CSS.
+A bilingual portfolio built with Astro, TypeScript and Tailwind CSS, with the
+compact visual identity, system-default theme toggle and static pages.
 
-## Overview
+## Current status
 
-A modern, responsive and accessible website designed to present my
-software development projects, technical skills, academic experience
-and professional growth.
+- Package version: **0.2.0**. Version 0.3.0 has not been released or tagged.
+- Phase 05: project presentation and mobile refinements accepted by Antonio;
+  integration into main remains pending.
+- Phase 06: bilingual profile and background implemented in the review branch;
+  content and visual acceptance pending.
+- Visual redesign: compact mobile header, image-led project cards, original project
+  logos, shorter profile and public email contact. Design accepted by Antonio; original PNG project icons integrated.
+- Production: [GitHub Pages](https://antoniox36.github.io/).
+- Review: [PR #1](https://github.com/Antoniox36/antoniox36.github.io/pull/1).
+  A separate private Sites copy supports phone review; it is not production hosting.
+- License: not yet defined.
 
-## Project status
+## Content
 
-- Version: 0.2.0
-- Status: Under development
-- Deployment: GitHub Pages via GitHub Actions
-- License: Not yet defined
+| Project          | Presentation                                                                    |
+| ---------------- | ------------------------------------------------------------------------------- |
+| PREVEX           | Occupational risk management; simplified interactive risk matrix                |
+| Sistema Atenea   | Tutoring management; original application screenshots                           |
+| AireCentinela AI | Environmental monitoring; explicitly synthetic demo data                        |
+| DexNova          | Completed personal Android version 2.0.0; original icon, private source and APK |
 
-## Technology stack
+The homepage features two projects and compact links to the remaining two. Full
+demos and galleries belong to case pages. It also contains an academic profile, working approach, education and
+learning milestones, and technologies used in projects. It does not assign skill
+percentages or claim unverified employment, qualifications or product releases.
 
-| Technology   | Purpose                           |
-| ------------ | --------------------------------- |
-| Astro        | Static site generation            |
-| TypeScript   | Type safety and application logic |
-| Tailwind CSS | Styling and responsive design     |
-| Lucide       | Icon library                      |
-| Node.js      | Development environment           |
-| npm          | Dependency management             |
-| ESLint       | Code quality                      |
-| Prettier     | Code formatting                   |
+Spanish routes use `/` and `/proyectos/`; English routes use `/en/` and
+`/en/projects/`. Four case studies in each language bring the total to 12 pages.
+The language switch preserves the current project route.
 
-## Requirements
+## Development
 
-- Node.js 24.24.0
-- npm 11.21.3
-- Git
-
-## Getting started
-
-Clone the repository:
+Use the Node.js version in `.node-version` (24.24.0) and npm (validated with 11.21.3).
 
 ```bash
 git clone https://github.com/Antoniox36/antoniox36.github.io.git
 cd antoniox36.github.io
 npm ci
-npm run dev
+npm run dev -- --background
 ```
 
-The development server is available at http://localhost:4321.
+Open http://localhost:4321. Manage the background server with:
 
-## Available commands
+```bash
+npm run astro -- dev status
+npm run astro -- dev logs
+npm run astro -- dev stop
+```
 
-| Command              | Description                 |
-| -------------------- | --------------------------- |
-| npm run dev          | Start development server    |
-| npm run build        | Generate production build   |
-| npm run preview      | Preview production build    |
-| npm run check        | Validate types              |
-| npm run lint         | Analyze code quality        |
-| npm run lint:fix     | Fix supported lint issues   |
-| npm run format       | Format project files        |
-| npm run format:check | Verify code formatting      |
-| npm run validate     | Run all project validations |
+| Command                | Purpose                                     |
+| ---------------------- | ------------------------------------------- |
+| `npm run check`        | Astro and TypeScript diagnostics            |
+| `npm run lint`         | ESLint checks                               |
+| `npm run lint:fix`     | Apply supported lint fixes                  |
+| `npm run format`       | Format source and documentation             |
+| `npm run format:check` | Check formatting                            |
+| `npm test`             | Seven motion regression tests using Node.js |
+| `npm run build`        | Generate static output in `dist/`           |
+| `npm run preview`      | Preview the production build locally        |
+| `npm run validate`     | Check, lint, format, tests and build        |
 
-## Implemented and planned features
+## Architecture and delivery
 
-- Responsive and minimalist interface.
-- Light and dark themes.
-- English and Spanish support.
-- Software project showcase.
-- Technical skills.
-- Academic and professional trajectory.
-- Accessibility and SEO.
-- Automated deployment.
+Astro components render typed data from `src/data/`. Client JavaScript is limited
+to themes, project demonstrations, galleries and progressive animations. Content
+remains visible without the motion script. Reduced motion and keyboard focus are
+handled explicitly. No backend or database is required.
+
+Pull requests run `ci.yml` with read-only permissions. `deploy.yml` validates and
+publishes main to GitHub Pages. Passing a build does not replace visual review or
+prove that an unpublished branch is live.
 
 ## Documentation
 
-- [Development context](docs/CONTEXTO.md)
-
-- [Development progress](docs/PROGRESO.md)
+- [Current context and next step](docs/CONTEXTO.md)
+- [Progress and historical records](docs/PROGRESO.md)
 - [Architecture](docs/ARQUITECTURA.md)
 - [Technical decisions](docs/DECISIONES.md)
+- [Review evidence and limitations](docs/REVISION_2026-12-19.md)
 - [Changelog](CHANGELOG.md)
 
-## Author
-
-Antonio Ramos
-
-[GitHub â€” Antoniox36](https://github.com/Antoniox36)
-
----
-
-Currently under development.
-
-## Digital Workspace
-
-The portfolio features a developer-oriented visual identity,
-an interactive terminal, bilingual navigation, featured
-projects and a categorized technology stack.
-
-### Featured projects
-
-- PREVEX
-- Sistema Atenea
-- AireCentinela AI
-
-### Deployment
-
-The website uses GitHub Actions to validate and build the
-Astro project before publishing the generated static files
-to GitHub Pages.
-
-Production URL: https://antoniox36.github.io/
-
-### Current development priorities
-
-- Individual project case studies.
-- Professional and academic journey.
-- Light theme refinement.
-- Responsive and accessibility improvements.
-- Automated testing.
-
-## Revision visual y funcional - 2026-12-15
-
-### Current development status
-
-The portfolio includes three individual product experiences:
-
-- PREVEX: interactive risk assessment demonstration.
-- Sistema Atenea: original application screenshots.
-- AireCentinela AI: simulated environmental monitoring.
-
-The website supports Spanish and English, light and dark
-themes, and responsive layouts.
-
-Demonstrations are simplified web implementations.
-Environmental measurements are synthetic.
-
-Version 0.2.0 remains active while the visual redesign
-for version 0.3.0 is being developed.
+[Antonio Ramos on GitHub](https://github.com/Antoniox36)

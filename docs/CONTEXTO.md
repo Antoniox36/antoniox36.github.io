@@ -1,183 +1,103 @@
 # Contexto maestro del desarrollo
 
-## Identificación
+Última actualización: 21/12/2026. Este documento describe la rama de revisión;
+no debe confundirse con la versión desplegada desde main.
 
-- Proyecto: Portafolio personal de Antonio Ramos.
+## Estado actual
+
 - Repositorio: https://github.com/Antoniox36/antoniox36.github.io
 - Producción: https://antoniox36.github.io/
-- Versión actual: 0.2.0.
-- Rama principal: main.
-- Fase activa: 05 — Cierre de presentación de productos.
-- Última actualización: 15/12/2026.
+- Rama: `fix/phase05-motion-and-documentation`; [PR #1](https://github.com/Antoniox36/antoniox36.github.io/pull/1).
+- Versión del paquete: 0.2.0. La entrega 0.3.0 sigue pendiente de integración y publicación.
+- Fase 05: presentación de proyectos y ajustes móviles aceptados por Antonio.
+- Fase 06: perfil y trayectoria implementados; pendiente revisar texto y aspecto.
+- No se ha fusionado el PR ni cambiado el despliegue público durante esta revisión.
 
-## Objetivo
+## Objetivo y dirección visual
 
-Construir un portafolio profesional con identidad visual propia
-que presente productos de software, capacidades técnicas,
-formación académica y trayectoria del desarrollador.
+Portafolio estático, modular y bilingüe. Rediseño autorizado: cabecera y nombre
+contenidos, menos texto, iconos y recursos reales. Portada con dos destacados
+(PREVEX y Atenea), enlaces compactos a AireCentinela y DexNova, catálogo de tarjetas
+y evidencia completa solo en casos individuales. Contacto por correo autorizado.
+Tema del sistema por defecto y botón sol/luna con elección manual y restauración.
+Mantener movimiento reducido. No confundir ilustraciones con capturas reales.
 
-El sitio debe evitar la apariencia de una plantilla genérica
-o de un dashboard administrativo.
+## Contenido vigente
 
-## Stack tecnológico
+| Proyecto         | Alcance presentado                                                    |
+| ---------------- | --------------------------------------------------------------------- |
+| PREVEX           | Prevención de riesgos laborales; matriz interactiva simplificada      |
+| Sistema Atenea   | Gestión de tutorías; galería de capturas originales                   |
+| AireCentinela AI | Monitoreo ambiental; demostración con datos sintéticos                |
+| DexNova          | Aplicación Android personal 2.0.0 terminada; resumen técnico bilingüe |
 
-- Astro 7.5.1.
-- TypeScript 6.0.3.
-- Tailwind CSS 4.3.5.
-- Lucide 1.91.0.
-- Node.js 24.24.0.
-- npm 11.21.3.
-- ESLint 10.17.0.
-- Prettier 3.10.3.
-- GitHub Actions.
-- GitHub Pages.
+VeloApex permanece fuera del catálogo. Las simulaciones y los resúmenes técnicos
+se identifican como tales. No inventar capturas, métricas o resultados.
 
-Arquitectura estática, modular y bilingüe.
+DexNova 2.0.0 está terminada según Antonio y su README en develop (instalación
+personal confirmada el 21/12/2026). El repositorio privado PokedexApi ya es
+accesible; su icono de launcher se exportó fielmente a PNG. Solo se incorpora el
+icono autorizado y contenido descriptivo; no publicar código ni APK privados.
+La distribución pública de la aplicación sigue pendiente.
 
-## Proyectos incluidos
+## Fase 06: perfil y trayectoria
 
-### PREVEX
+- `src/data/profile.ts`: contenido bilingüe tipado.
+- `src/components/sections/Profile.astro`: sección `#about` en ambos inicios.
+- Contenido confirmado: estudiante de Ingeniería en Sistemas y Redes Informáticas
+  en la UGB, San Miguel; segundo año completado en diciembre de 2026;
+  bachillerato técnico y formación en Cisco IT Essentials.
+- Forma de trabajo: estructura modular, fases, coordinación de equipos,
+  apoyo de IA, revisión de lógica, integración y pruebas.
+- No atribuir título de ingeniero, experiencia laboral no confirmada,
+  certificaciones no demostradas ni porcentajes de dominio.
+- Cabecera: Inicio / Proyectos / Perfil. Tecnologías aparece después de Perfil.
+  Se conservan tres entradas para mantener compacta la cabecera móvil.
 
-Sistema de prevención de riesgos laborales.
+## Plan conservado
 
-- Identidad verde petróleo.
-- Demostración interactiva de evaluación de riesgos.
-- Matriz de probabilidad e impacto.
+| Fase                                  | Estado                                                     |
+| ------------------------------------- | ---------------------------------------------------------- |
+| 00–04                                 | Completadas según historial                                |
+| 05 — Proyectos                        | Aceptada por el usuario; integración pendiente             |
+| 06 — Perfil y trayectoria             | Implementada en revisión                                   |
+| 07 — Internacionalización             | Parcial; contenido actual bilingüe, auditoría pendiente    |
+| 08 — SEO, accesibilidad y rendimiento | Parcial; auditoría pendiente                               |
+| 09 — Pruebas automatizadas            | Parcial; catorce pruebas de movimiento/tema, sin suite E2E |
+| 10 — Despliegue                       | Infraestructura existente; revisión final pendiente        |
+| 11 — Lanzamiento estable              | Pendiente                                                  |
 
-Repositorio:
-https://github.com/Antoniox36/PREVEX
+## Validación y aceptación
 
-### Sistema Atenea
+Antonio aprobó continuar después de los ajustes de cabecera y nombre en móvil
+con DexNova integrado. Esto registra aceptación de esa vista, no una auditoría
+exhaustiva de accesibilidad ni pruebas automáticas en todos los dispositivos.
 
-Sistema de gestión de tutorías.
+El histórico 16/17 corresponde al 15/12/2026; no usarlo como contador actual.
+La nueva sección Perfil requiere su propia revisión. Evidencias y límites:
+[revisión técnica](REVISION_2026-12-19.md).
 
-- Identidad dorada y azul profundo.
-- Galería de capturas originales.
-- Evidencias visuales extraídas de documentación del proyecto.
+## Método de trabajo
 
-Repositorio:
-https://github.com/Antoniox36/sistema_atenea
+1. Leer contexto y archivos actuales; usar código e historial como fuente de verdad.
+2. Implementar bloques completos en la rama de revisión, sin rehacer lo validado.
+3. Validar, actualizar documentación y publicar commits revisables.
+4. Mantener actualizada la copia privada de revisión desde teléfono.
+5. Entregar comandos y códigos completos cuando Antonio los solicite; no exigir
+   pasos locales para tareas que el agente puede ejecutar por su autorización.
+6. Distinguir implementación, aceptación, merge y despliegue. No afirmar que un
+   cambio está en producción por estar en un PR o una copia privada.
 
-### AireCentinela AI
+No agregar dependencias, backend, frameworks ni nuevas fases sin justificación.
 
-Sistema de monitoreo ambiental y detección de anomalías.
+## Próximo paso
 
-- Identidad azul y cian.
-- Demostración de cinco variables ambientales.
-- Gráficas interactivas con datos sintéticos.
-
-Repositorio:
-https://github.com/Antoniox36/AireCentinela-AI
-
-VeloApex queda excluido del catálogo.
-
-## Estado del desarrollo
-
-| Fase | Descripción                      | Estado                       |
-| ---- | -------------------------------- | ---------------------------- |
-| 00   | Entorno                          | Completada                   |
-| 01   | Inicialización                   | Completada                   |
-| 02   | Arquitectura                     | Completada                   |
-| 03   | Identidad visual                 | Completada                   |
-| 04   | Página principal                 | Completada                   |
-| 05   | Presentación de productos        | En cierre                    |
-| 06   | Perfil y trayectoria             | Pendiente                    |
-| 07   | Internacionalización             | Parcial                      |
-| 08   | SEO, accesibilidad y rendimiento | Parcial                      |
-| 09   | Pruebas automatizadas            | Pendiente                    |
-| 10   | Despliegue                       | Infraestructura implementada |
-| 11   | Lanzamiento estable              | Pendiente                    |
-
-## Funcionalidades implementadas
-
-- Identidad editorial Digital Workspace.
-- Monograma personal AR.
-- Terminal interactiva.
-- Página principal bilingüe.
-- Catálogo de proyectos.
-- Páginas individuales de productos.
-- Identidades cromáticas independientes.
-- Galería original de Sistema Atenea.
-- Demostraciones de PREVEX y AireCentinela AI.
-- Temas claro, oscuro y automático.
-- Navegación entre idiomas conservando la ruta.
-- Animaciones progresivas mediante IntersectionObserver.
-- Compatibilidad con movimiento reducido.
-- Despliegue automatizado mediante GitHub Actions.
-
-## Validación
-
-El usuario confirmó 16 de 17 pruebas de aceptación visual
-y funcional.
-
-Las demostraciones, galerías, temas e idiomas funcionan.
-
-La compilación posterior a la integración de polish.css
-y MotionScript.astro fue exitosa.
-
-La revisión visual definitiva del aprovechamiento del
-espacio y las animaciones continúa pendiente.
-
-## Dirección artística
-
-Digital Workspace — Product Showcase.
-
-Principios:
-
-- Composición editorial.
-- Tipografía expresiva.
-- Identidad personal reconocible.
-- Distribuciones asimétricas.
-- Presentación visual de productos.
-- Evidencias auténticas.
-- Demostraciones interactivas.
-- Animaciones con propósito.
-- Accesibilidad y rendimiento.
-
-Evitar diseños repetitivos basados exclusivamente en tarjetas.
-
-No presentar imágenes generadas como evidencias reales.
-Identificar explícitamente las reconstrucciones y simulaciones.
-
-## Metodología obligatoria
-
-1. Revisar los archivos reales antes de modificarlos.
-2. Trabajar mediante bloques funcionales completos.
-3. Proporcionar comandos de creación cuando sean necesarios.
-4. Indicar rutas exactas.
-5. Entregar códigos completos directamente en el chat.
-6. Diferenciar terminal y editor.
-7. Utilizar ZIP únicamente para recursos gráficos cuando convenga.
-8. Evitar dependencias innecesarias.
-9. Ejecutar validación integral.
-10. Revisar visualmente los resultados.
-11. Actualizar la documentación.
-12. Realizar commits y verificar GitHub.
-
-No cerrar una fase únicamente porque el código compila.
-
-## Próxima intervención
-
-- Consolidar la documentación histórica.
-- Confirmar el último despliegue.
-- Revisar el aprovechamiento del espacio.
-- Cerrar la fase 05 y preparar la versión 0.3.0.
-- Comenzar la fase 06: perfil y trayectoria personal.
+Antonio aceptó el rediseño y pidió finalizar los iconos en PNG. DexNova ya tiene
+su icono original y estado de versión personal terminada. Continuar
+fase 07 (traducciones y navegación), seguida de fase 08 (SEO, accesibilidad y
+rendimiento). Preparar 0.3.0 al integrar, sin adelantar etiqueta ni lanzamiento.
 
 ## Recuperación del contexto
 
-Al continuar desde otra conversación, revisar:
-
-1. docs/CONTEXTO.md
-2. docs/PROGRESO.md
-3. docs/ARQUITECTURA.md
-4. docs/DECISIONES.md
-5. CHANGELOG.md
-6. Historial reciente de Git.
-7. Código fuente actualizado.
-
-El código y los resultados verificables prevalecen sobre
-las afirmaciones históricas de cualquier conversación.
-
-No repetir instalaciones ni reconstruir funcionalidades
-existentes sin una justificación técnica.
+Leer CONTEXTO, PROGRESO, ARQUITECTURA, DECISIONES, CHANGELOG y el historial remoto.
+Comprobar el estado del PR antes de escribir o actualizar su rama.

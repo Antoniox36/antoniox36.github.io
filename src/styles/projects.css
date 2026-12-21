@@ -4,7 +4,7 @@
 }
 .catalog-heading {
   max-width: 1000px;
-  margin-bottom: clamp(3rem, 7vw, 7rem);
+  margin-bottom: 2rem;
 }
 .catalog-eyebrow {
   color: var(--product-ink, var(--accent));
@@ -14,7 +14,7 @@
 }
 .catalog-heading h1,
 .product-intro h1 {
-  font-size: clamp(3rem, 8vw, 8rem);
+  font-size: clamp(2.2rem, 5vw, 4rem);
   line-height: 0.98;
   letter-spacing: -0.065em;
   font-weight: 700;
@@ -41,6 +41,13 @@
   --product-ink: #23643c;
   --stage: #102b1d;
 }
+.product-dexnova {
+  --product-ink: #963d42;
+  --stage: #492329;
+}
+:root[data-theme='dark'] .product-dexnova {
+  --product-ink: #ffb7ab;
+}
 :root[data-theme='dark'] .product-prevex {
   --product-ink: #5eead4;
 }
@@ -65,6 +72,7 @@
   order: -1;
 }
 .editorial-copy h2 {
+  overflow-wrap: anywhere;
   font-size: clamp(2.4rem, 4.5vw, 5rem);
   line-height: 1.05;
   letter-spacing: -0.05em;
@@ -99,7 +107,7 @@
   display: none;
 }
 .product-intro {
-  padding-block: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
 }
 .product-intro h1 span {
   color: var(--product-ink);
@@ -163,7 +171,7 @@
   padding-top: 1rem;
 }
 .case-metrics dd {
-  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
   font-weight: 650;
   letter-spacing: -0.06em;
   line-height: 1;
@@ -176,7 +184,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(2rem, 6vw, 7rem);
-  padding-block: clamp(3rem, 6vw, 6rem);
+  padding-block: clamp(2rem, 4vw, 3.5rem);
   border-top: 1px solid var(--line);
 }
 .editorial-section h2 {
@@ -251,4 +259,33 @@
   .product-gallery {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (max-width: 640px) {
+  .catalog-heading h1,
+  .product-intro h1 {
+    font-size: clamp(2.2rem, 10vw, 3.5rem);
+  }
+  .editorial-copy h2 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+  .editorial-media,
+  .product-stage {
+    padding: 0.5rem;
+  }
+  .case-metrics dd {
+    font-size: clamp(1.7rem, 7vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+}
+
+.technical-details > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 1.25rem;
+  font-weight: 650;
+  border-top: 1px solid var(--line);
+}
+.product-intro > .project-logo {
+  margin-bottom: 1rem;
 }

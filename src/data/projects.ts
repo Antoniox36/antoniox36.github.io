@@ -49,4 +49,17 @@ export const projects = [
     repository: 'https://github.com/Antoniox36/AireCentinela-AI',
     accent: '#86efac',
   },
+  {
+    id: 'dexnova',
+    name: 'DexNova',
+    number: '04',
+    category: { es: 'Desarrollo móvil', en: 'Mobile development' },
+    description: {
+      es: 'Enciclopedia Android con búsqueda, evoluciones y equipos. Versión personal 2.0.0 terminada.',
+      en: 'Android encyclopedia with search, evolutions and teams. Personal version 2.0.0 completed.',
+    },
+    technologies: ['Java', 'Android', 'Room', 'Retrofit'],
+    repository: null,
+    accent: '#dc6262',
+  },
 ] as const satisfies readonly Project[];

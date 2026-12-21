@@ -1,43 +1,119 @@
 ---
+import { Mail, ArrowUp, Monitor } from '@lucide/astro';
 import GitHubIcon from '../icons/GitHubIcon.astro';
-import { ArrowUp } from '@lucide/astro';
-import Brand from '../ui/Brand.astro';
 import { siteConfig } from '../../data/site';
-import { ui } from '../../i18n/ui';
 import type { Locale } from '../../types/site';
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
-const t = ui[locale];
+const es = locale === 'es';
 ---
 
-<footer class="border-t border-line bg-surface">
-  <div class="workspace-container py-10">
-    <div class="flex flex-wrap items-center justify-between gap-6">
-      <Brand />
-
-      <div class="flex flex-wrap items-center gap-4">
-        <a href={siteConfig.links.github} class="button-secondary">
+<footer id="contact">
+  <div class="workspace-container">
+    <div class="contact-row">
+      <div>
+        <p class="editorial-label">{es ? 'Contacto' : 'Contact'}</p>
+        <h2>{es ? '¿Tienes un proyecto en mente?' : 'Have a project in mind?'}</h2>
+      </div>
+      <a class="button-primary" href={`mailto:${siteConfig.links.email}`}>
+        <Mail size={18} aria-hidden="true" />
+        {es ? 'Escríbeme' : 'Email me'}
+      </a>
+    </div>
+    <a class="email-link" href={`mailto:${siteConfig.links.email}`}>
+      {siteConfig.links.email}
+    </a>
+    <div class="footer-bottom">
+      <p>© {new Date().getFullYear()} Antonio Ramos</p>
+      <div class="footer-links">
+        <a href={siteConfig.links.github}>
           <GitHubIcon size={17} />
           GitHub
         </a>
-
-        <a href="#top" class="button-secondary">
-          {t.backTop}
+        <a href="#top">
           <ArrowUp size={16} aria-hidden="true" />
+          {es ? 'Arriba' : 'Top'}
         </a>
       </div>
-    </div>
-
-    <div class="mt-8 flex flex-wrap justify-between gap-3 border-t border-line pt-6">
-      <p class="text-xs text-muted">
-        © {new Date().getFullYear()} · {t.footer}
-      </p>
-
-      <p class="font-mono text-xs text-muted">ASTRO / TYPESCRIPT / TAILWIND CSS</p>
+      <div class="reset-wrap">
+        <Monitor size={15} aria-hidden="true" />
+        <button
+          id="theme-reset"
+          type="button"
+          hidden
+          data-active={es ? 'Tema del sistema activo' : 'System theme active'}
+          data-reset={es ? 'Usar tema del sistema' : 'Use system theme'}
+        >
+          {es ? 'Usar tema del sistema' : 'Use system theme'}
+        </button>
+      </div>
     </div>
   </div>
 </footer>
+<style>
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding-block: 3rem 1.5rem;
+  }
+  .contact-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3vw, 2.5rem);
+    line-height: 1.2;
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    margin-top: 0.6rem;
+  }
+  .email-link {
+    display: inline-block;
+    min-height: 44px;
+    padding-block: 0.8rem;
+    overflow-wrap: anywhere;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .footer-links,
+  .footer-links a,
+  .reset-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .footer-links {
+    gap: 1.2rem;
+  }
+  .footer-links a,
+  button {
+    min-height: 44px;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  button:not(:disabled):hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .reset-wrap:has(button[hidden]) {
+    display: none;
+  }
+</style>

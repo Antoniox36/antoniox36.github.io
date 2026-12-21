@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import { Eye } from '@lucide/astro';
+import capture from '../../assets/projects/atenea/capture-analitica.webp';
+import ProjectLogo from './ProjectLogo.astro';
+import type { Project } from '../../types/project';
+import type { Locale } from '../../types/site';
+import { getProjectUrl } from '../../utils/project-routes';
+interface Props {
+  project: Project;
+  locale: Locale;
+  heading?: 'h2' | 'h3';
+}
+const { project, locale, heading: Heading = 'h3' } = Astro.props;
+const es = locale === 'es';
+const caption =
+  project.id === 'atenea'
+    ? es
+      ? 'Captura del sistema'
+      : 'System screenshot'
+    : project.id === 'airecentinela'
+      ? es
+        ? 'Identidad conceptual · Hardware ambiental'
+        : 'Concept identity · Environmental hardware'
+      : project.id === 'dexnova'
+        ? es
+          ? 'Versión personal 2.0.0 · Icono original'
+          : 'Personal version 2.0.0 · Original icon'
+        : es
+          ? 'Logotipo original'
+          : 'Original logo';
+---
+
+<article class={`project-card ${project.id}`} data-reveal>
+  <a class="card-media" href={getProjectUrl(locale, project.id)} tabindex="-1" aria-hidden="true">
+    {project.id === 'atenea' ? (
+      <Image
+        src={capture}
+        alt=""
+        width={800}
+        widths={[400, 800]}
+        sizes="(max-width:640px) 100vw, 50vw"
+        format="webp"
+        loading="lazy"
+      />
+    ) : (
+      <ProjectLogo project={project.id} size={120} />
+    )}
+    <span class="media-caption">{caption}</span>
+  </a>
+  <div class="card-body">
+    <div class="card-title">
+      <ProjectLogo project={project.id} />
+      <div>
+        <p class="editorial-label">{project.category[locale]}</p>
+        <Heading>
+          <a href={getProjectUrl(locale, project.id)}>
+            {project.name}
+            <Eye size={20} aria-hidden="true" />
+          </a>
+        </Heading>
+      </div>
+    </div>
+    <p class="description">{project.description[locale]}</p>
+    <ul class="card-tags" aria-label={es ? 'Tecnologías' : 'Technologies'}>
+      {project.technologies.slice(0, 3).map((tool) => (
+        <li>{tool}</li>
+      ))}
+    </ul>
+  </div>
+</article>
+<style>
+  .project-card {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .card-media {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 16/9;
+    padding: 1.8rem 1.5rem 2.5rem;
+    background: #e2eee8;
+    overflow: hidden;
+  }
+  .atenea .card-media {
+    background: #eae1d0;
+  }
+  .airecentinela .card-media {
+    background: #d8eceb;
+  }
+  .dexnova .card-media {
+    background: #f4e2df;
+  }
+  .card-media > :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px #0002);
+    border-radius: 4px;
+  }
+  .card-media :global(.project-logo) {
+    width: clamp(64px, 12vw, 120px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .media-caption {
+    position: absolute;
+    bottom: 0.6rem;
+    left: 1rem;
+    right: 1rem;
+    color: #34463e;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .card-body {
+    padding: 1.4rem;
+  }
+  .card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .card-title > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .card-title :global(h2),
+  .card-title :global(h3) {
+    font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    font-weight: 650;
+    letter-spacing: -0.025em;
+  }
+  .card-title a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 44px;
+  }
+  .card-title a:hover {
+    color: var(--accent);
+  }
+  .card-title :global(svg) {
+    flex-shrink: 0;
+  }
+  .editorial-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .description {
+    color: var(--muted);
+    line-height: 1.65;
+    font-size: 1rem;
+    margin-top: 1rem;
+  }
+  .card-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+  }
+  .card-tags li {
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 5px;
+    background: var(--surface-raised);
+    color: var(--muted);
+  }
+  @media (max-width: 380px) {
+    .card-body {
+      padding: 1rem;
+    }
+    .card-media {
+      padding-inline: 0.8rem;
+    }
+  }
+</style>

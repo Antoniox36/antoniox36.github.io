@@ -4,6 +4,72 @@ import type { CaseStudy } from '../types/case-study';
 const text = (es: string, en: string) => ({ es, en });
 
 export const caseStudies: Record<ProjectId, CaseStudy> = {
+  dexnova: {
+    overview: text(
+      'Aplicación Android de consulta de información mediante API, retomada desde un proyecto académico para evolucionar su estructura y experiencia de uso. Versión personal 2.0.0 terminada e instalada en Android físico.',
+      'An Android application for exploring information through an API, revisited from an academic project to improve its structure and user experience. Personal version 2.0.0 completed and installed on a physical Android device.',
+    ),
+    problem: text(
+      'La versión inicial permitía consultar datos, pero necesitaba mejoras de carga, organización y mantenimiento.',
+      'The initial version supported data exploration but needed improvements to loading, organization and maintenance.',
+    ),
+    solution: text(
+      'Trabajo por fases con una base histórica conservada, pruebas automatizadas y un entorno reproducible para compilar e instalar en un dispositivo Android físico.',
+      'Phased development with a preserved historical baseline, automated tests and a reproducible workflow for building and installing on a physical Android device.',
+    ),
+    metrics: [
+      { value: 'Android', label: text('Plataforma', 'Platform') },
+      { value: 'API', label: text('Consulta de datos', 'Data exploration') },
+      { value: 'USB', label: text('Validación en dispositivo', 'Device validation') },
+    ],
+    features: [
+      {
+        title: text('Consulta y búsqueda', 'Browse and search'),
+        description: text(
+          'Exploración de listados y consulta de información detallada.',
+          'Explore lists and detailed information.',
+        ),
+      },
+      {
+        title: text('Visualización de datos', 'Data visualization'),
+        description: text(
+          'Presentación gráfica de información consultada.',
+          'Graphical presentation of retrieved information.',
+        ),
+      },
+      {
+        title: text('Evolución del proyecto', 'Project evolution'),
+        description: text(
+          'Versión personal 2.0.0 instalada y validada. La distribución pública del APK sigue pendiente.',
+          'Personal version 2.0.0 installed and validated. Public APK distribution remains pending.',
+        ),
+      },
+    ],
+    architecture: [
+      {
+        name: 'Android',
+        description: text('Interfaz y navegación móvil.', 'Mobile interface and navigation.'),
+      },
+      {
+        name: 'API REST',
+        description: text('Consulta de información externa.', 'External information queries.'),
+      },
+      {
+        name: 'Gradle / Tests',
+        description: text(
+          'Compilación y comprobaciones automatizadas.',
+          'Builds and automated checks.',
+        ),
+      },
+      {
+        name: 'ADB / USB',
+        description: text(
+          'Instalación y validación en dispositivo físico.',
+          'Installation and validation on a physical device.',
+        ),
+      },
+    ],
+  },
   prevex: {
     overview: text(
       'Sistema modular para administrar la prevención de riesgos laborales mediante una aplicación web de ejecución local.',

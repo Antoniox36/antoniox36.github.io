@@ -1,8 +1,7 @@
 ---
 import { projects } from '../../data/projects';
-import { getProjectUrl } from '../../utils/project-routes';
 import type { Locale } from '../../types/site';
-import ProductShowcase from './ProductShowcase.astro';
+import ProjectCard from './ProjectCard.astro';
 interface Props {
   locale: Locale;
 }
@@ -12,33 +11,17 @@ const es = locale === 'es';
 
 <section class="workspace-container catalog-page">
   <header class="catalog-heading">
-    <span class="catalog-eyebrow">AR / {es ? 'Archivo de trabajo' : 'Work archive'}</span>
-    <h1>{es ? 'Software con propósito.' : 'Software with purpose.'}</h1>
+    <p class="editorial-label">{es ? 'Portafolio' : 'Portfolio'}</p>
+    <h1>{es ? 'Proyectos.' : 'Projects.'}</h1>
     <p>
       {es
-        ? 'Tres proyectos, tres formas de resolver problemas.'
-        : 'Three projects, three ways to solve problems.'}
+        ? 'Software, datos y hardware. Cada caso muestra su alcance y sus evidencias.'
+        : 'Software, data and hardware. Each case presents its scope and evidence.'}
     </p>
   </header>
-  <div class="editorial-index">
+  <div class="project-grid">
     {projects.map((project) => (
-      <article class={`editorial-project product-${project.id}`}>
-        <div class="editorial-copy">
-          <span class="catalog-eyebrow">
-            {project.number} / {project.category[locale]}
-          </span>
-          <h2>{project.name}</h2>
-          <p>{project.description[locale]}</p>
-          <p class="product-stack">{project.technologies.join(' / ')}</p>
-          <a class="catalog-link" href={getProjectUrl(locale, project.id)}>
-            {es ? 'Descubrir el producto' : 'Discover the product'}{' '}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="editorial-media">
-          <ProductShowcase project={project.id} locale={locale} />
-        </div>
-      </article>
+      <ProjectCard project={project} locale={locale} heading="h2" />
     ))}
   </div>
 </section>

@@ -6,6 +6,7 @@ export interface SiteConfig {
   description: string;
   defaultLocale: Locale;
   links: {
+    email: string;
     github: string;
   };
 }

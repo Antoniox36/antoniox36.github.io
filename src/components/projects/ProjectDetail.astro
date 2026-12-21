@@ -4,6 +4,7 @@ import { projects } from '../../data/projects';
 import type { Project } from '../../types/project';
 import type { Locale } from '../../types/site';
 import { getProjectsUrl, getProjectUrl } from '../../utils/project-routes';
+import ProjectLogo from './ProjectLogo.astro';
 import ProductShowcase from './ProductShowcase.astro';
 interface Props {
   project: Project;
@@ -17,6 +18,7 @@ const headlines = {
   prevex: { es: 'La prevención, en un solo lugar.', en: 'Prevention, in one place.' },
   atenea: { es: 'Un espacio para aprender juntos.', en: 'A space to learn together.' },
   airecentinela: { es: 'Entender el aire que nos rodea.', en: 'Understand the air around us.' },
+  dexnova: { es: 'Del aula al dispositivo.', en: 'From the classroom to the device.' },
 };
 ---
 
@@ -27,6 +29,7 @@ const headlines = {
     </a>
   </nav>
   <header class="product-intro">
+    <ProjectLogo project={project.id} size={64} />
     <span class="catalog-eyebrow">
       {project.number} / {project.category[locale]}
     </span>
@@ -38,21 +41,22 @@ const headlines = {
       <h2>{headlines[project.id][locale]}</h2>
       <p>{study.overview[locale]}</p>
     </div>
-    <a class="catalog-link" href={project.repository}>
-      {es ? 'Ver código fuente' : 'View source code'} ↗
-    </a>
+    {project.repository ? (
+      <a class="catalog-link" href={project.repository}>
+        {es ? 'Ver código fuente' : 'View source code'} ↗
+      </a>
+    ) : (
+      <p class="product-stack">
+        {es
+          ? 'Proyecto personal terminado · Versión 2.0.0 · Código privado'
+          : 'Completed personal project · Version 2.0.0 · Private source'}
+      </p>
+    )}
   </header>
   <div class="product-stage">
     <ProductShowcase project={project.id} locale={locale} />
   </div>
-  <dl class="case-metrics">
-    {study.metrics.map((metric) => (
-      <div>
-        <dt>{metric.label[locale]}</dt>
-        <dd>{metric.value}</dd>
-      </div>
-    ))}
-  </dl>
+
   <section class="editorial-section" id="context">
     <div>
       <span class="catalog-eyebrow">01 / {es ? 'Contexto' : 'Context'}</span>
@@ -80,31 +84,44 @@ const headlines = {
       ))}
     </ol>
   </section>
-  <section class="editorial-section" id="architecture">
-    <div>
-      <span class="catalog-eyebrow">03 / {es ? 'Ingeniería' : 'Engineering'}</span>
-      <h2>{es ? 'Detrás del producto.' : 'Behind the product.'}</h2>
-      <p class="product-stack">{project.technologies.join(' / ')}</p>
-    </div>
-    <div>
-      <ol class="architecture-flow">
-        {study.architecture.map((layer, index) => (
-          <li>
-            <span>{String(index + 1).padStart(2, '0')}</span>
-            <div>
-              <strong>{layer.name}</strong>
-              <p>{layer.description[locale]}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <p class="product-stack">
-        {es
-          ? 'Representación simplificada de las capas.'
-          : 'Simplified representation of the layers.'}
-      </p>
-    </div>
-  </section>
+  <details class="technical-details">
+    <summary>
+      {es ? 'Ver arquitectura y alcance técnico' : 'View architecture and technical scope'}
+    </summary>
+    <dl class="case-metrics">
+      {study.metrics.map((metric) => (
+        <div>
+          <dt>{metric.label[locale]}</dt>
+          <dd>{metric.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <section class="editorial-section" id="architecture">
+      <div>
+        <span class="catalog-eyebrow">03 / {es ? 'Ingeniería' : 'Engineering'}</span>
+        <h2>{es ? 'Detrás del producto.' : 'Behind the product.'}</h2>
+        <p class="product-stack">{project.technologies.join(' / ')}</p>
+      </div>
+      <div>
+        <ol class="architecture-flow">
+          {study.architecture.map((layer, index) => (
+            <li>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <strong>{layer.name}</strong>
+                <p>{layer.description[locale]}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="product-stack">
+          {es
+            ? 'Representación simplificada de las capas.'
+            : 'Simplified representation of the layers.'}
+        </p>
+      </div>
+    </section>
+  </details>
   <a class="next-product" href={getProjectUrl(locale, next.id)}>
     <span class="catalog-eyebrow">{es ? 'Siguiente proyecto' : 'Next project'}</span>
     <strong>

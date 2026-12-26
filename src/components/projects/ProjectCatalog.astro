@@ -1,4 +1,5 @@
 ---
+import AutoClip from './AutoClip.astro';
 import { projects } from '../../data/projects';
 import type { Locale } from '../../types/site';
 import ProjectCard from './ProjectCard.astro';
@@ -24,4 +25,5 @@ const es = locale === 'es';
       <ProjectCard project={project} locale={locale} heading="h2" />
     ))}
   </div>
+  <AutoClip locale={locale} />
 </section>
